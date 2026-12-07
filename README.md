@@ -36,6 +36,14 @@ Waitlist signups and veterinarian applications appear under **Forms** in the Net
 
 To send submissions somewhere else instead, set `MD.FORMS.endpoint` in `config.js`. A Formspree form or a Google Apps Script web app both work.
 
+## Search, AI answers and link previews
+
+- **Every public page** has its own title, description, canonical URL, Open Graph and Twitter tags, and a 1200×630 preview image in `og/`. The image shows the page's headline and subheadline, so a shared link shows a branded card.
+- **Structured data (JSON-LD):** every public page describes the business (Organization), the site (WebSite) and the page itself (WebPage). The home, pricing and veterinarians pages are marked as FAQPage with their questions and answers. If you edit an FAQ on the page, update its JSON-LD to match.
+- **Crawl files:** `sitemap.xml`, `robots.txt`, and `llms.txt`, a plain summary of More Days for AI answer engines.
+- **Icons:** `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `site.webmanifest`. They use the brand's "m." monogram.
+- **Absolute URLs:** canonical links and preview images point to `https://joinmoredays.com`. Previews will show images once that domain points at the site, with the bare domain as the primary domain.
+
 ## Before turning on search indexing
 
 Every page has `<meta name="robots" content="noindex">` until an attorney has reviewed the copy and the privacy policy. After that review, remove the tag from the public pages only.
