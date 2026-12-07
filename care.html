@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care · More Days</title>
+<meta name="description" content="Veterinary care for mobility, recovery, digestive health and healthy aging.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='5.5' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.crumb{font-size:14px;color:var(--mute);margin-bottom:20px}.crumb a{color:inherit}
+.chero{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,96px);align-items:center}
+.chero h1{margin:6px 0 20px}
+.chero .acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
+.chero .slot{aspect-ratio:4/3;border-radius:28px}
+.concerns{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.concerns li{padding:18px 0;border-top:1px solid var(--line);font:500 21px/1.35 var(--serif)}
+.also{margin-top:28px;color:var(--mute)}
+.planbox{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,40px)}
+.planbox>.slot{aspect-ratio:1/1;border-radius:20px}
+.planbox h2{margin:4px 0 12px}.planbox .tag{color:var(--mute);font-size:18px;margin-bottom:24px}
+.planbox .price{margin:18px 0 6px}
+.comps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.comp{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.comp .slot{aspect-ratio:1/1}
+.comp .cb{padding:20px 22px 24px;display:grid;gap:10px}
+.comp dl{margin:0;display:grid;gap:8px;font-size:15px}.comp dt{font-weight:600}.comp dd{margin:0;color:var(--mute)}
+.extras{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--mute)}
+.tline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tline div{border-top:2px solid var(--sage);padding-top:16px}.tline b{display:block;font:500 22px var(--serif);margin-bottom:6px}.tline p{color:var(--mute);font-size:16px}
+.others{display:flex;flex-wrap:wrap;gap:10px}
+.others a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--line);border-radius:99px;text-decoration:none;background:var(--card);font-weight:500}
+@media (max-width:900px){.chero,.planbox{grid-template-columns:1fr}.concerns{grid-template-columns:1fr}.comps,.tline{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.comps,.tline{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="care" data-dock>
+<header id="hdr"></header>
+<main id="main">
+  <div id="view"></div>
+</main>
+<footer id="ftr"></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,esc}=MD,view=$('#view');
+const lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const tiles=()=>MD.CARE_AREAS.map(a=>`<a class="tile" href="#${a.id}"><div class="pic photo"><div class="slot" data-img="area-${a.id}" data-crop="m" data-alt=""></div></div><h3>${a.name}</h3><p class="tg">${a.tag}</p><p>${a.blurb}</p><span class="more">Learn more →</span></a>`).join('');
+
+const overview=()=>`
+<section class="band" aria-labelledby="ch1"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Care</p><h1 id="ch1">Care built around your dog</h1></div><p>Start with what you've noticed. A licensed veterinarian takes it from there: an evaluation, a plan if it's right for your dog, and follow-up that adjusts as they do.</p></div>
+  <div class="tiles">${tiles()}</div>
+</div></section>
+<section class="band alt" aria-labelledby="ch2"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Care plans</p><h2 id="ch2">The More Days lineup</h2></div><p data-req="treat">Each plan is prescribed only if your vet decides it's right, compounded for your dog by a licensed pharmacy, and shipped to you.</p><p data-unless="treat">Plans and products are published once clinical and regulatory sign-off is complete.</p></div>
+  <div data-req="treat"><div class="slot ivory" data-optional data-img="lineup" style="aspect-ratio:16/7;border-radius:24px;margin-bottom:20px"></div><div class="plans" id="plans"></div></div>
+  <div class="gate" data-unless="treat">${lock}<p><strong>Published at launch.</strong> Switch the prototype to Live to preview plans and product imagery.</p></div>
+</div></section>`;
+
+const evidence=c=>`<dl><div><dt>What it is</dt><dd>${c.what}</dd></div><div><dt>Studied for</dt><dd>${c.studied}</dd></div><div><dt>Evidence so far</dt><dd>${c.evidence}. ${c.dogs}.</dd></div></dl>`;
+
+const detail=a=>{
+  const p=MD.plan(a.plan),others=MD.CARE_AREAS.filter(x=>x.id!==a.id);
+  return `
+<section class="band" aria-labelledby="dh1"><div class="wrap">
+  <p class="crumb"><a href="care.html">Care</a> / ${a.short}</p>
+  <div class="chero">
+    <div><p class="eyebrow">${a.name}</p><h1 id="dh1">${a.tag}</h1><p class="lead">${a.blurb} A licensed veterinarian looks at the whole picture: history, routine, records and an exam.</p>
+      <div class="acts"><a class="btn" data-cta="primary" href="#"></a>${p?'<a class="tlink" href="pricing.html" data-req="price">See pricing</a>':''}</div></div>
+    <div class="slot" data-img="area-${a.id}" data-alt=""></div>
+  </div>
+</div></section>
+<section class="band alt" aria-labelledby="dh2"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">The evaluation</p><h2 id="dh2">What your veterinarian looks at</h2></div><p>You tell us what you've noticed. Your vet decides what it means and what, if anything, to do about it.</p></div>
+  <ul class="concerns">${a.concerns.map(c=>`<li>${c}</li>`).join('')}</ul>
+  <p class="also">Depending on what they find, your vet may recommend changes at home, tests, physical rehabilitation, a referral to your local clinic or a specialist, or a prescribed care plan.</p>
+</div></section>
+${p?`
+<section class="band" aria-labelledby="dh3"><div class="wrap">
+  <div data-req="treat">
+    <div class="planbox">
+      <div class="slot ivory" data-img="${p.img}" data-alt="${p.name} package"></div>
+      <div><p class="eyebrow">Care plan</p><h2 id="dh3">${p.name}${p.confirm?'<span class="smp">Contents to confirm</span>':''}</h2><p class="tag">${p.tagline}</p>
+        <p class="lbl">What your vet may prescribe</p><ul class="ticks">${p.compounds.map(c=>`<li>${MD.COMPOUNDS[c].name}, as its own single-ingredient prescription</li>`).join('')}${p.compounds.length>1?'<li>Each peptide compounded and dispensed separately, never blended</li>':''}<li>Your vet chooses the dose and the form (injection or oral) that fits your dog</li>${p.extras.map(x=>`<li>${x}</li>`).join('')}<li>Supplies, instructions and cold shipping</li><li>Veterinary follow-ups and care team messaging</li></ul>
+        ${MD.sized(p)?`<fieldset class="sizes" data-req="price" style="margin-top:22px"><legend class="lbl">Your dog's weight</legend><div class="seg">${MD.SIZES.map(([k,l])=>`<label><input type="radio" name="sz-${p.id}" value="${k}"${k==='m'?' checked':''}><span>${l}</span></label>`).join('')}</div></fieldset>`:''}
+        <p class="price" data-req="price"><span class="from">Per month, after a $${MD.CONSULT} consultation</span><span data-pp="${p.id}">$${MD.priceOf(p,'m')}</span><small>/mo</small></p>
+        <p class="fine">Prescribed only if your veterinarian decides it's right for your dog. Not every dog is a candidate.</p>
+        <div style="margin-top:20px"><a class="btn" data-cta="primary" href="#"></a></div></div>
+    </div>
+    <h2 style="margin:clamp(56px,7vw,96px) 0 28px">What's in the plan</h2>
+    <div class="comps">${p.compounds.map(id=>{const c=MD.COMPOUNDS[id];return `<article class="comp">${MD.slot(c.img,'ivory')}<div class="cb"><h3>${c.name}</h3>${evidence(c)}<a class="tlink" href="science.html#${id}">Read the evidence</a></div></article>`}).join('')}</div>
+    ${p.extras.length?`<p class="extras">Also included: ${p.extras.map(x=>`<span class="chip">${x}</span>`).join('')}</p>`:''}
+    <p class="fine" style="margin-top:16px">Compounded medications are prepared by a licensed pharmacy for one patient on a veterinarian's prescription. They are not FDA-approved.</p>
+  </div>
+  <div class="gate" data-unless="treat">${lock}<p><strong>Plan details are published at launch.</strong> What a vet may prescribe for ${a.short.toLowerCase()} appears here after clinical and regulatory sign-off.</p></div>
+</div></section>`:`
+<section class="band" aria-labelledby="dh3"><div class="wrap split top">
+  <div><p class="eyebrow">Care plan</p><h2 id="dh3">Longevity is coming later</h2><p class="lead" style="margin-top:16px">We're building a healthy-aging plan with our veterinarians. Until then, a wellness consultation is a good place to start: a full review of your dog's history, routine and senior screening.</p></div>
+  <div class="panel"><p class="lbl" style="margin:0">Coming later</p><ul class="ticks">${MD.LATER.map(l=>`<li><b>${l.name}</b>&nbsp;· ${l.note}</li>`).join('')}</ul><a class="btn" data-cta="primary" href="#"></a></div>
+</div></section>`}
+<section class="band alt" aria-labelledby="dh4"><div class="wrap">
+  <p class="eyebrow">What to expect</p><h2 id="dh4" style="margin-bottom:36px">The first few weeks</h2>
+  <div class="tline"><div><b>Day 1</b><p>A short online assessment about your dog.</p></div><div><b>Within days</b><p>A video visit with a licensed veterinarian; in person where required.</p></div><div><b>If prescribed</b><p>Your plan is compounded and shipped cold, with supplies and instructions.</p></div><div><b>Every few weeks</b><p>Check-ins your vet schedules, to adjust or stop treatment.</p></div></div>
+</div></section>
+<section class="band" aria-label="Other care areas"><div class="wrap"><p class="lbl">Other care areas</p><div class="others">${others.map(o=>`<a href="#${o.id}">${o.name}</a>`).join('')}</div></div></section>`;
+};
+
+const route=()=>{
+  const id=location.hash.slice(1),a=MD.area(id);
+  view.innerHTML=a?detail(a):overview();
+  document.title=(a?a.short+' · ':'')+'Care · More Days';
+  if(!a){const pl=$('#plans');if(pl)MD.renderPlans(pl,false)}
+  MD.bindCtas(view);MD.fillSlots(view);
+  if(id){scrollTo(0,0);const h=$('h1',view);if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

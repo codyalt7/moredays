@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the waitlist · More Days</title>
+<meta name="description" content="Be among the first to discover a new approach to pet healthcare.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='5.5' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.wl{position:relative;overflow:hidden;background:#F1EADC}
+.wl>.slot{position:absolute;inset:0;background:#F1EADC}
+.wl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,242,232,.9) 0,rgba(244,242,232,.55) 38%,transparent 62%);pointer-events:none}
+.wl .wrap{position:relative;z-index:2;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,88px)}
+.card{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.2vw,44px);box-shadow:0 30px 80px -50px rgba(23,56,47,.55)}
+.card .wm{font-size:22px;color:var(--btn);margin-bottom:22px;display:inline-block;padding:0}
+.card h1{font-size:clamp(38px,4.4vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px}
+.card>.lead{margin-bottom:26px}
+.livebar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--alt);border-radius:16px;padding:14px 18px;margin-bottom:24px;font-size:15px}
+form{display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.hint{font-weight:400;color:var(--mute);font-size:14px}
+[aria-invalid=true]{border-color:var(--err)!important;box-shadow:0 0 0 1px var(--err)}
+.ints{display:grid;gap:8px}
+.submit{display:grid;gap:10px;justify-items:start}
+.submit .btn{width:100%;justify-content:center}
+.note{font-size:14px;color:var(--mute)}
+.done{display:grid;gap:18px}
+.done h2{font-size:clamp(32px,3.4vw,44px);line-height:1.05}
+.done .tick{width:52px;height:52px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center}
+.done .tick svg{width:26px;height:26px}
+.ask{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
+.ref{display:flex;gap:8px}.ref input{flex:1;min-width:0;font-size:15px}
+.saved{font-size:14px;color:var(--ok,#2F6B4F);min-height:20px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.why>div{border-top:2px solid var(--sage);padding-top:18px}.why h3{font-size:24px;margin-bottom:8px}.why p{color:var(--mute)}
+@media (max-width:900px){
+.wl>.slot{position:relative;inset:auto;aspect-ratio:4/3;max-height:520px;width:100%}
+.wl::after{display:none}
+.wl .wrap{padding-top:0;margin-top:-56px}
+.card{width:100%}
+.why{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-page="waitlist">
+<header id="hdr"></header>
+<main id="main">
+<section class="wl" aria-labelledby="wh1">
+  <div class="slot" data-img="waitlist" data-alt="A woman resting on the sofa with her sleeping beagle" data-eager="1"></div>
+  <div class="wrap">
+    <div class="card" id="card">
+      <span class="logo wm" aria-hidden="true">more<i></i>days.</span>
+      <h1 id="wh1">Here's to more days together.</h1>
+      <p class="lead">Be among the first to discover a new approach to pet healthcare.</p>
+      <div class="livebar" data-req="live"><span><b>Now open in Arizona.</b> In Arizona? You can start today.</span><a class="btn sm" href="assessment.html">Get Started</a></div>
+      <form id="wl" novalidate>
+        <div class="row2">
+          <div><label for="first">Your first name</label><input id="first" name="first" type="text" autocomplete="given-name" required aria-describedby="first-e"><p class="err" id="first-e" hidden></p></div>
+          <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-e"><p class="err" id="email-e" hidden></p></div>
+        </div>
+        <div><label for="dog">What is your dog's name?</label><input id="dog" name="dog" type="text" autocomplete="off" required aria-describedby="dog-e"><p class="err" id="dog-e" hidden></p></div>
+        <div class="row2">
+          <div><label for="age">How old is your dog?</label><select id="age" name="age" required aria-describedby="age-e"><option value="">Select age range</option></select><p class="err" id="age-e" hidden></p></div>
+          <div><label for="state">State of residence</label><select id="state" name="state" autocomplete="address-level1" required aria-describedby="state-e"><option value="">Select your state</option></select><p class="err" id="state-e" hidden></p></div>
+        </div>
+        <fieldset aria-describedby="ints-e"><legend class="lbl">What are you most interested in? <span class="hint">Choose any</span></legend><div class="ints" id="ints"></div><p class="err" id="ints-e" hidden></p></fieldset>
+        <div class="submit">
+          <button class="btn arrow" type="submit">Join the Waitlist</button>
+          <p class="note">Get early access and launch updates. No payment required.</p>
+          <p class="note">We'll only use this to tell you about More Days, and you can unsubscribe anytime. <span class="smp" data-req="samples">Prototype: saved in this browser only</span></p>
+        </div>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="whyh"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Why join</p><h2 id="whyh">Early access, and a say in where we go next</h2></div><p>More Days opens state by state, as our veterinarians are licensed there.</p></div>
+  <div class="why">
+    <div><h3>First to know</h3><p>Early invitations in your state, before we open to everyone, plus launch updates along the way.</p></div>
+    <div><h3>Help us choose</h3><p>Where waitlist members live helps decide which states we open next, and what we build first.</p></div>
+    <div><h3>Nothing to pay</h3><p>No payment and no medical forms. A licensed veterinarian reviews your dog's history only once you start an assessment.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="ftr"></footer>
+<!-- Form definitions for Netlify Forms (read when the site is deployed; never shown) -->
+<form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="first"><input name="email"><input name="dog"><input name="age"><input name="state"><input name="interests"><input name="ts"><input name="ref"><input name="bot-field"></form><form name="waitlist-update" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="ref"><input name="email"><input name="hardest"><input name="bot-field"></form>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,$$,esc}=MD,f=$('#wl'),done=$('#done');
+$('#age').insertAdjacentHTML('beforeend',MD.AGES.map(a=>`<option>${a}</option>`).join(''));
+$('#state').insertAdjacentHTML('beforeend',MD.STATES.map(s=>`<option>${s}</option>`).join(''));
+$('#ints').innerHTML=MD.INTERESTS.map((t,i)=>`<label class="check"><input type="checkbox" name="interests" value="${t}"${i?'':' aria-describedby="ints-e"'}><span>${t}</span></label>`).join('');
+
+const show=(id,msg)=>{const e=$('#'+id+'-e'),inp=$('#'+id);e.textContent=msg||'';e.hidden=!msg;if(inp)inp.setAttribute('aria-invalid',msg?'true':'false');return !msg};
+const checks={
+  first:()=>show('first',f.first.value.trim()?'':'Enter your first name.'),
+  email:()=>{const v=f.email.value.trim();return show('email',!v?'Enter your email address.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Enter an email address like name@example.com.')},
+  dog:()=>show('dog',f.dog.value.trim()?'':"Enter your dog's name."),
+  age:()=>show('age',f.age.value?'':"Select your dog's age range."),
+  state:()=>show('state',f.state.value?'':'Select your state.'),
+  ints:()=>show('ints',$$('input[name=interests]:checked',f).length?'':'Choose at least one.')
+};
+['first','email','dog'].forEach(k=>{f[k].addEventListener('blur',()=>{if(f[k].value)checks[k]()});f[k].addEventListener('input',()=>{if(!$('#'+k+'-e').hidden)checks[k]()})});
+['age','state'].forEach(k=>f[k].addEventListener('change',checks[k]));
+$('#ints').addEventListener('change',()=>{if(!$('#ints-e').hidden)checks.ints()});
+
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4L19 7"/></svg>';
+const HARD=['Slowing down on walks','Stiffness after rest','Recovering from an injury or surgery','Stomach trouble','Getting older','Nothing yet, planning ahead'];
+
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const order=['first','email','dog','age','state','ints'],bad=order.filter(k=>!checks[k]());
+  if(bad.length){const k=bad[0];(k==='ints'?$('#ints input'):f[k]).focus();return}
+  const entry={first:f.first.value.trim(),email:f.email.value.trim(),dog:f.dog.value.trim(),age:f.age.value,state:f.state.value,
+    interests:$$('input[name=interests]:checked',f).map(i=>i.value),ts:new Date().toISOString(),ref:Math.random().toString(36).slice(2,8)};
+  MD.waitlist.add(entry);
+  const first=esc(entry.first),dog=esc(entry.dog),st=esc(entry.state),inLaunch=MD.LAUNCH_STATES.includes(entry.state);
+  const where=inLaunch
+    ?(MD.mode==='live'?`<p class="lead">Good news: we're open in ${st}. You can start ${dog}'s assessment now, or wait for your invitation.</p><a class="btn arrow" href="assessment.html">Get Started</a>`
+      :`<p class="lead">We're launching in ${st} first, so you and ${dog} will be among the first we invite. Watch for an email from us.</p>`)
+    :`<p class="lead">We're not in ${st} yet. Every signup from ${st} helps us decide where to go next, and we'll email you the day we arrive.</p>`;
+  done.innerHTML=`<div class="tick">${ICON}</div><h2>You're on the list, ${first}.</h2>${where}
+  <div class="ask"><p class="lbl" style="margin:0" id="hardq">One more question, if you have a moment: what's been hardest for ${dog} lately?</p>
+    <div class="checks wrap" role="radiogroup" aria-labelledby="hardq">${HARD.map(h=>`<label class="check inline"><input type="radio" name="hard" value="${h}"><span>${h}</span></label>`).join('')}</div>
+    <p class="saved" id="saved" role="status"></p></div>
+  <div class="ask"><p class="lbl" style="margin:0">Know someone whose dog could use more days?</p>
+    <div class="ref"><input id="refurl" type="text" readonly aria-label="Your invite link" value="https://joinmoredays.com/?ref=${entry.ref}"><button class="btn ghost sm" type="button" id="copy">Copy link</button></div></div>
+  <p><a class="tlink" href="care.html">Explore our care</a></p>`;
+  f.hidden=true;$('#card .lead').hidden=true;done.hidden=false;
+  $('#wh1').textContent="Here's to more days together.";
+  done.focus();$('#card').scrollIntoView({block:'start',behavior:'smooth'});
+  done.addEventListener('change',ev=>{if(ev.target.name!=='hard')return;
+    const all=MD.waitlist.all();const me=all.find(x=>x.ref===entry.ref);if(me){me.hardest=ev.target.value;MD.store.set('md-waitlist',JSON.stringify(all))}MD.send('waitlist-update',{ref:entry.ref,email:entry.email,hardest:ev.target.value});
+    $('#saved').textContent='Thanks. That helps us plan care for dogs like '+entry.dog+'.'});
+  $('#copy').addEventListener('click',()=>{const u=$('#refurl');
+    const fallback=()=>{u.focus();u.select();MD.toast('Link selected. Press Ctrl+C or ⌘C to copy.')};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u.value).then(()=>MD.toast('Link copied')).catch(fallback);else fallback()});
+});
+}
+</script>
+</body>
+</html>

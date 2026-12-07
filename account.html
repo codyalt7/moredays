@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* hidden on the public site unless previewing: see MD.PUBLIC in config.js */try{if(localStorage.getItem("md-preview")!=="1"&&!/[?&]preview=/.test(location.search))document.documentElement.style.visibility="hidden"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Days account</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='6.5' y='22.5' font-family='Manrope,Arial,sans-serif' font-weight='800' font-size='19' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+[data-sec]{display:grid;gap:20px;align-content:start}
+.phead h1:focus{outline:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kv{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:10px 16px;font-size:15px;margin:0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.big{font:500 26px/1.2 var(--serif);margin:4px 0 6px}
+.card p+p{margin-top:6px}
+.card .btn{margin-top:14px}
+.muted{color:var(--mute);font-size:15px}
+.tl{display:grid;margin:0}
+.tl li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:20px}
+.tl li::before{content:"";position:absolute;left:11px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl i{width:24px;height:24px;border-radius:50%;border:2px solid var(--field);background:var(--card);position:relative;z-index:1}
+.tl .done i{background:var(--btn);border-color:var(--btn)}
+.tl .done i::after{content:"";position:absolute;left:6px;top:3px;width:6px;height:10px;border:solid var(--btnink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tl .current i{border-color:var(--btn);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 45%,transparent)}
+.tl b{display:block;font-weight:600}.tl small{color:var(--mute);font-size:14px}
+.tl .todo b{color:var(--mute)}
+.thread{display:grid;gap:12px;max-height:520px;overflow:auto;padding:4px}
+.msg{max-width:min(80%,560px);padding:12px 16px;border-radius:16px 16px 16px 4px;background:var(--alt);font-size:15px}
+.msg.me{margin-left:auto;border-radius:16px 16px 4px 16px;background:var(--btn);color:var(--btnink)}
+.msg small{display:block;margin-top:6px;font-size:13px;opacity:.75}
+.msg b{display:block;font-size:13px;margin-bottom:4px}
+.chart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;align-items:end;height:170px;border-bottom:1px solid var(--line);margin-top:8px}
+.chart i{display:block;background:var(--sage);border-radius:6px 6px 0 0;min-height:4px}
+.chart i:last-child{background:var(--btn)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px}
+.rng{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.rng label{margin:0}.rng output{font:500 22px var(--serif);min-width:2ch;text-align:right}
+.rng input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--btn)}
+.confirm{border:2px solid var(--err);border-radius:16px;padding:18px 20px;display:grid;gap:12px}
+.slots{display:grid;gap:8px}
+.upc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.upc:last-child{border-bottom:0}
+.recs li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recs li:last-child{border-bottom:0}
+.status{font-size:14px;font-weight:600;color:var(--btn)}
+#planBody{display:grid;gap:20px}
+.list>li{flex-wrap:wrap;align-items:center}
+@media (max-width:600px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.msg{max-width:92%}.appbar .who span:first-child{display:none}}
+</style>
+</head>
+<body data-page="account">
+<div class="synth">Private testing environment · synthetic data only</div>
+<header class="appbar">
+  <a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a>
+  <span class="ctx">Owner account</span>
+  <div class="who"><span>Sarah Chen</span><span class="avatar" aria-hidden="true">SC</span><a class="btn ghost sm" href="#" data-soon="Sign-out arrives with real authentication.">Sign out</a></div>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Account sections">
+  <p class="grp">Your dog</p>
+  <a href="#overview">Overview</a><a href="#profile">Pet profile</a><a href="#plan">Care plan</a><a href="#appointments">Appointments</a><a href="#messages">Messages<span class="n" id="unread">1</span></a><a href="#orders">Orders</a><a href="#progress">Progress</a>
+  <p class="grp">Account</p>
+  <a href="#billing">Billing</a><a href="#privacy">Privacy and security</a>
+</nav>
+<main id="main" class="pane">
+
+<section data-sec="overview" aria-labelledby="h-overview">
+  <div class="phead"><div><h1 id="h-overview" tabindex="-1">Hi, Sarah</h1><p>Everything about your dog's care, in one place.</p></div>
+    <fieldset><legend class="lbl">Viewing</legend><div class="checks wrap" id="petSwitch"></div></fieldset></div>
+  <div class="grid2" id="ovCards"></div>
+  <div class="sos" role="note"><strong>If your dog needs help now</strong><p>Don't message us. Call your veterinarian or the nearest emergency animal hospital. More Days does not provide emergency care.</p><p>Suspected poisoning: ASPCA Animal Poison Control, (888) 426-4435. A fee may apply.</p></div>
+</section>
+
+<section data-sec="profile" aria-labelledby="h-profile" hidden>
+  <div class="phead"><div><h1 id="h-profile" tabindex="-1">Pet profile</h1><p>Basics you manage, and the history your vet relies on.</p></div></div>
+  <div class="grid2" id="profCards"></div>
+  <div class="card"><h3>Medical records</h3><ul class="recs" id="recList"></ul>
+    <div style="margin-top:14px"><label for="recFile">Add a record <span class="opt">(PDF or photo)</span></label><input id="recFile" type="file" accept=".pdf,image/*" style="min-height:44px"></div>
+    <p class="fine" style="margin-top:8px">New records are reviewed by your vet before they're added to your dog's history.</p></div>
+  <div class="card"><h3>Request a correction</h3><p class="muted">Spotted something wrong in a signed record? Tell us what to fix. Signed records are corrected by an amendment, so the original stays on file.</p>
+    <label for="corr" style="margin-top:12px">What should be corrected?</label><textarea id="corr"></textarea>
+    <div class="acts" style="margin-top:12px"><button class="btn sm" type="button" id="corrBtn">Send request</button><span class="status" id="corrStatus" role="status"></span></div></div>
+</section>
+
+<section data-sec="plan" aria-labelledby="h-plan" hidden>
+  <div class="phead"><div><h1 id="h-plan" tabindex="-1">Care plan</h1><p>Written and signed by your veterinarian.</p></div></div>
+  <div class="gate" id="planGate" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>Preview only.</strong> Care plans activate after clinical sign-off. Nothing here is live.</p></div>
+  <div id="planBody"></div>
+</section>
+
+<section data-sec="appointments" aria-labelledby="h-appointments" hidden>
+  <div class="phead"><div><h1 id="h-appointments" tabindex="-1">Appointments</h1><p>Follow-ups your vet has asked for, and any you'd like to add.</p></div></div>
+  <div class="card"><h3>Upcoming</h3><div id="upcoming"></div>
+    <p class="fine" style="margin-top:10px">Cancel or reschedule free up to 24 hours before your visit.<span class="smp">Sample policy</span></p></div>
+  <div class="card" id="bookCard"><h3 id="bookH" tabindex="-1">Book a follow-up</h3>
+    <fieldset><legend class="lbl">Available times for Biscuit</legend><div class="slots checks" id="slots"></div></fieldset>
+    <div class="acts" style="margin-top:14px"><button class="btn sm" type="button" id="bookBtn">Book video visit</button></div></div>
+  <div class="card"><h3>When an in-person exam is needed</h3><p class="muted">Some care can't be done by video. If your vet asks for an in-person exam, we'll help you book one with a clinic near you and share Biscuit's records with them.</p></div>
+  <div class="card"><h3>Past visits</h3><ul class="list"><li><span>Fri, Nov 28 · Video check-in · Dr. Daniel Reyes</span><span class="badge ok">Completed</span></li><li><span>Thu, Oct 30 · Initial consultation · Dr. Daniel Reyes</span><span class="badge ok">Completed</span></li></ul></div>
+</section>
+
+<section data-sec="messages" aria-labelledby="h-messages" hidden>
+  <div class="phead"><div><h1 id="h-messages" tabindex="-1">Messages</h1><p>Your care team replies within one business day. Clinical questions go to your veterinarian; our support team doesn't give medical advice.</p></div></div>
+  <div class="sos" role="note"><strong>Messages aren't for emergencies</strong><p>If your dog is struggling to breathe, collapses, or you suspect poisoning, call your local emergency animal hospital now.</p></div>
+  <div class="card"><div class="thread" id="thread" aria-live="polite"></div></div>
+  <form class="card" id="msgForm" novalidate><h3>New message</h3>
+    <div class="row2"><div><label for="topic">About</label><select id="topic"><option value="vet">A question for my vet</option><option value="ship">Shipping or an order</option><option value="bill">Billing</option><option value="other">Something else</option></select></div><div></div></div>
+    <label for="msgText" style="margin-top:12px">Message</label><textarea id="msgText" aria-describedby="msgErr"></textarea><p class="err" id="msgErr" hidden></p>
+    <div class="acts" style="margin-top:12px"><button class="btn sm" type="submit">Send securely</button></div></form>
+</section>
+
+<section data-sec="orders" aria-labelledby="h-orders" hidden>
+  <div class="phead"><div><h1 id="h-orders" tabindex="-1">Orders</h1><p>Status comes from the pharmacy, not from payment.</p></div></div>
+  <div class="gate" id="rxGate" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>Pharmacy orders are off.</strong> They activate after pharmacy and legal sign-off. This is a synthetic example.</p></div>
+  <div class="card"><div class="phead"><div><h3>Order MD-10482 · Mobility Stack, month 2</h3><p class="muted" id="phName"></p></div><span class="badge info">Shipped</span></div>
+    <ol class="tl" id="orderTl" style="margin-top:18px"></ol>
+    <dl class="kv"><dt>Tracking</dt><dd>1Z 999 AA1 01 2345 6784</dd><dt>On arrival</dt><dd>Refrigerate vials straight away. Follow the storage note on your pharmacy label.</dd></dl>
+    <p class="muted" style="margin-top:14px">Refills are decided by your vet at check-ins. Problem with a delivery? <a href="#messages">Message your care team</a>.</p></div>
+  <div class="card"><h3>Earlier orders</h3><ul class="list"><li><span>MD-10371 · Mobility Stack, month 1 · Oct 31</span><span class="badge ok">Delivered Nov 3</span></li></ul></div>
+</section>
+
+<section data-sec="billing" aria-labelledby="h-billing" hidden>
+  <div class="phead"><div><h1 id="h-billing" tabindex="-1">Billing</h1><p>Every charge, itemized.</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Your plan</h3><p class="big" id="memName"></p><p id="memStatus"></p><p class="muted">Billed monthly. Medication ships only while your vet's prescription is active.</p>
+      <div id="cancelArea"><button class="btn ghost sm" type="button" id="cancelBtn">Cancel plan</button></div></div>
+    <div class="card"><h3>Payment method</h3><p class="big">Visa ending 4242</p><p class="muted">Expires 08/28</p>
+      <div data-req="checkout"><a class="btn ghost sm" href="#" data-soon="Card updates use the payment processor's secure form.">Update card</a></div>
+      <div class="gate" data-unless="checkout" style="margin-top:14px"><p><strong>Payments are off in prelaunch.</strong> Card updates and charges activate at launch.</p></div></div>
+  </div>
+  <div class="tblwrap"><table class="stack"><thead><tr><th>Date</th><th>Invoice</th><th>Items</th><th class="num">Total</th><th>Status</th></tr></thead><tbody id="invoices"></tbody></table></div>
+</section>
+
+<section data-sec="progress" aria-labelledby="h-progress" hidden>
+  <div class="phead"><div><h1 id="h-progress" tabindex="-1">Progress</h1><p>A two-minute weekly check-in. Your vet reviews these. We never diagnose from them.</p></div></div>
+  <div class="grid2">
+    <form class="card" id="ckForm"><h3>This week's check-in for <span class="petName"></span></h3>
+      <div style="display:grid;gap:14px">
+        <div class="rng"><label for="ckM">Comfort on walks and stairs</label><output for="ckM" id="oM">5</output><input type="range" id="ckM" min="0" max="10" value="5"></div>
+        <div class="rng"><label for="ckA">Appetite</label><output for="ckA" id="oA">5</output><input type="range" id="ckA" min="0" max="10" value="5"></div>
+        <div class="rng"><label for="ckX">Energy and play</label><output for="ckX" id="oX">5</output><input type="range" id="ckX" min="0" max="10" value="5"></div>
+        <div><label for="ckN">Anything else? <span class="opt">(optional)</span></label><textarea id="ckN"></textarea></div>
+      </div>
+      <div class="acts" style="margin-top:14px"><button class="btn sm" type="submit">Save check-in</button></div>
+      <p class="fine" style="margin-top:10px">Saved on this device only in the prototype. 0 is worst, 10 is best.</p></form>
+    <div class="card"><h3>History</h3>
+      <fieldset><legend class="lbl">Show</legend><div class="checks wrap" id="measure"><label class="check inline"><input type="radio" name="ms" value="m" checked><span>Comfort</span></label><label class="check inline"><input type="radio" name="ms" value="a"><span>Appetite</span></label><label class="check inline"><input type="radio" name="ms" value="x"><span>Energy</span></label></div></fieldset>
+      <div id="chartWrap"></div><ul class="list" id="ckList" style="margin-top:12px"></ul></div>
+  </div>
+</section>
+
+<section data-sec="privacy" aria-labelledby="h-privacy" hidden>
+  <div class="phead"><div><h1 id="h-privacy" tabindex="-1">Privacy and security</h1><p>Your data, your choices. Medical records are kept separate from marketing.</p></div></div>
+  <div class="card"><h3>Your data</h3><div class="acts"><button class="btn ghost sm" type="button" data-req2="Request received. We'll send a copy of your data within 30 days.">Request my data</button><button class="btn ghost sm" type="button" data-req2="Request received. Your care team will follow up within 2 business days.">Request a correction</button><button class="btn ghost sm" type="button" data-req2="Export started. We'll email a secure download link.">Export records</button></div>
+    <p class="status" id="privStatus" role="status" style="margin-top:12px"></p></div>
+  <div class="tblwrap"><table class="stack"><thead><tr><th>Consent</th><th>Version</th><th>Date</th><th>Status</th></tr></thead><tbody>
+    <tr><td data-l="Consent">Telehealth consent</td><td data-l="Version">1.2</td><td data-l="Date">Oct 28, 2026</td><td data-l="Status"><span class="badge ok">Given</span></td></tr>
+    <tr><td data-l="Consent">Privacy notice</td><td data-l="Version">1.0</td><td data-l="Date">Oct 28, 2026</td><td data-l="Status"><span class="badge ok">Acknowledged</span></td></tr>
+    <tr><td data-l="Consent">Share records with partner pharmacy</td><td data-l="Version">1.0</td><td data-l="Date">Oct 30, 2026</td><td data-l="Status"><span class="badge ok">Given</span></td></tr>
+    <tr><td data-l="Consent">Marketing email</td><td data-l="Version">1.0</td><td data-l="Date">Not given</td><td data-l="Status"><span class="badge">Off</span></td></tr></tbody></table></div>
+  <form class="card" id="notifForm"><h3>Notifications</h3>
+    <fieldset><legend class="lbl">Care updates (appointments, care plan, shipping)</legend><div class="checks"><label class="check"><input type="checkbox" checked><span>Email</span></label><label class="check"><input type="checkbox" checked><span>Text message</span></label></div></fieldset>
+    <p class="fine" style="margin:8px 0 16px">Previews never include medication names or medical details.</p>
+    <fieldset><legend class="lbl">Marketing <span class="opt">(separate, and off unless you turn it on)</span></legend><div class="checks"><label class="check"><input type="checkbox"><span>News and offers from More Days</span></label><label class="check"><input type="checkbox"><span>Tips for caring for older dogs</span></label></div></fieldset>
+    <div class="acts" style="margin-top:14px"><button class="btn sm" type="submit">Save preferences</button></div></form>
+  <div class="grid2">
+    <div class="card"><h3>2-step sign-in</h3><label class="check"><input type="checkbox" id="mfa" checked><span>Require a code from my authenticator app</span></label></div>
+    <div class="card"><h3>Active sessions</h3><ul class="list" id="sessions"><li><span>Chrome on Mac · Phoenix, AZ<br><small class="muted">This device</small></span><span class="badge ok">Current</span></li><li><span>iPhone · Phoenix, AZ<br><small class="muted">Last active Dec 3</small></span><button class="btn ghost sm" type="button" data-out>Sign out</button></li></ul></div>
+  </div>
+</section>
+</main>
+</div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,$$,esc}=MD;
+const SECS=['overview','profile','plan','appointments','messages','orders','billing','progress','privacy'];
+const PETS={
+ biscuit:{name:'Biscuit',breed:'Golden retriever',age:11,weight:'72 lb, reported Nov 29',sex:'Male, neutered',vet:'Mesa Verde Veterinary Clinic',plan:'mobility-stack',
+  conditions:['Osteoarthritis in both hips, diagnosed 2024 by primary vet','Mild dental disease'],meds:['Mobility Stack, as prescribed (current)','Carprofen, 2024 to 2025 (stopped after stomach upset)'],allergies:'None known',
+  records:[['Hip X-rays','Mesa Verde Veterinary Clinic · Mar 2025'],['Bloodwork panel','Mesa Verde Veterinary Clinic · Oct 2026'],['Initial consultation summary','More Days · Dr. Daniel Reyes · Oct 30, 2026']]},
+ pepper:{name:'Pepper',breed:'Pembroke Welsh corgi',age:7,weight:'28 lb, reported Oct 12',sex:'Female, spayed',vet:'Mesa Verde Veterinary Clinic',plan:null,
+  conditions:['None on record'],meds:['None'],allergies:'Chicken (owner-reported)',records:[['Vaccination record','Mesa Verde Veterinary Clinic · Jun 2026']]}};
+const SEED={biscuit:[['Oct 11',3,7,3],['Oct 18',4,7,3],['Oct 25',4,8,4],['Nov 1',5,7,4],['Nov 8',5,8,5],['Nov 15',6,8,5],['Nov 22',6,8,6],['Nov 29',7,8,6]].map(([d,m,a,x])=>({d,m,a,x,note:''})),pepper:[]};
+let pet='biscuit',cur='overview';
+const plan=MD.plan('mobility-stack'),price=MD.priceOf(plan);
+const pharm=MD.samples?MD.PHARMACY.name:'our partner pharmacy';
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+
+/* routing */
+const route=focus=>{const h=location.hash.slice(1);if(SECS.includes(h))cur=h;else if(h)return;
+ $$('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==cur);
+ $$('.side a').forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(cur==='messages'){const u=$('#unread');if(u)u.remove()}
+ if(focus){$('#h-'+cur).focus();window.scrollTo(0,0)}};
+addEventListener('hashchange',()=>route(true));
+
+/* pet switcher */
+$('#petSwitch').innerHTML=Object.entries(PETS).map(([k,p])=>`<label class="check inline"><input type="radio" name="pet" value="${k}"${k===pet?' checked':''}><span>${p.name}</span></label>`).join('');
+$('#petSwitch').addEventListener('change',e=>{pet=e.target.value;renderPet()});
+
+const renderPet=()=>{const p=PETS[pet];$$('.petName').forEach(n=>n.textContent=p.name);
+ $('#ovCards').innerHTML=p.plan?`
+ <div class="card"><h3>Next appointment</h3><p class="big">Fri, Dec 12 · 10:30 AM</p><p class="muted">Video check-in with Dr. Daniel Reyes. Your join link appears 15 minutes before.</p><div class="acts"><a class="btn sm" href="#" data-soon="The video room opens 15 minutes before your visit.">Join visit</a><a class="btn ghost sm" href="#appointments">Reschedule</a></div></div>
+ <div class="card"><h3>Care status</h3><p class="big">${plan.name}</p><p><span class="badge ok">Active</span> Plan version 2, signed Nov 28</p><a class="btn ghost sm" href="#plan">View care plan</a></div>
+ <div class="card"><h3>Latest order</h3><p class="big">Shipped Dec 4</p><p class="muted">Expected Saturday, Dec 6. Refrigerate on arrival.</p><a class="btn ghost sm" href="#orders">Track order</a></div>
+ <div class="card"><h3>Weekly check-in</h3><p class="big">Due this week</p><p class="muted">Last logged Nov 29. It takes about two minutes.</p><a class="btn sm" href="#progress">Log check-in</a></div>
+ <div class="card"><h3>Contact us</h3><p><a href="#messages">Message your care team</a></p><p class="muted">Phone: (480) 555-0142 · Mon to Fri, 8 AM to 6 PM MST<span class="smp" data-req="samples">Sample</span></p></div>`
+ :`<div class="card"><h3>Care status</h3><p class="big">No active plan</p><p class="muted">${p.name} doesn't have a care plan. If something's changed, start with a $${MD.CONSULT} consultation.</p><a class="btn sm" data-cta="primary" href="#"></a></div>
+ <div class="card"><h3>Next appointment</h3><p class="big">Nothing booked</p><p class="muted">Book a visit any time from Appointments.</p><a class="btn ghost sm" href="#appointments">Appointments</a></div>
+ <div class="card"><h3>Contact us</h3><p><a href="#messages">Message your care team</a></p></div>`;
+ MD.bindCtas($('#ovCards'));
+ $('#profCards').innerHTML=`<div class="card"><h3>Basics</h3><dl class="kv"><dt>Name</dt><dd>${p.name}</dd><dt>Breed</dt><dd>${p.breed}</dd><dt>Age</dt><dd>${p.age} years</dd><dt>Weight</dt><dd>${p.weight}</dd><dt>Sex</dt><dd>${p.sex}</dd><dt>Primary vet</dt><dd>${p.vet}</dd></dl><a class="btn ghost sm" href="#" data-soon="Editing basics arrives with the account build.">Edit basics</a></div>
+ <div class="card"><h3>History</h3><dl class="kv"><dt>Conditions</dt><dd>${p.conditions.join('<br>')}</dd><dt>Medications</dt><dd>${p.meds.join('<br>')}</dd><dt>Allergies</dt><dd>${p.allergies}</dd></dl></div>`;
+ $('#recList').innerHTML=p.records.map(([t,s])=>`<li><span><b>${esc(t)}</b><br><small class="muted">${esc(s)}</small></span><span class="badge ${/awaiting/.test(s)?'warn':'ok'}">${/awaiting/.test(s)?'Awaiting review':'On file'}</span></li>`).join('');
+ renderPlan();renderProgress();};
+
+/* care plan */
+const renderPlan=()=>{$('#planGate').hidden=MD.flags.treat;const p=PETS[pet];
+ if(!p.plan){$('#planBody').innerHTML=`<div class="card"><h3>No care plan yet</h3><p class="muted">${p.name} doesn't have a plan. Care plans are written by your vet after a consultation.</p></div>`;return}
+ $('#planBody').innerHTML=`<div class="card"><div class="phead"><div><p class="big">${plan.name} for ${p.name}</p><p class="muted">Version 2 · signed by Dr. Daniel Reyes, DVM on Nov 28, 2026</p></div><span class="badge ok">Signed</span></div>
+ <dl class="kv" style="margin-top:16px"><dt>Prescribed</dt><dd>${plan.compounds.map(c=>MD.COMPOUNDS[c].name).join(', ')}${plan.compounds.length>1?' (each a separate single-ingredient prescription)':''}, compounded by ${esc(pharm)}${MD.samples?'<span class="smp">Sample</span>':''}</dd><dt>Also included</dt><dd>${plan.extras.join(', ')||'Nothing else'}</dd><dt>Dose and schedule</dt><dd>Follow your pharmacy label exactly. Your vet sets these; the app never calculates them.</dd><dt>Follow-up</dt><dd>Video check-in every 4 weeks. Next: Fri, Dec 12.</dd></dl></div>
+ <div class="grid2"><div class="card"><h3>Instructions</h3><ul class="ticks"><li>Keep vials in the refrigerator.</li><li>Log a check-in each week, even if nothing has changed.</li><li>Keep walks to about 30 minutes, on flat ground, until your next check-in.</li><li>Message us if you notice swelling where you inject, vomiting, low energy or appetite loss.</li></ul></div>
+ <div class="card"><h3>Alternatives we discussed</h3><ul class="dots"><li>An FDA-approved arthritis medication, with bloodwork monitoring</li><li>Weight management to ease load on the hips</li><li>Referral to a rehabilitation clinic for physical therapy</li></ul><p class="muted" style="margin-top:10px">You chose this plan on Oct 30. You can revisit the choice at any check-in.</p></div></div>
+ <div class="card"><h3>Version history</h3><ul class="list"><li><span><b>Version 2</b> · Nov 28, 2026 · Added Joint Support soft chews; check-ins every 4 weeks</span><span class="badge ok">Current</span></li><li><span><b>Version 1</b> · Oct 30, 2026 · Initial plan</span><span class="badge">Superseded</span></li></ul><p class="fine" style="margin-top:10px">Signed plans can't be edited. Changes are added as new versions.</p></div>`;};
+
+/* appointments */
+const upcoming=[{id:1,when:'Fri, Dec 12 · 10:30 AM MST',what:'Video check-in',who:'Dr. Daniel Reyes'}];
+const SLOTS=['Mon, Dec 15 · 9:00 AM · Dr. Daniel Reyes','Tue, Dec 16 · 1:30 PM · Dr. Hannah Lindqvist','Thu, Dec 18 · 4:00 PM · Dr. Daniel Reyes'];
+let confirmId=null;
+const renderUpcoming=()=>{$('#upcoming').innerHTML=upcoming.length?upcoming.map(u=>`<div class="upc"><span><b>${u.when}</b><br><span class="muted">${u.what} with ${u.who}</span></span>${confirmId===u.id?`<span class="acts" role="group" aria-label="Confirm cancellation"><button class="btn sm" type="button" data-cx="${u.id}">Yes, cancel</button><button class="btn ghost sm" type="button" data-keep>Keep it</button></span>`:`<span class="acts"><button class="btn ghost sm" type="button" data-rs="${u.id}">Reschedule</button><button class="btn ghost sm" type="button" data-ask="${u.id}">Cancel</button></span>`}</div>`).join(''):'<p class="muted">Nothing booked.</p>'};
+$('#upcoming').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ask){confirmId=+b.dataset.ask;renderUpcoming();$('[data-keep]').focus()}
+ else if(b.hasAttribute('data-keep')){const id=confirmId;confirmId=null;renderUpcoming();$(`[data-ask="${id}"]`).focus()}
+ else if(b.dataset.cx){upcoming.splice(upcoming.findIndex(u=>u.id===+b.dataset.cx),1);confirmId=null;renderUpcoming();MD.toast('Visit cancelled. Your vet has been told.')}
+ else if(b.dataset.rs){$('#bookH').focus();MD.toast('Pick a new time below. Your current visit stays until you book.')}});
+$('#slots').innerHTML=SLOTS.map((s,i)=>`<label class="check"><input type="radio" name="slot" value="${i}"${i===0?' checked':''}><span>${s}</span></label>`).join('');
+$('#bookBtn').addEventListener('click',()=>{const i=+$('input[name=slot]:checked').value,[d,t,w]=SLOTS[i].split(' · ');upcoming.push({id:Date.now(),when:`${d} · ${t} MST`,what:'Video check-in',who:w});renderUpcoming();MD.toast('Booked: '+d+', '+t)});
+
+/* messages */
+const thread=[{me:true,who:'You',t:'Biscuit seemed stiff after a long walk on Saturday. Should I be worried?',meta:'Dec 2 · 6:12 PM'},
+ {who:'Alex, care coordinator',t:"Thanks, Sarah. I've passed this to Dr. Reyes, who'll reply within one business day. If Biscuit can't stand or seems in pain, please call your local vet.",meta:'Dec 2 · 6:40 PM'},
+ {who:'Dr. Daniel Reyes, DVM',t:"Some stiffness after a longer walk is common for Biscuit's hips. Keep walks to about 30 minutes this week and log it in Progress. We'll look at it together on Friday.",meta:'Dec 3 · 9:05 AM'}];
+const renderThread=()=>{$('#thread').innerHTML=thread.map(m=>`<div class="msg${m.me?' me':''}"><b>${esc(m.who)}</b>${esc(m.t)}<small>${esc(m.meta)}</small></div>`).join('');$('#thread').scrollTop=1e6};
+$('#msgForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#msgText').value.trim(),err=$('#msgErr');
+ if(!t){err.hidden=false;err.textContent='Write a message first.';$('#msgText').setAttribute('aria-invalid','true');$('#msgText').focus();return}
+ err.hidden=true;$('#msgText').setAttribute('aria-invalid','false');
+ const to=$('#topic').value==='vet'?'routed to your veterinarian':'routed to your care team';
+ thread.push({me:true,who:'You',t,meta:'Just now · '+to});$('#msgText').value='';renderThread();MD.toast('Sent securely, '+to+'.')});
+
+/* orders */
+$('#rxGate').hidden=MD.flags.rx;
+$('#phName').innerHTML='Prepared by '+esc(pharm)+(MD.samples?'<span class="smp">Sample</span>':'');
+const STEPS=[['Clinician signed','Nov 28 · Dr. Daniel Reyes','done'],['Compliance review','Nov 28 · license, exam and consent checks passed','done'],['Pharmacy accepted','Nov 29 · independent pharmacist review','done'],['Prepared','Dec 1','done'],['Shipped','Dec 4 · insulated cold pack','current'],['Delivered','Expected Sat, Dec 6','todo']];
+$('#orderTl').innerHTML=STEPS.map(([t,s,c])=>`<li class="${c}"${c==='current'?' aria-current="step"':''}><i aria-hidden="true"></i><span><b>${t}</b><small>${s}</small></span></li>`).join('');
+
+/* billing */
+const INV=[['Dec 1, 2026','INV-0003',[[plan.name+', month 2',price],['Shipping and supplies',0]]],['Oct 31, 2026','INV-0002',[[plan.name+', month 1',price],['Consultation credit',-MD.CONSULT],['Shipping and supplies',0]]],['Oct 28, 2026','INV-0001',[['Veterinary consultation',MD.CONSULT]]]];
+const fmt=n=>n<0?'−$'+(-n):n===0?'Included':'$'+n;
+$('#invoices').innerHTML=INV.map(([d,id,items])=>`<tr><td data-l="Date">${d}</td><td data-l="Invoice">${id}</td><td data-l="Items">${items.map(([n,v])=>`${n}: ${fmt(v)}`).join('<br>')}</td><td data-l="Total" class="num">$${items.reduce((a,[,v])=>a+v,0)}</td><td data-l="Status"><span class="badge ok">Paid</span></td></tr>`).join('');
+let cancelled=false;
+const renderMem=()=>{$('#memName').textContent=plan.name+' · $'+price+'/month';
+ $('#memStatus').innerHTML=cancelled?'<span class="badge warn">Cancelled</span> Active until Dec 31, 2026. No further charges.':'<span class="badge ok">Active</span> Next charge Jan 1, 2027';
+ $('#cancelArea').innerHTML=cancelled?'<button class="btn ghost sm" type="button" id="undoBtn">Undo cancellation</button>':'<button class="btn ghost sm" type="button" id="cancelBtn">Cancel plan</button>'};
+$('#cancelArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='cancelBtn'){$('#cancelArea').innerHTML=`<div class="confirm" role="group" aria-labelledby="cxH"><h3 id="cxH" tabindex="-1">Cancel ${plan.name}?</h3><p class="muted">Your plan stays active until Dec 31. After that there are no charges and no more shipments. Your records stay in your account, and we'll let Dr. Reyes know so he can advise on next steps for Biscuit.</p><div><label for="cxWhy">Why are you cancelling? <span class="opt">(optional)</span></label><select id="cxWhy"><option value="">Prefer not to say</option><option>Cost</option><option>Not seeing a difference</option><option>Side effects</option><option>Switching to my local vet</option><option>Something else</option></select></div><div class="acts"><button class="btn sm" type="button" id="cxYes">Yes, cancel my plan</button><button class="btn ghost sm" type="button" id="cxNo">Keep my plan</button></div></div>`;$('#cxH').focus()}
+ else if(b.id==='cxYes'){cancelled=true;renderMem();$('#undoBtn').focus();MD.toast('Plan cancelled. Active until Dec 31.')}
+ else if(b.id==='cxNo'){renderMem();$('#cancelBtn').focus()}
+ else if(b.id==='undoBtn'){cancelled=false;renderMem();$('#cancelBtn').focus();MD.toast('Cancellation undone. Your plan continues.')}});
+
+/* progress */
+const key=()=>'md-progress-'+pet;
+const saved=()=>{try{return JSON.parse(MD.store.get(key(),'[]'))}catch(e){return[]}};
+const renderProgress=()=>{const all=SEED[pet].concat(saved()),ms=$('input[name=ms]:checked').value,last=all.slice(-12);
+ $('#chartWrap').innerHTML=last.length?`<div class="chart" style="--n:${last.length}" role="img" aria-label="${{m:'Comfort',a:'Appetite',x:'Energy'}[ms]} scores over the last ${last.length} check-ins, latest ${last[last.length-1][ms]} out of 10">${last.map(r=>`<i style="height:${Math.max(r[ms],0.4)*10}%"></i>`).join('')}</div><div class="axis"><span>${esc(last[0].d)}</span><span>${esc(last[last.length-1].d)}</span></div>`:'<p class="muted">No check-ins yet. Your first one will show here.</p>';
+ $('#ckList').innerHTML=all.slice(-4).reverse().map(r=>`<li><span><b>${esc(r.d)}</b>${r.note?'<br><small class="muted">'+esc(r.note)+'</small>':''}</span><span class="muted">Comfort ${r.m} · Appetite ${r.a} · Energy ${r.x}</span></li>`).join('')};
+$('#measure').addEventListener('change',renderProgress);
+[['ckM','oM'],['ckA','oA'],['ckX','oX']].forEach(([i,o])=>$('#'+i).addEventListener('input',()=>$('#'+o).value=$('#'+i).value));
+$('#ckForm').addEventListener('submit',e=>{e.preventDefault();const a=saved();
+ a.push({d:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),m:+$('#ckM').value,a:+$('#ckA').value,x:+$('#ckX').value,note:$('#ckN').value.trim()});
+ MD.store.set(key(),JSON.stringify(a));$('#ckN').value='';renderProgress();MD.toast('Check-in saved. Your vet will see it at your next review.')});
+
+/* profile actions */
+$('#recFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;PETS[pet].records.push([f.name,'Uploaded just now · awaiting vet review']);renderPet();e.target.value='';MD.toast('Record added. Your vet will review it.')});
+$('#corrBtn').addEventListener('click',()=>{const t=$('#corr');if(!t.value.trim()){t.focus();$('#corrStatus').textContent='Tell us what to correct first.';return}t.value='';$('#corrStatus').textContent='Sent to your care team. You will hear back within 2 business days.'});
+
+/* privacy */
+$$('[data-req2]').forEach(b=>b.addEventListener('click',()=>$('#privStatus').textContent=b.dataset.req2));
+$('#notifForm').addEventListener('submit',e=>{e.preventDefault();MD.toast('Notification preferences saved.')});
+$('#mfa').addEventListener('change',e=>MD.toast(e.target.checked?'2-step sign-in is on.':'2-step sign-in is off. We recommend keeping it on.'));
+$('#sessions').addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(b){b.closest('li').remove();MD.toast('Signed out of that device.')}});
+
+renderPet();renderUpcoming();renderThread();renderMem();route(false);
+}
+</script>
+</body>
+</html>

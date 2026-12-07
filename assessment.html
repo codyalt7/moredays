@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* hidden on the public site unless previewing: see MD.PUBLIC in config.js */try{if(localStorage.getItem("md-preview")!=="1"&&!/[?&]preview=/.test(location.search))document.documentElement.style.visibility="hidden"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · More Days</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='6' y='22.5' font-family='Manrope,Arial,sans-serif' font-weight='800' font-size='19' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.ahdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:68px;padding:0 max(4vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ahdr .logo{margin-right:auto}
+.ahdr details{position:relative}
+.ahdr summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:15px;font-weight:500;white-space:nowrap}
+.ahdr summary::-webkit-details-marker{display:none}
+.pop{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;font-size:15px;box-shadow:0 24px 48px -24px rgba(0,0,0,.35)}
+.pop p{color:var(--mute)}.pop .btn{width:100%}
+.short{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.aw{max-width:640px;margin:0 auto;padding:32px 20px 96px}
+.prog{display:grid;gap:8px;margin-bottom:32px}
+.pbar{height:6px;background:var(--alt);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:12.5%;background:var(--btn);border-radius:99px;transition:width .35s}
+.prog p{font-size:14px;font-weight:600;color:var(--mute)}
+.step{display:grid;gap:22px}
+.step h2{font-size:clamp(30px,4.2vw,42px);line-height:1.08}
+.step h2:focus{outline:none}
+.step>p,.intro{font-size:17px;color:var(--mute)}
+.hint{font-size:14px;color:var(--mute);margin:-4px 0 8px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.nav2 .btn{min-width:140px}
+#next{margin-left:auto}
+.need{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.need h3{font:600 16px Inter,sans-serif}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;gap:10px}
+.box h3{font:600 17px/1.3 Inter,sans-serif}
+.alert{border:2px solid var(--err);border-radius:16px;padding:18px 20px;display:grid;gap:10px;background:light-dark(#FCEDEA,#2A1512)}
+.alert:focus{outline:3px solid var(--err);outline-offset:3px}
+.alert h3{font:600 18px Inter,sans-serif;color:var(--err)}
+.offline{position:sticky;top:76px;z-index:20;margin-bottom:20px;border-radius:12px;padding:12px 16px;background:var(--ink);color:var(--bg);font-size:15px}
+.restored{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--alt);border-radius:14px;padding:12px 16px;margin-bottom:20px;font-size:15px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.day{display:grid;gap:10px;margin:0 0 18px}
+.day legend{font-weight:600;font-size:15px;margin-bottom:10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tslot{position:relative;margin:0;font-weight:400}
+.tslot input{position:absolute;opacity:0;width:1px;height:1px}
+.tslot span{display:grid;gap:2px;min-height:60px;padding:10px 14px;border:1px solid var(--field);border-radius:12px;cursor:pointer}
+.tslot b{font-weight:600;font-size:16px}.tslot small{font-size:13px;color:var(--mute);line-height:1.3}
+.tslot input:checked+span{border:2px solid var(--btn);padding:9px 13px;background:var(--alt)}
+.tslot input:focus-visible+span{outline:3px solid var(--btn);outline-offset:2px}
+.proc{border:1px solid var(--field);border-radius:16px;padding:18px;display:grid;gap:10px;background:var(--alt)}
+.fake{min-height:48px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;color:var(--mute);font-size:15px}
+.fake2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.testctl{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--note);min-height:44px;margin:0;cursor:pointer}
+.testctl input{width:18px;height:18px;accent-color:var(--btn)}
+.rc{margin:0;display:grid}
+.rc>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.rc dt{color:var(--mute)}.rc dd{margin:0;font-weight:600;text-align:right}
+.files{font-size:14px;color:var(--mute);display:grid;gap:2px}
+.closed{display:grid;gap:20px;justify-items:start;padding:24px 0}
+.closed h1{font-size:clamp(36px,5vw,52px)}
+.closed .acts{display:flex;flex-wrap:wrap;gap:12px}
+.cond{display:grid;gap:8px}
+@media (max-width:520px){.long{display:none}.short{display:inline}.ahdr summary{padding:0 12px}.ahdr .logo{font-size:22px}.nav2 .btn{flex:1}}
+</style>
+</head>
+<body data-page="assessment">
+<header class="ahdr">
+  <a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a>
+  <details><summary><span class="long">Need help?</span><span class="short">Help</span></summary>
+    <div class="pop"><p><strong style="color:var(--ink)">Message our care team</strong></p><p>hello@joinmoredays.com<span class="smp" data-req="samples">Sample</span><br>We reply within one business day (to be confirmed).</p><p>If your dog needs urgent care, contact your veterinarian or an emergency animal hospital now.</p></div></details>
+  <details><summary><span class="long">Save and exit</span><span class="short">Exit</span></summary>
+    <div class="pop"><p>Your answers stay only if you choose to save them on this device.</p><button class="btn sm" type="button" id="saveExit">Save and exit</button><button class="btn ghost sm" type="button" id="exitNoSave">Exit without saving</button></div></details>
+</header>
+
+<main id="main" class="aw">
+  <h1 class="sr">More Days assessment</h1>
+  <section class="closed" id="closed" hidden>
+    <p class="eyebrow">Get started</p>
+    <h1>The assessment opens at launch</h1>
+    <p class="lead">We're finishing our clinical and pharmacy work before we see our first patients. Join the waitlist and we'll tell you as soon as it opens in your state.</p>
+    <div class="acts"><a class="btn" data-cta="primary" href="waitlist.html">Join the Waitlist</a><button class="btn ghost" type="button" id="openTest">Open the private test version</button></div>
+  </section>
+
+  <div id="funnel" hidden>
+    <p class="synth" id="testNote" hidden style="border-radius:12px;margin-bottom:20px">Private test: synthetic data only. Nothing you enter is sent anywhere.</p>
+    <div class="offline" id="offline" role="alert" hidden>You're offline. Your answers are still here, and we'll pick up when you reconnect.</div>
+    <div class="restored" id="restored" hidden><span>Welcome back. We restored the answers you saved on this device.</span><button class="linkbtn" type="button" id="startOver">Start over</button></div>
+    <div class="prog"><div class="pbar" role="progressbar" id="pbarWrap" aria-label="Assessment progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><i id="pbar"></i></div><p id="stepLbl">Step 1 of 8</p></div>
+    <p class="sr" id="live" aria-live="polite"></p>
+
+    <form id="f" novalidate>
+      <section class="step" data-step="1">
+        <h2>Let's start with your dog</h2>
+        <p>This helps a licensed veterinarian understand your dog before your visit. It isn't a diagnosis, and it doesn't decide treatment. Your vet does that.</p>
+        <div class="need"><h3>What you'll need</h3><ul class="dots" style="display:grid;gap:6px;font-size:16px"><li>Your dog's weight (a recent estimate is fine)</li><li>Any medications or supplements they take</li><li>Vet records, if you have them (optional)</li></ul></div>
+        <p class="fine">About 8 to 10 minutes. Time estimate to be confirmed in testing.</p>
+      </section>
+
+      <section class="step" data-step="2" hidden>
+        <h2>Where is your dog right now?</h2>
+        <p>Veterinary care follows where your dog is physically located today, which may be different from your shipping address.</p>
+        <div><label for="state">State your dog is in today</label><select id="state" name="state" aria-describedby="e-state"></select><p class="err" id="e-state" hidden></p></div>
+      </section>
+
+      <section class="step" data-step="3" hidden>
+        <h2>Tell us the basics</h2>
+        <div><label for="petName">Your dog's name</label><input type="text" id="petName" name="petName" autocomplete="off" aria-describedby="e-petName"><p class="err" id="e-petName" hidden></p></div>
+        <fieldset aria-describedby="e-species"><legend class="lbl">Species</legend><div class="checks wrap"><label class="check inline"><input type="radio" name="species" value="Dog"><span>Dog</span></label><label class="check inline"><input type="radio" name="species" value="Cat"><span>Cat</span></label><label class="check inline"><input type="radio" name="species" value="Other"><span>Other</span></label></div><p class="err" id="e-species" hidden></p></fieldset>
+        <div class="row2">
+          <div><label for="age">Age in years</label><input type="number" id="age" name="age" min="0" max="30" step="0.5" inputmode="decimal" aria-describedby="e-age"><p class="err" id="e-age" hidden></p></div>
+          <div><label for="weight">Weight in lb</label><input type="number" id="weight" name="weight" min="1" max="250" step="0.1" inputmode="decimal" aria-describedby="e-weight"><p class="hint" style="margin:6px 0 0">As you know it. An estimate is fine.</p><p class="err" id="e-weight" hidden></p></div>
+        </div>
+        <div><label for="breed">Breed <span class="opt">(optional)</span></label><input type="text" id="breed" name="breed" placeholder="Mixed or not sure is fine"></div>
+        <div><label for="clinic">Current vet clinic <span class="opt">(optional)</span></label><input type="text" id="clinic" name="clinic"></div>
+      </section>
+
+      <section class="step" data-step="4" hidden>
+        <h2>What would you like help with?</h2>
+        <fieldset aria-describedby="e-areas"><legend class="lbl">Choose any that apply</legend><div class="checks" id="areas"></div><p class="err" id="e-areas" hidden></p></fieldset>
+        <div><label for="concernText">What have you noticed? <span class="opt">(optional if you chose above)</span></label><textarea id="concernText" name="concernText" placeholder="For example: slower to get up in the morning, skipping the stairs"></textarea></div>
+        <div><label for="duration">How long has this been going on?</label><select id="duration" name="duration" aria-describedby="e-duration"><option value="">Select one</option><option>Less than 2 weeks</option><option>2 weeks to 3 months</option><option>3 to 12 months</option><option>More than a year</option><option>Not sure</option></select><p class="err" id="e-duration" hidden></p></div>
+      </section>
+
+      <section class="step" data-step="5" hidden>
+        <h2>Your dog's health history</h2>
+        <p>Share what you know. "I'm not sure" is always an acceptable answer.</p>
+        <fieldset aria-describedby="e-meds"><legend class="lbl">Does your dog take any medications or supplements?</legend><div class="checks wrap"><label class="check inline"><input type="radio" name="meds" value="Yes"><span>Yes</span></label><label class="check inline"><input type="radio" name="meds" value="No"><span>No</span></label><label class="check inline"><input type="radio" name="meds" value="Not sure"><span>I'm not sure</span></label></div><p class="err" id="e-meds" hidden></p></fieldset>
+        <div class="cond" id="medsWrap" hidden><label for="medsList">Which ones? <span class="opt">(names and amounts if you know them)</span></label><textarea id="medsList" name="medsList"></textarea></div>
+        <fieldset aria-describedby="e-allergies"><legend class="lbl">Any known allergies or reactions to medications?</legend><div class="checks wrap"><label class="check inline"><input type="radio" name="allergies" value="Yes"><span>Yes</span></label><label class="check inline"><input type="radio" name="allergies" value="No"><span>No</span></label><label class="check inline"><input type="radio" name="allergies" value="Not sure"><span>I'm not sure</span></label></div><p class="err" id="e-allergies" hidden></p></fieldset>
+        <div class="cond" id="allergyWrap" hidden><label for="allergyList">Tell us about them</label><textarea id="allergyList" name="allergyList"></textarea></div>
+        <div><label for="conditions">Past diagnoses, surgeries or conditions <span class="opt">(optional)</span></label><textarea id="conditions" name="conditions" placeholder="Anything your vet should know"></textarea></div>
+        <div><label for="records">Vet records <span class="opt">(optional)</span></label><input type="file" id="records" name="records" multiple accept=".pdf,.jpg,.jpeg,.png" style="min-height:44px"><p class="hint" style="margin:6px 0 0">In this prototype, files stay on your device.</p><ul class="files" id="fileList"></ul></div>
+      </section>
+
+      <section class="step" data-step="6" hidden>
+        <h2>Safety and consent</h2>
+        <fieldset aria-describedby="e-none"><legend class="lbl">Is your dog showing any of these signs right now?</legend>
+          <div class="checks" id="syms"></div>
+          <label class="check" style="margin-top:8px"><input type="checkbox" name="noneNow" id="noneNow" value="yes"><span>None of these right now</span></label>
+          <p class="err" id="e-none" hidden></p></fieldset>
+        <div class="box"><h3>Before your visit</h3><p class="fine" style="font-size:15px">A video visit has limits: your vet can't touch or fully examine your dog, may need an in-person exam first, and may decide that no treatment is appropriate. Booking a visit never guarantees a prescription.</p></div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="consentTele" id="consentTele" value="yes" aria-describedby="e-tele"><span>I consent to a telehealth visit and understand its limits</span></label><p class="err" id="e-tele" hidden></p>
+          <label class="check"><input type="checkbox" name="consentData" id="consentData" value="yes" aria-describedby="e-data"><span>I agree to how More Days uses my dog's health information (privacy notice, in review with counsel)</span></label><p class="err" id="e-data" hidden></p>
+          <label class="check"><input type="checkbox" name="consentMkt" value="yes"><span>Send me occasional updates and offers <span class="opt">(optional)</span></span></label>
+          <label class="check"><input type="checkbox" name="saveLocal" id="saveLocal" value="yes"><span>Save my progress on this device <span class="opt">(optional)</span></span></label>
+        </div>
+      </section>
+
+      <section class="step" data-step="7" hidden>
+        <h2>Book your video visit</h2>
+        <div class="box"><h3>Video visit with a licensed veterinarian</h3><p class="fine" style="font-size:15px">About 20 minutes (to be confirmed). Depending on your state and your dog's needs, your vet may require an in-person exam before prescribing anything. We'll tell you before any charge for treatment.</p></div>
+        <label class="testctl"><input type="checkbox" id="noAvail">Test: show no availability</label>
+        <div id="slotWrap"><p class="fine" id="slotNote" style="margin-bottom:12px"></p><div id="slots"></div><p class="err" id="e-slot" hidden></p></div>
+        <div class="alert" id="noSlots" hidden><h3>No times available in the next 3 days</h3><p>Our veterinarians are fully booked right now. Message our care team at hello@joinmoredays.com and we'll find you a time, or check back tomorrow.</p></div>
+        <div class="box"><dl class="rc"><div style="border-top:0;padding-top:0"><dt>Veterinary consultation</dt><dd>$<span class="consult"></span></dd></div></dl><p class="fine">Paid now to hold your appointment. If your vet prescribes a care plan, it's credited to your first month. No treatment is ever charged without your vet's approval.</p></div>
+        <div data-req="checkout" style="display:grid;gap:12px">
+          <div class="proc"><p class="fine" style="font-weight:600;color:var(--ink)">Card details are entered in the payment processor's secure field</p><div class="fake" aria-hidden="true">Card number</div><div class="fake2" aria-hidden="true"><div class="fake">MM / YY</div><div class="fake">CVC</div></div></div>
+          <label class="testctl"><input type="checkbox" id="simFail">Test: simulate a payment failure</label>
+          <div class="alert" id="payFail" hidden tabindex="-1" role="alert"><h3>Payment didn't go through</h3><p>Your card wasn't charged and you haven't been booked. Check your card details and try again, or message our care team at hello@joinmoredays.com.</p><button class="linkbtn" type="button" id="retry" style="justify-self:start">Try again</button></div>
+          <button class="btn" type="button" id="pay" style="width:100%">Pay (test)</button>
+        </div>
+        <div data-unless="checkout" style="display:grid;gap:12px">
+          <div class="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>Payments are off in this launch mode.</strong> Checkout turns on only after payment, clinical and legal sign-off. In this private test you can continue without paying.</p></div>
+          <button class="btn" type="button" id="noPay" style="width:100%">Continue without payment (test)</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="8" hidden>
+        <h2 id="doneH">Your visit is booked</h2>
+        <div class="box"><h3>Receipt</h3><dl class="rc" id="rcpt"></dl></div>
+        <div class="box"><h3>How to prepare</h3><ul class="dots" style="display:grid;gap:6px"><li>Find a quiet spot with good light, on a phone or laptop with a camera.</li><li>Keep your dog nearby, calm and comfortable.</li><li>Have their medications and supplements on hand.</li><li>Upload any vet records from your account before the visit.</li></ul></div>
+        <div class="box"><h3>What happens next</h3><ul class="dots" style="display:grid;gap:6px"><li>We'll email your confirmation. Email previews never include health details.</li><li>Your vet reviews your answers and records before the visit.</li><li>During the visit, your vet decides what's appropriate: advice, tests, a referral or a care plan. Not every dog is prescribed treatment.</li></ul></div>
+        <p class="fine">Questions? Message our care team at hello@joinmoredays.com.<span class="smp" data-req="samples">Sample</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><a class="btn" href="account.html">Go to your account</a><a class="tlink" href="index.html">Return home</a></div>
+      </section>
+
+      <section class="step" data-screen="unsupported" hidden>
+        <h2>We're not in <span class="stName"></span> yet</h2>
+        <p>Veterinary rules depend on where your dog is, and we can't offer care there yet. Join the waitlist and we'll tell you when we can.</p>
+        <p class="fine" style="font-size:15px">In the meantime, your local veterinarian can help. If you don't have one, your state's veterinary medical association lists clinics nearby.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><a class="btn" href="waitlist.html">Join the Waitlist</a><button class="linkbtn" type="button" data-go="2">Change state</button></div>
+      </section>
+
+      <section class="step" data-screen="species" hidden>
+        <h2>We're starting with dogs</h2>
+        <p>Our veterinarians are caring for dogs first. We'll add other pets only once we can care for them well. Join the waitlist and we'll let you know.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><a class="btn" href="waitlist.html">Join the Waitlist</a><button class="linkbtn" type="button" data-go="3">Change my answer</button></div>
+      </section>
+
+      <section class="step" data-screen="urgent" hidden>
+        <h2>Please get in-person care now</h2>
+        <div class="alert"><h3>Don't wait for a video visit</h3><p>What you've described can be an emergency. Contact your veterinarian or the nearest emergency animal hospital right away.</p><p>Suspected poisoning: ASPCA Animal Poison Control, (888) 426-4435. A fee may apply.</p></div>
+        <p>Your answers haven't been sent, and you haven't been charged.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><a class="btn" href="index.html">Return home</a><button class="linkbtn" type="button" data-go="6">I checked a sign by mistake</button></div>
+      </section>
+
+      <div class="nav2"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="submit" id="next">Start</button></div>
+    </form>
+    <p class="fine" style="margin-top:28px">Prototype: nothing you enter is sent anywhere.</p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,$$,esc}=MD;
+const f=$('#f'),E=n=>f.elements[n];
+const steps=$$('[data-step]',f),screens=$$('[data-screen]',f);
+const TITLES=['Welcome','Location','Pet basics','Concerns','History','Safety and consent','Appointment','Confirmation'];
+const SYMS=['Trouble breathing, or pale or blue gums','Collapse or unable to stand','Seizures','Repeated vomiting','A swollen, tight or bloated belly','Heavy bleeding or a serious injury','Possible poisoning'];
+const KEY='md-assess';
+let cur=1,screen=null,tried={},busy=false,booked=null;
+
+$('#state').innerHTML='<option value="">Select a state</option>'+MD.STATES.map(s=>`<option>${esc(s)}</option>`).join('');
+$('#areas').innerHTML=MD.CARE_AREAS.map(a=>`<label class="check"><input type="checkbox" name="areas" value="${esc(a.id)}"><span>${esc(a.name)}</span></label>`).join('');
+$('#syms').innerHTML=SYMS.map(s=>`<label class="check"><input type="checkbox" name="sym" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('');
+$$('.consult').forEach(x=>x.textContent=MD.CONSULT);
+const payLbl=`Pay $${MD.CONSULT} (test)`;$('#pay').textContent=payLbl;
+
+const val=n=>{const r=f.querySelector(`input[name="${n}"]:checked`);return r?r.value:''};
+const checked=n=>$$(`input[name="${n}"]:checked`,f).map(x=>x.value);
+const first=n=>f.querySelector(`input[name="${n}"]`);
+const num=n=>E(n).value===''?NaN:+E(n).value;
+
+/* ---- validation ---- */
+const V={
+ 2:()=>[['state',E('state'),E('state').value?'':'Choose the state your dog is in today.']],
+ 3:()=>[['petName',E('petName'),E('petName').value.trim()?'':`Enter your dog's name.`],
+  ['species',first('species'),val('species')?'':'Choose one.'],
+  ['age',E('age'),isNaN(num('age'))?'Enter an age in years. An estimate is fine.':(num('age')<0||num('age')>30)?'Enter an age between 0 and 30 years.':''],
+  ['weight',E('weight'),isNaN(num('weight'))?'Enter a weight in pounds. An estimate is fine.':(num('weight')<=0||num('weight')>250)?'Enter a weight between 1 and 250 lb.':'']],
+ 4:()=>[['areas',first('areas'),(checked('areas').length||E('concernText').value.trim())?'':`Choose at least one, or describe what you've noticed.`],
+  ['duration',E('duration'),E('duration').value?'':'Choose how long this has been going on.']],
+ 5:()=>[['meds',first('meds'),val('meds')?'':`Choose one. "I'm not sure" is fine.`],['allergies',first('allergies'),val('allergies')?'':`Choose one. "I'm not sure" is fine.`]],
+ 6:()=>checked('sym').length?[]:[['none',E('noneNow'),E('noneNow').checked?'':'Check any signs above, or confirm none apply right now.'],
+  ['tele',E('consentTele'),E('consentTele').checked?'':'Required to book a telehealth visit.'],
+  ['data',E('consentData'),E('consentData').checked?'':'Required so your vet can review your answers.']]
+};
+const validate=n=>{let bad=null;(V[n]?V[n]():[]).forEach(([k,el,msg])=>{const p=$('#e-'+k);p.textContent=msg;p.hidden=!msg;
+  if(el&&!['radio','checkbox'].includes(el.type))el.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!bad)bad=el});return bad};
+
+/* ---- navigation ---- */
+const show=(n,scr=null,focus=true)=>{
+ cur=n;screen=scr;
+ steps.forEach(s=>s.hidden=scr!==null||+s.dataset.step!==n);
+ screens.forEach(s=>s.hidden=s.dataset.screen!==scr);
+ $('#pbar').style.width=(n/8*100)+'%';$('#pbarWrap').setAttribute('aria-valuenow',n);
+ $('#stepLbl').textContent=`Step ${n} of 8 · ${TITLES[n-1]}`;
+ $('#back').hidden=!!scr||n===1||n===8;
+ $('#next').hidden=!!scr||n>=7;$('#next').textContent=n===1?'Start':'Continue';
+ const box=scr?f.querySelector(`[data-screen="${scr}"]`):f.querySelector(`[data-step="${n}"]`),h=box.querySelector('h2');
+ if(focus){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});window.scrollTo(0,0);$('#live').textContent=scr?h.textContent:`Step ${n} of 8: ${TITLES[n-1]}`}
+ if(n===7&&!scr&&!$('#slots').children.length)renderSlots();
+ save();
+};
+f.addEventListener('submit',e=>{e.preventDefault();
+ tried[cur]=true;const bad=validate(cur);if(bad){bad.focus();return}
+ if(cur===2&&!MD.LAUNCH_STATES.includes(E('state').value)){$$('.stName').forEach(x=>x.textContent=E('state').value);return show(2,'unsupported')}
+ if(cur===3&&val('species')!=='Dog')return show(3,'species');
+ if(cur===6&&checked('sym').length)return show(6,'urgent');
+ show(cur+1);
+});
+$('#back').addEventListener('click',()=>show(Math.max(1,cur-1)));
+f.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(+g.dataset.go)});
+f.addEventListener('input',()=>{if(tried[cur]&&!screen)validate(cur);save()});
+f.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='sym'&&t.checked)E('noneNow').checked=false;
+ if(t.name==='noneNow'&&t.checked)$$('input[name=sym]',f).forEach(x=>x.checked=false);
+ if(t.name==='records'){$('#fileList').innerHTML='';[...t.files].forEach(fl=>{const li=document.createElement('li');li.textContent=fl.name;$('#fileList').append(li)})}
+ syncCond();if(tried[cur]&&!screen)validate(cur);save()});
+const syncCond=()=>{$('#medsWrap').hidden=val('meds')!=='Yes';$('#allergyWrap').hidden=val('allergies')!=='Yes'};
+
+/* ---- save on this device, only with consent ---- */
+const save=()=>{
+ if(!E('saveLocal').checked){try{localStorage.removeItem(KEY)}catch(e){}return}
+ const data={};[...f.elements].forEach(el=>{if(!el.name||el.type==='file'||el.name==='slot')return;
+  if(el.type==='checkbox'){(data[el.name]=data[el.name]||[]);if(el.checked)data[el.name].push(el.value)}
+  else if(el.type==='radio'){if(el.checked)data[el.name]=el.value}else data[el.name]=el.value});
+ MD.store.set(KEY,JSON.stringify({step:Math.min(cur,6),data}))};
+let saved=null;try{saved=JSON.parse(MD.store.get(KEY,'null'))}catch(e){}
+if(saved&&saved.data){[...f.elements].forEach(el=>{const v=saved.data[el.name];if(v===undefined||el.type==='file')return;
+  if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);else if(el.type==='radio')el.checked=el.value===v;else el.value=v});
+ cur=Math.min(Math.max(saved.step||1,1),6);$('#restored').hidden=false;syncCond()}
+$('#startOver').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}f.reset();tried={};$('#fileList').innerHTML='';$('#restored').hidden=true;syncCond();show(1)});
+$('#saveExit').addEventListener('click',()=>{E('saveLocal').checked=true;save();location.href='index.html'});
+$('#exitNoSave').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.href='index.html'});
+
+/* ---- appointment slots ---- */
+function renderSlots(){
+ const times=['9:00 AM','11:30 AM','2:00 PM','4:30 PM'];
+ $('#slotNote').innerHTML=MD.samples?'Times in your local time zone. <span class="smp">Sample vet names</span>':'Times in your local time zone.';
+ $('#slots').innerHTML=[1,2,3].map(i=>{const d=new Date();d.setDate(d.getDate()+i);
+  const long=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}),short=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  return `<fieldset class="day"><legend>${esc(long)}</legend><div class="tgrid">${times.map((t,j)=>{const vet=MD.samples?MD.VETS[(i+j)%MD.VETS.length].name:'A licensed More Days veterinarian';
+   return `<label class="tslot"><input type="radio" name="slot" value="${esc(short+', '+t)}" data-vet="${esc(vet)}"><span><b>${t}</b><small>${esc(vet)}</small></span></label>`}).join('')}</div></fieldset>`}).join('');
+}
+$('#noAvail').addEventListener('change',e=>{const none=e.target.checked;$('#slotWrap').hidden=none;$('#noSlots').hidden=!none;['#pay','#noPay'].forEach(s=>{const b=$(s);if(b)b.disabled=none})});
+f.addEventListener('change',e=>{if(e.target.name==='slot')$('#e-slot').hidden=true});
+const slotOk=()=>{const s=f.querySelector('input[name=slot]:checked');if(!s){const p=$('#e-slot');p.textContent='Choose a time for your visit.';p.hidden=false;f.querySelector('input[name=slot]').focus()}return s};
+$('#pay').addEventListener('click',()=>{
+ if(busy)return;const s=slotOk();if(!s)return;
+ if(!navigator.onLine){$('#offline').hidden=false;return}
+ busy=true;const b=$('#pay');b.disabled=true;b.textContent='Processing…';$('#payFail').hidden=true;
+ setTimeout(()=>{busy=false;b.disabled=false;b.textContent=payLbl;
+  if($('#simFail').checked){$('#payFail').hidden=false;$('#payFail').focus();return}
+  finish(s,MD.CONSULT)},800);
+});
+$('#retry').addEventListener('click',()=>{$('#payFail').hidden=true;$('#pay').focus()});
+$('#noPay').addEventListener('click',()=>{const s=slotOk();if(s)finish(s,0)});
+
+/* ---- confirmation ---- */
+function finish(s,charged){
+ booked=true;const pet=E('petName').value.trim()||'Your dog';
+ $('#doneH').textContent=`${pet}'s visit is booked`;
+ const id='MD-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ const rows=[['Visit','Video consultation'],['When',s.value],['With',s.dataset.vet],['Consultation','$'+MD.CONSULT],['Charged today',charged?'$'+charged:'$0 (payments off in this mode)'],['Receipt',id]];
+ $('#rcpt').innerHTML=rows.map(([k,v],i)=>`<div${i===0?' style="border-top:0;padding-top:0"':''}><dt>${k}</dt><dd>${esc(v)}${k==='With'&&MD.samples?'<span class="smp">Sample</span>':''}</dd></div>`).join('');
+ try{localStorage.removeItem(KEY)}catch(e){}E('saveLocal').checked=false;
+ show(8);
+}
+
+/* ---- connectivity ---- */
+const off=()=>{$('#offline').hidden=false},on=()=>{$('#offline').hidden=true};
+addEventListener('offline',off);addEventListener('online',on);if(!navigator.onLine)off();
+
+/* ---- gate ---- */
+const open=test=>{$('#closed').hidden=true;$('#funnel').hidden=false;$('#testNote').hidden=!test;show(cur,null,test)};
+$('#openTest').addEventListener('click',()=>open(true));
+if(MD.flags.assess)open(false);else $('#closed').hidden=false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · More Days</title>
+<meta name="description" content="Clear pricing for More Days veterinary care. Every fee shown before you pay.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='5.5' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.consult{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;align-items:center;background:var(--panel);color:#F4F2E8;border-radius:24px;padding:clamp(22px,3vw,36px);margin-bottom:24px}
+.consult .price{color:#F4F2E8}.consult .price small{color:#C9D6C9}.consult p{color:#D5DDD3;max-width:40em}.consult h2{font-size:26px;margin-bottom:6px}
+.consult .btn{background:#F4F2E8;color:#17382F}
+.est{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.opts{display:grid;gap:8px}
+.optc{margin:0;position:relative}.optc input{position:absolute;opacity:0;width:1px;height:1px}
+.optc span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:0 18px;border:1px solid var(--field);border-radius:14px;cursor:pointer}
+.optc b{font:500 20px var(--serif)}.optc em{font-style:normal;color:var(--mute);font-size:15px;white-space:nowrap}
+.optc input:checked+span{border:2px solid var(--btn);padding:0 17px;background:var(--alt)}
+.optc input:focus-visible+span{outline:3px solid var(--btn);outline-offset:2px}
+.rcpt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,32px)}
+.rcpt h3{margin-bottom:14px}.rcpt dl{margin:0;display:grid}
+.rcpt dl>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.rcpt dt{color:var(--mute)}.rcpt dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rcpt .note{font-size:14px;color:var(--mute);padding:0 0 12px}
+.rcpt .tot dt{color:var(--ink);font-weight:600}.rcpt .tot dd{font:500 26px var(--serif)}
+.cmp thead th{vertical-align:bottom;color:var(--ink);font-size:15px;min-width:150px}
+.cmp thead .slot{aspect-ratio:1/1;border-radius:14px;margin-bottom:10px}.cmp thead .slot>span{font-size:12px;margin:6px;padding:4px 7px}
+.cmp thead b{font:500 20px var(--serif);display:block}
+.cmp tbody th{font-weight:600;width:20%}
+.incl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.incl>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.incl h3{font-size:21px;margin-bottom:6px}.incl p{font-size:15px;color:var(--mute)}
+.later{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.later>div{border:1px dashed var(--field);border-radius:20px;padding:24px;display:grid;gap:6px;align-content:start}.later p{color:var(--mute);font-size:15px}
+.items{display:grid;gap:0;margin-top:8px}.items li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line)}.items b{font:500 21px var(--serif)}.items span{color:var(--mute)}
+@media (max-width:900px){.consult{grid-template-columns:1fr}.est{grid-template-columns:1fr}.incl,.later{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.incl,.later{grid-template-columns:1fr}.cmp thead .slot{display:none}}
+</style>
+</head>
+<body data-page="pricing" data-dock>
+<header id="hdr"></header>
+<main id="main">
+<section class="band" aria-labelledby="ph1"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Pricing</p><h1 id="ph1">Clear pricing. Every fee, before you pay.</h1></div>
+  <p data-req="price">Start with a $49 veterinary consultation. If your vet prescribes a plan, the $49 is credited to your first month. You're never charged for a plan your vet hasn't approved.<span class="smp">Ballpark pricing</span></p>
+  <p data-req="pre price" class="fine" style="margin-top:10px">Expected pricing at launch. Nothing can be purchased yet: join the waitlist for early access.</p>
+  <p data-unless="price">We publish every fee before launch. Joining the waitlist is free, and you'll always see the full cost before you're asked to pay.</p></div>
+
+  <div data-unless="price">
+    <div class="split top">
+      <div><h2 style="font-size:32px">What you'll see itemized</h2><ul class="items"><li><b>Veterinary consultation</b><span>One-time, at booking</span></li><li><b>Care plan</b><span>Monthly, only if prescribed</span></li><li><b>Pharmacy and supplies</b><span>Included in your plan</span></li><li><b>Shipping</b><span>Shown before you pay</span></li></ul></div>
+      <div class="panel"><h2 style="font-size:30px">Be first to see pricing</h2><p class="lead">Join the waitlist and we'll share plans and pricing before anyone else.</p><a class="btn" data-cta="primary" href="#"></a><p class="fine">No payment required.</p></div>
+    </div>
+  </div>
+
+  <div data-req="price">
+    <div class="consult"><p class="price"><span>$${''}49</span></p><div><h2>Veterinary consultation</h2><p>A video visit with a licensed veterinarian, a review of your dog's records, and a written care plan. Credited to your first month if a plan is prescribed.</p></div><a class="btn" data-cta="primary" href="#"></a></div>
+    <div class="plans" id="plans"></div>
+  </div>
+</div></section>
+
+<section class="band alt" aria-labelledby="eh" data-req="price"><div class="wrap est">
+  <div><p class="eyebrow">Your first month</p><h2 id="eh">See exactly what you'd pay</h2><p class="lead" style="margin:16px 0 28px">Pick a plan to see each charge and when it happens.</p>
+    <fieldset><legend class="lbl">Care plan</legend><div class="opts" id="estProg"></div></fieldset>
+    <div id="estSizeWrap" style="margin-top:20px"><label for="estSize">Your dog's weight</label><select id="estSize"></select></div></div>
+  <div class="rcpt" aria-live="polite"><h3>Itemized estimate</h3><dl id="receipt"></dl><p class="fine" style="margin-top:14px">Estimate only. Taxes, if any, are shown at checkout. Your vet decides whether a plan is prescribed.</p></div>
+</div></section>
+
+<section class="band" aria-labelledby="cmh" data-req="price treat"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Compare</p><h2 id="cmh">Compare care plans</h2></div><p>Every plan includes your veterinarian, the pharmacy, supplies and follow-up. What differs is the focus and what your vet may prescribe.</p></div>
+  <div class="tblwrap scroll"><table class="cmp stack" id="cmp"></table></div>
+</div></section>
+
+<section class="band alt" aria-labelledby="inh"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Included</p><h2 id="inh">In every plan</h2></div><p>No add-ons at checkout, and nothing that implies your dog needs more than your vet prescribed.</p></div>
+  <div class="incl">
+    <div><h3>Your veterinarian</h3><p>The consultation, scheduled follow-ups and a plan that changes when your dog does.</p></div>
+    <div><h3>Licensed pharmacy</h3><p>Medication compounded for your dog from your vet's prescription.</p></div>
+    <div><h3>Cold shipping</h3><p>Insulated packaging, supplies and step-by-step instructions.</p></div>
+    <div><h3>Care team messaging</h3><p>Secure messages, answered within one business day.</p></div>
+    <div><h3>Progress tracking</h3><p>Log how your dog is doing; your vet sees the same picture.</p></div>
+    <div><h3>Cancel anytime</h3><p>Pause or cancel from your account before your next billing date.</p></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="lth"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Coming later</p><h2 id="lth">What we're building next</h2></div><p>Join the waitlist to hear first.</p></div>
+  <div class="later" id="later"></div>
+</div></section>
+
+<section class="band alt" aria-labelledby="bfh"><div class="wrap split top">
+  <div><p class="eyebrow">Billing</p><h2 id="bfh">Billing questions</h2></div>
+  <div>
+    <details class="q"><summary>When am I charged?</summary><div class="ans"><p data-req="price">The $49 consultation is charged when you book. A plan is billed only after your vet approves it, with the $49 credited to your first month. After that it's billed monthly.</p><p data-unless="price">We'll publish billing details before launch.</p></div></details>
+    <details class="q"><summary>What if my vet doesn't prescribe a plan?</summary><div class="ans"><p>Then the consultation is the only charge. Your vet may still recommend changes at home, tests or a referral.</p></div></details>
+    <details class="q"><summary>Do prescriptions renew automatically?</summary><div class="ans"><p>No. Your plan bills monthly, but medication ships only while your vet's prescription is active. Your vet reviews it at each check-in.</p></div></details>
+    <details class="q"><summary>Can I pause or cancel?</summary><div class="ans"><p>Yes, anytime from your account before your next billing date. There's no cancellation fee.</p></div></details>
+    <details class="q"><summary>Does pet insurance cover this?</summary><div class="ans"><p>It depends on your plan. We'll give you itemized receipts you can submit to your insurer.</p></div></details>
+  </div>
+</div></section>
+</main>
+<footer id="ftr"></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$}=MD;
+$('.consult .price').innerHTML=`$${MD.CONSULT}<small> once</small>`;
+MD.renderPlans($('#plans'),true);
+$('#later').innerHTML=MD.LATER.map(l=>`<div><span class="pill" style="justify-self:start">Coming later</span><h3>${l.name}</h3><p>${l.note}</p></div>`).join('');
+
+/* estimator */
+const opts=$('#estProg'),size=$('#estSize'),wrap=$('#estSizeWrap'),rc=$('#receipt');
+opts.innerHTML=MD.PLANS.map((p,i)=>`<label class="optc"><input type="radio" name="estp" value="${p.id}"${i===0?' checked':''}><span><b>${p.name}</b><em>${MD.priceRange(p)}/mo</em></span></label>`).join('');
+size.innerHTML=MD.SIZES.map(([k,l])=>`<option value="${k}"${k==='m'?' selected':''}>${l}</option>`).join('');
+const draw=()=>{const p=MD.plan($('input[name=estp]:checked',opts).value);wrap.hidden=!MD.sized(p);
+  const m=MD.priceOf(p,size.value),c=MD.CONSULT,sz=MD.sized(p)?' ('+MD.SIZES.find(s=>s[0]===size.value)[1]+')':'';
+  rc.innerHTML=`<div><dt>Veterinary consultation</dt><dd>$${c}</dd></div><p class="note">Paid when you book. If your vet doesn't prescribe a plan, this is the only charge.</p>
+<div><dt>${p.name}, first month${sz}</dt><dd>$${m}</dd></div><div><dt>Consultation credit</dt><dd>−$${c}</dd></div><div><dt>Shipping and supplies</dt><dd>Included</dd></div>
+<div class="tot"><dt>Due after your vet approves</dt><dd>$${m-c}</dd></div><div class="tot"><dt>Then each month</dt><dd>$${m}</dd></div>`;};
+opts.addEventListener('change',draw);size.addEventListener('change',draw);draw();
+
+/* comparison */
+const P=MD.PLANS,row=(h,f)=>`<tr><th scope="row">${h}</th>${P.map(p=>`<td data-l="${p.name}">${f(p)}</td>`).join('')}</tr>`;
+$('#cmp').innerHTML=`<thead><tr><th scope="col"><span class="fine">Plan</span></th>${P.map(p=>`<th scope="col">${MD.slot(p.img,'ivory')}<b>${p.name}</b></th>`).join('')}</tr></thead><tbody>
+${row('Monthly',p=>MD.priceRange(p)+(MD.sized(p)?' by size':''))}
+${row('Best for',p=>MD.area(p.area).short+(p.id==='comprehensive'?', ongoing orthopedic care':''))}
+${row('What your vet may prescribe',p=>p.compounds.map(c=>MD.COMPOUNDS[c].name).join(', '))}
+${row('How it\'s dispensed',p=>p.compounds.length>1?'Separate single-ingredient prescriptions, never blended':'One single-ingredient prescription')}
+${row('Supplements included',p=>p.extras.length?p.extras.join(', '):'None')}
+${row('Consultation and follow-ups',()=>'Included')}
+${row('Pharmacy, supplies and shipping',()=>'Included')}
+${row('Care team messaging',()=>'Included')}</tbody>`;
+MD.fillSlots($('#cmp'));
+}
+</script>
+</body>
+</html>

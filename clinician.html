@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* hidden on the public site unless previewing: see MD.PUBLIC in config.js */try{if(localStorage.getItem("md-preview")!=="1"&&!/[?&]preview=/.test(location.search))document.documentElement.style.visibility="hidden"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Days veterinarian portal</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='6.5' y='22.5' font-family='Manrope,Arial,sans-serif' font-weight='800' font-size='19' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.enc{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:grid;gap:20px}
+.ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:12px}
+.ch h3{margin:0}
+.pt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.pt h2{font-size:clamp(28px,3vw,36px)}
+.pt span{font-size:15px;color:var(--mute)}
+.ref{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.sum{display:grid;gap:10px;font-size:15px}
+.flags{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.flags li{display:flex;gap:10px;align-items:flex-start}
+.model{font-size:13px;color:var(--mute);margin-top:12px}
+.vscreen{background:#1C2622;color:#E9ECE6;border-radius:14px;aspect-ratio:16/9;display:grid;place-content:center;text-align:center;padding:16px;gap:6px}
+.vscreen .vt{font:500 28px var(--serif);font-variant-numeric:tabular-nums}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.check input:disabled+span{opacity:.5;cursor:not-allowed}
+.stackv{display:grid;gap:12px}
+.ro{white-space:pre-wrap;background:var(--alt);border-radius:12px;padding:14px;font-size:15px;margin-top:8px}
+.vers{display:grid;gap:8px;margin-top:12px}
+.vers summary{cursor:pointer;font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cklist li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cklist li:last-child{border-bottom:0}
+.cklist small{display:block;color:var(--mute);font-size:14px}
+.pipe{display:grid;gap:0;margin-top:8px}
+.pipe li{display:flex;gap:12px;align-items:center;padding:8px 0;font-size:15px;color:var(--mute)}
+.pipe li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--sage);flex:none}
+.pipe li.done{color:var(--ink)}.pipe li.done::before{background:var(--sage)}
+.pipe li.now{color:var(--ink);font-weight:600}.pipe li.now::before{background:var(--btn);border-color:var(--btn)}
+.audit li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.audit li:last-child{border-bottom:0}
+.audit b{font-weight:600}.audit time{color:var(--mute);font-variant-numeric:tabular-nums}
+.sched li{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sched li:last-child{border-bottom:0}
+.sched b{font-weight:600}.sched small{display:block;color:var(--mute);font-size:14px}
+.back{font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:1000px){.enc{grid-template-columns:1fr}}
+@media (max-width:600px){.fgrid2{grid-template-columns:1fr}.sched li{grid-template-columns:70px 1fr}.sched li>:last-child{grid-column:2}}
+</style>
+</head>
+<body data-page="clinician">
+<div class="synth">Private testing environment · synthetic data only</div>
+<header class="appbar">
+  <a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a>
+  <span class="ctx">Veterinarian portal</span>
+  <div class="who"><span>Dr. Daniel Reyes, DVM</span><span class="avatar" aria-hidden="true">DR</span></div>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Veterinarian portal">
+  <p class="grp">Workspace</p>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#cases">Cases <span class="n">5</span></a>
+  <a href="#encounter">Encounter</a>
+  <a href="#schedule">Schedule</a>
+  <p class="grp">Account</p>
+  <a href="#credentials">Credentials</a>
+</nav>
+<main id="main" class="pane">
+
+<section data-view="dashboard" class="stackv">
+  <div class="phead"><div><h1 tabindex="-1">Good morning, Dr. Reyes</h1><p id="dToday"></p></div><a class="btn sm" href="#encounter">Open next visit</a></div>
+  <div class="gate" data-unless="rx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><strong>Prescription orders are off.</strong> They stay off until clinical and regulatory sign-off. You can document, decide and draft orders, but nothing can be sent to a pharmacy.</p></div>
+  <div class="kpis">
+    <div class="kpi"><b>4</b><span>Visits today</span></div>
+    <div class="kpi"><b>5</b><span>Assigned cases</span></div>
+    <div class="kpi"><b>3</b><span>Incomplete records</span></div>
+    <div class="kpi"><b id="kLic">1</b><span>License alerts</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="ch"><h3>Today's schedule</h3><a class="back" href="#schedule">Full schedule</a></div><ul class="sched" id="dSched"></ul></div>
+    <div class="card"><div class="ch"><h3>Credentials</h3><span class="badge ok">MFA on</span></div><ul class="list" id="dLic"></ul><p class="fine" style="margin-top:10px">Jurisdictions: Arizona, New Mexico. Cases are only assigned where your license is active.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Assigned cases</h3><ul class="list" id="dCases"></ul></div>
+    <div class="card"><h3>Incomplete records</h3><ul class="list">
+      <li><span><b>Juniper</b> · 4-week check-in note not signed</span><span class="badge warn">Sign</span></li>
+      <li><span><b>Otis</b> · surgical records requested, not received</span><span class="badge info">Waiting</span></li>
+      <li><span><b>Pepper</b> · in-person exam overdue</span><span class="badge bad">Blocked</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section data-view="cases" class="stackv" hidden>
+  <div class="phead"><div><h1 tabindex="-1">Cases</h1><p>Assigned to you in states where your license is active.</p></div></div>
+  <div class="tblwrap"><table class="stack"><thead><tr><th>Patient</th><th>Owner</th><th>State</th><th>Concern</th><th>VCPR status</th><th>Next action</th></tr></thead><tbody id="caseRows"></tbody></table></div>
+  <p class="fine">A case with an expired or missing VCPR can't move to prescribing until an in-person exam is on file.</p>
+</section>
+
+<section data-view="encounter" class="stackv" hidden>
+  <a class="back" href="#cases">← Back to cases</a>
+  <div class="card pt"><h1 tabindex="-1" style="font-size:clamp(30px,3vw,40px)">Biscuit</h1><span>Golden retriever · 11 years · 72 lb (owner-reported Dec 2)</span><span>Arizona</span><span>Owner: Sarah Chen</span><span class="badge">Case MD-1042 · Mobility</span></div>
+  <div class="enc">
+    <div class="col">
+      <div class="card">
+        <div class="ch"><h3>Intake summary</h3><span class="badge warn">AI draft · review before use</span></div>
+        <ul class="sum dots">
+          <li><span>Stiffness on rising after rest, worse in the morning, for about 4 months. <cite class="ref">[Intake Q4]</cite></span></li>
+          <li><span>Walks have shortened from about 45 to about 20 minutes. <cite class="ref">[Intake Q5]</cite></span></li>
+          <li><span>Hesitates on stairs and getting into the car; no reported falls. <cite class="ref">[Intake Q6]</cite></span></li>
+          <li><span>Gives carprofen "some days"; dose and frequency not stated. <cite class="ref">[Intake Q9]</cite></span></li>
+          <li><span>No known allergies. <cite class="ref">[Intake Q10]</cite></span></li>
+        </ul>
+        <ul class="flags">
+          <li><span class="badge warn">Uncertain</span><span>Carprofen dose and frequency unclear. Confirm with the owner.</span></li>
+          <li><span class="badge bad">Missing</span><span>Recent bloodwork. Owner says "last spring", no file uploaded.</span></li>
+          <li><span class="badge bad">Missing</span><span>Clinic-scale weight. 72 lb is owner-reported.</span></li>
+        </ul>
+        <p class="model">Summarizer md-intake-2026.11 · drafted Dec 5, 8:41 AM · owner consented to AI-assisted summaries · it can flag, never diagnose</p>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Video visit</h3><span class="badge" id="recBadge">Recording off</span></div>
+        <div class="vscreen" aria-live="polite"><p id="vState">Sarah Chen and Biscuit are in the waiting room</p><p class="vt" id="vTimer"></p></div>
+        <div class="vbtns">
+          <button class="btn sm" type="button" id="vStart">Start visit</button>
+          <button class="btn sm ghost" type="button" id="vDrop" hidden>Simulate dropped connection</button>
+          <button class="btn sm" type="button" id="vRe" hidden>Reconnect</button>
+          <button class="btn sm ghost" type="button" id="vEnd" hidden>End visit</button>
+        </div>
+        <p class="gate" id="vWarn" hidden><span><strong>A dropped video call is not a completed exam.</strong> Reconnect, reschedule, or refer for an in-person exam.</span></p>
+        <div class="checks" style="margin-top:12px">
+          <label class="check"><input type="checkbox" id="recConsent"><span>Owner consented to recording this visit</span></label>
+          <label class="check"><input type="checkbox" id="recOn" disabled><span>Record this visit</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Visit note</h3><span class="badge warn" id="noteBadge">AI draft · unsigned</span></div>
+        <label for="soap" class="lbl">SOAP note <span class="opt">(edit, then verify and sign)</span></label>
+        <textarea id="soap" rows="11" aria-describedby="soapErr">S: Owner reports about 4 months of morning stiffness, walks shortened to about 20 minutes, and hesitation on stairs. Gives carprofen intermittently; dose unconfirmed. [Intake Q4–Q9]
+O: Video observation: [to complete during visit]. In-person exam Aug 14, 2026, Saguaro Animal Clinic: [summarize from exam report]. Weight 72 lb, owner-reported.
+A: [Vet to complete]
+P: [Vet to complete]</textarea>
+        <p class="err" id="soapErr" hidden></p>
+        <p class="model">Scribe draft md-scribe-2026.11 · sources: intake, exam report Aug 14 · 2 uncertainty flags</p>
+        <div class="vbtns"><button class="btn sm" type="button" id="signNote">Verify and sign</button><button class="btn sm ghost" type="button" id="amendBtn" hidden>Add amendment</button></div>
+        <div id="amendBox" hidden><label for="amend">Amendment</label><textarea id="amend" rows="4"></textarea><div class="vbtns"><button class="btn sm" type="button" id="signAmend">Sign amendment</button></div></div>
+        <ul class="vers" id="versions"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Clinical decision</h3>
+        <div class="stackv">
+          <fieldset><legend class="lbl">Decision <span class="opt">(no default, choose one)</span></legend>
+            <div class="checks" id="decOpts">
+              <label class="check"><input type="radio" name="dec" value="advise"><span>Advise only</span></label>
+              <label class="check"><input type="radio" name="dec" value="refer"><span>Refer</span></label>
+              <label class="check"><input type="radio" name="dec" value="tests"><span>Request tests</span></label>
+              <label class="check"><input type="radio" name="dec" value="decline"><span>Decline treatment</span></label>
+              <label class="check"><input type="radio" name="dec" value="plan"><span>Propose care plan</span></label>
+            </div></fieldset>
+          <div><label for="rat">Rationale <span class="opt">(required)</span></label><textarea id="rat" rows="4" aria-describedby="ratErr"></textarea><p class="err" id="ratErr" hidden></p></div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="alts"><span>Alternatives discussed with the owner, including FDA-approved options</span></label>
+            <label class="check"><input type="checkbox" id="consent"><span>Owner's signed treatment consent is on file</span></label>
+          </div>
+          <div><button class="btn sm" type="button" id="recDec">Record decision</button></div>
+          <p class="fine" id="decStatus" role="status"></p>
+          <p class="fine">Only the treating veterinarian can change this decision, and every change is versioned. Staff can't alter prescriptions or override a clinical decline.</p>
+        </div>
+      </div>
+
+      <div class="card" id="rxPanel" hidden>
+        <div class="ch"><h3>Prescription order</h3><span class="badge" id="rxBadge">Draft</span></div>
+        <p class="fine" style="margin-bottom:14px">More Days never suggests a compound, strength or dose. You enter every detail below, and the pharmacy reviews each order independently.</p>
+        <div class="fgrid2" id="rxFields">
+          <div style="grid-column:1/-1"><label for="rxComp">Compound</label><select id="rxComp"><option value="">Choose a compound</option></select></div>
+          <div><label for="rxStr">Strength</label><input type="text" id="rxStr" autocomplete="off"></div>
+          <div><label for="rxDose">Dose</label><input type="text" id="rxDose" autocomplete="off"></div>
+          <div><label for="rxFreq">Frequency</label><input type="text" id="rxFreq" autocomplete="off"></div>
+          <div><label for="rxQty">Quantity</label><input type="text" id="rxQty" autocomplete="off"></div>
+          <div><label for="rxRef">Refills</label><input type="number" id="rxRef" min="0" value="0"></div>
+          <div><label for="rxFu">Follow-up interval</label><select id="rxFu"><option value="">Choose an interval</option><option>2 weeks</option><option>4 weeks</option><option>6 weeks</option><option>8 weeks</option><option>12 weeks</option></select></div>
+        </div>
+        <h3 style="margin:22px 0 4px">Compliance checks</h3>
+        <ul class="cklist" id="ckList" aria-live="polite"></ul>
+        <div class="gate" id="rxGate" style="margin-top:14px"></div>
+        <div class="vbtns"><button class="btn sm" type="button" id="rxSend" disabled>Sign and send to pharmacy</button></div>
+        <div id="pipeBox" hidden><p class="fine">Order RX-20126 · nothing is transmitted from this environment.</p><ol class="pipe" id="pipe"></ol></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <div class="ch"><h3>VCPR evidence</h3><span id="vcprBadge"></span></div>
+        <p id="vcprTxt" style="font-size:15px"></p>
+        <div style="margin-top:14px"><label for="scen">Test scenario <span class="opt">(synthetic)</span></label><select id="scen"><option value="aug">Exam on file: Aug 14, 2026</option><option value="old">Exam on file: Oct 2, 2025</option><option value="none">No exam on file</option></select></div>
+        <div class="checks" style="margin-top:12px"><label class="check"><input type="checkbox" id="attest"><span>I attest a valid VCPR exists for Biscuit under Arizona and federal rules</span></label></div>
+        <div class="gate" id="vcprBlock" style="margin-top:12px" hidden><span><strong>Prescribing is blocked.</strong> An in-person exam within the last 12 months must be on file. <button class="tlink" type="button" id="reqExam" style="background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer">Request an in-person exam</button></span></div>
+      </div>
+      <div class="card"><h3>Records</h3><ul class="list">
+        <li><span>Exam report · Saguaro Animal Clinic<br><small class="fine">Aug 14, 2026 · PDF</small></span><a class="back" href="#" data-soon="Records open through short-lived signed links in the production build.">Open</a></li>
+        <li><span>Radiographs, hips and elbows<br><small class="fine">Aug 14, 2026 · 4 images</small></span><a class="back" href="#" data-soon="Records open through short-lived signed links in the production build.">Open</a></li>
+        <li><span>Vaccination record<br><small class="fine">Mar 3, 2026 · PDF</small></span><a class="back" href="#" data-soon="Records open through short-lived signed links in the production build.">Open</a></li>
+        <li><span>Bloodwork<br><small class="fine">Not on file</small></span><span class="badge bad">Missing</span></li>
+      </ul></div>
+      <div class="card">
+        <div class="ch"><h3>Adverse events</h3><button class="btn sm ghost" type="button" id="aeBtn" aria-expanded="false" aria-controls="aeForm">Report adverse event</button></div>
+        <form id="aeForm" class="stackv" hidden novalidate>
+          <div><label for="aeWhat">What happened</label><textarea id="aeWhat" rows="3" aria-describedby="aeErr"></textarea><p class="err" id="aeErr" hidden></p></div>
+          <div class="fgrid2"><div><label for="aeDate">Onset</label><input type="date" id="aeDate"></div><div><label for="aeSev">Severity</label><select id="aeSev"><option>Mild</option><option>Moderate</option><option>Severe</option></select></div></div>
+          <div><label for="aeAct">Action taken</label><select id="aeAct"><option>Monitor</option><option>Pause treatment</option><option>Stop treatment</option><option>Refer to in-person or emergency care</option></select></div>
+          <label class="check"><input type="checkbox" id="aeEsc" checked><span>Escalate to the medical director</span></label>
+          <div><button class="btn sm" type="submit">Submit report</button></div>
+        </form>
+        <p class="fine" id="aeDone" role="status"></p>
+      </div>
+      <div class="card"><h3>Audit trail</h3><ul class="audit" id="audit"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section data-view="schedule" class="stackv" hidden>
+  <div class="phead"><div><h1 tabindex="-1">Schedule</h1><p id="sToday"></p></div></div>
+  <div class="card"><h3>Today</h3><ul class="sched" id="sSched"></ul></div>
+  <div class="grid2">
+    <div class="card"><h3>Availability by jurisdiction</h3><ul class="list"><li><span>Arizona</span><span class="badge ok">Video and referral</span></li><li><span>New Mexico</span><span class="badge warn">License renewal pending</span></li></ul></div>
+    <div class="card"><h3>Visit rules</h3><ul class="ticks"><li>New patients need an in-person exam on file before prescribing</li><li>Failed or dropped video never counts as an exam</li><li>Recording is off unless the owner consents</li></ul></div>
+  </div>
+</section>
+
+<section data-view="credentials" class="stackv" hidden>
+  <div class="phead"><div><h1 tabindex="-1">Credentials</h1><p>Checked nightly against state board records (synthetic).</p></div><span class="badge ok">MFA on · authenticator app</span></div>
+  <div class="tblwrap"><table class="stack"><thead><tr><th>State</th><th>License</th><th>Status</th><th>Expires</th><th>Verified</th></tr></thead><tbody id="licRows"></tbody></table></div>
+  <div class="grid2">
+    <div class="card"><h3>Jurisdictions</h3><p style="font-size:15px">Arizona and New Mexico. You're only assigned cases where your license is active, and an expired license removes you from that state's queue automatically.</p></div>
+    <div class="card"><h3>Security</h3><ul class="list"><li><span>Multi-factor sign-in</span><span class="badge ok">On</span></li><li><span>Last sign-in</span><span>Today, 8:30 AM</span></li><li><span>Active sessions</span><span>1</span></li></ul></div>
+  </div>
+</section>
+
+</main>
+</div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const $=MD.$,$$=MD.$$,esc=MD.esc;
+const today=new Date();today.setHours(0,0,0,0);
+const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const tnow=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const days=(a,b)=>Math.round((b-a)/864e5);
+const ME='Dr. Daniel Reyes, DVM';
+
+/* routing */
+const VIEWS=['dashboard','cases','encounter','schedule','credentials'];
+const route=focus=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='dashboard';
+ $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+ $$('.side a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(focus){const h=$(`[data-view="${v}"] h1`);if(h)h.focus()}};
+addEventListener('hashchange',()=>route(true));route(false);
+
+/* synthetic data */
+const LIC=[{st:'Arizona',no:'AZ-VET-000000',exp:new Date(2027,5,30),ver:new Date(2026,10,3)},{st:'New Mexico',no:'NM-VET-000000',exp:new Date(2026,11,31),ver:new Date(2026,10,3),note:'Renewal submitted Nov 20'}];
+const CASES=[
+ {pet:'Biscuit',sp:'Golden retriever, 11',owner:'Sarah Chen',st:'Arizona',area:'Mobility',v:'ok',vt:'Current · exam Aug 14, 2026',next:'Video visit today, 9:00 AM',link:'#encounter'},
+ {pet:'Juniper',sp:'Labrador mix, 11',owner:'Priya S.',st:'Arizona',area:'Mobility',v:'ok',vt:'Current · exam Jul 2, 2026',next:'Sign 4-week check-in note'},
+ {pet:'Otis',sp:'German Shepherd, 9',owner:'Mark T.',st:'Arizona',area:'Recovery',v:'ok',vt:'Current · exam Nov 18, 2026',next:'Review surgical records'},
+ {pet:'Pepper',sp:'Border Collie, 8',owner:'Alex M.',st:'Arizona',area:'Digestive',v:'bad',vt:'VCPR expired: in-person exam required',next:'Blocked · refer for in-person exam'},
+ {pet:'Lulu',sp:'Corgi, 13',owner:'Dana R.',st:'New Mexico',area:'Digestive',v:'warn',vt:'No exam on file',next:'Book exam with referral clinic'}];
+const SCHED=[{t:'9:00 AM',pet:'Biscuit',owner:'Sarah Chen',what:'Video follow-up',mod:'Video',link:'#encounter'},{t:'10:30 AM',pet:'Juniper',owner:'Priya S.',what:'4-week check-in',mod:'Video'},{t:'1:00 PM',pet:'Otis',owner:'Mark T.',what:'Initial consultation',mod:'Video'},{t:'3:30 PM',pet:'Pepper',owner:'Alex M.',what:'Call: in-person exam needed',mod:'Phone'}];
+const longDay=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+$('#dToday').textContent=`${longDay} · 4 visits, 1 blocked case`;$('#sToday').textContent=longDay;
+
+const licState=l=>{const d=days(today,l.exp);return d<0?['bad','Expired']:d<=60?['warn',`Expires in ${d} days`]:['ok','Active']};
+$('#kLic').textContent=LIC.filter(l=>licState(l)[0]!=='ok').length;
+$('#dLic').innerHTML=LIC.map(l=>{const[c,t]=licState(l);return`<li><span>${l.st}<br><small class="fine">Expires ${fmt(l.exp)}${l.note?' · '+l.note:''}</small></span><span class="badge ${c}">${t}</span></li>`}).join('');
+$('#licRows').innerHTML=LIC.map(l=>{const[c,t]=licState(l);return`<tr><td data-l="State">${l.st}</td><td data-l="License">${l.no} <span class="fine">(synthetic)</span></td><td data-l="Status"><span class="badge ${c}">${t}</span></td><td data-l="Expires">${fmt(l.exp)}${l.note?`<br><span class="fine">${l.note}</span>`:''}</td><td data-l="Verified">${fmt(l.ver)}</td></tr>`}).join('');
+const schedRow=s=>`<li><b>${s.t}</b><span>${s.link?`<a href="${s.link}">${s.pet}</a>`:s.pet} · ${s.owner}<small>${s.what}</small></span><span class="badge">${s.mod}</span></li>`;
+$('#dSched').innerHTML=SCHED.map(schedRow).join('');$('#sSched').innerHTML=SCHED.map(schedRow).join('');
+$('#dCases').innerHTML=CASES.map(c=>`<li><span>${c.link?`<a href="${c.link}">${c.pet}</a>`:`<b>${c.pet}</b>`} · ${c.area}</span><span class="badge ${c.v}">${c.v==='ok'?'VCPR current':c.v==='bad'?'Blocked':'Exam needed'}</span></li>`).join('');
+$('#caseRows').innerHTML=CASES.map(c=>`<tr><td data-l="Patient">${c.link?`<a href="${c.link}">${c.pet}</a>`:c.pet}<br><span class="fine">${c.sp}</span></td><td data-l="Owner">${c.owner}</td><td data-l="State">${c.st}</td><td data-l="Concern">${c.area}</td><td data-l="VCPR status"><span class="badge ${c.v}">${c.vt}</span></td><td data-l="Next action">${c.next}</td></tr>`).join('');
+
+/* audit trail */
+const AUD=[{t:'8:41 AM',a:'System · md-intake-2026.11',x:'Intake summary drafted'},{t:'8:42 AM',a:'System · md-scribe-2026.11',x:'Visit note draft created'},{t:'8:58 AM',a:'Sarah Chen (owner)',x:'Joined the waiting room'}];
+const log=(a,x)=>{AUD.push({t:tnow(),a,x});renderAudit()};
+const renderAudit=()=>{$('#audit').innerHTML=AUD.slice().reverse().map(e=>`<li><time>${e.t}</time><span><b>${esc(e.a)}</b> · ${esc(e.x)}</span></li>`).join('')};renderAudit();
+
+/* VCPR */
+const EX={aug:{date:new Date(2026,7,14),clinic:'Saguaro Animal Clinic, Tempe AZ'},old:{date:new Date(2025,9,2),clinic:'Saguaro Animal Clinic, Tempe AZ'},none:null};
+const S={scen:'aug',attest:false,consent:false,dec:null,decRec:false,signed:false,versions:[],sent:false};
+const exam=()=>EX[S.scen];
+const examOk=()=>{const e=exam();return!!e&&days(e.date,today)<=365};
+const renderVcpr=()=>{const e=exam(),ok=examOk();
+ $('#vcprTxt').textContent=e?`In-person exam on file: ${fmt(e.date)}, ${e.clinic}, ${days(e.date,today)} days ago.`:'No in-person exam on file.';
+ $('#vcprBadge').innerHTML=ok?(S.attest?'<span class="badge ok">VCPR current</span>':'<span class="badge warn">Attestation needed</span>'):`<span class="badge bad">${e?'Exam over 12 months old':'No exam'}</span>`;
+ $('#vcprBlock').hidden=ok};
+$('#scen').addEventListener('change',e=>{S.scen=e.target.value;log(ME,`Test scenario set: ${e.target.selectedOptions[0].text}`);renderVcpr();renderChecks()});
+$('#attest').addEventListener('change',e=>{S.attest=e.target.checked;if(S.attest)log(ME,'Attested VCPR');renderVcpr();renderChecks()});
+$('#reqExam').addEventListener('click',()=>{log(ME,'Requested in-person exam at a referral clinic');MD.toast('In-person exam requested. The care team will book it with the owner.')});
+
+/* video visit */
+let tid=null,secs=0;
+const vShow=(ids)=>['vStart','vDrop','vRe','vEnd'].forEach(i=>$('#'+i).hidden=!ids.includes(i));
+const clock=()=>{$('#vTimer').textContent=`${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`};
+const run=on=>{clearInterval(tid);if(on)tid=setInterval(()=>{secs++;clock()},1000)};
+$('#vStart').addEventListener('click',()=>{$('#vState').textContent='Visit in progress';vShow(['vDrop','vEnd']);$('#vWarn').hidden=true;clock();run(true);log(ME,'Started video visit')});
+$('#vDrop').addEventListener('click',()=>{$('#vState').textContent='Connection lost';vShow(['vRe','vEnd']);$('#vWarn').hidden=false;run(false);log('System','Video connection dropped; visit not marked complete')});
+$('#vRe').addEventListener('click',()=>{$('#vState').textContent='Visit in progress · reconnected';vShow(['vDrop','vEnd']);$('#vWarn').hidden=true;run(true);log(ME,'Reconnected video visit')});
+$('#vEnd').addEventListener('click',()=>{const dropped=!$('#vWarn').hidden;run(false);vShow([]);$('#vState').textContent=dropped?'Visit ended after a dropped connection · not counted as complete':'Visit ended · video observation only';log(ME,dropped?'Ended visit after dropped connection (incomplete)':'Ended video visit')});
+$('#recConsent').addEventListener('change',e=>{const r=$('#recOn');r.disabled=!e.target.checked;if(!e.target.checked){r.checked=false}renderRec();log(ME,e.target.checked?'Recorded owner consent to recording':'Owner recording consent removed')});
+$('#recOn').addEventListener('change',()=>{renderRec();log(ME,$('#recOn').checked?'Recording started':'Recording stopped')});
+const renderRec=()=>{const on=$('#recOn').checked;$('#recBadge').textContent=on?'Recording on':'Recording off';$('#recBadge').className='badge'+(on?' warn':'')};
+
+/* note: sign and amend, never overwrite */
+const renderVers=()=>{$('#versions').innerHTML=S.versions.map(v=>`<li><details><summary>Version ${v.n} · ${v.kind} · signed by ${v.by} · ${v.at}</summary><div class="ro">${esc(v.text)}</div></details></li>`).join('')};
+const stamp=()=>`${fmt(new Date())}, ${tnow()}`;
+$('#signNote').addEventListener('click',()=>{const t=$('#soap').value.trim(),err=$('#soapErr');
+ const bad=!t?'Write the note before signing.':/to complete|summarize from/i.test(t)?'Replace the bracketed placeholders with your findings before signing.':'';
+ err.hidden=!bad;err.textContent=bad;$('#soap').setAttribute('aria-invalid',bad?'true':'false');if(bad){$('#soap').focus();return}
+ S.signed=true;S.versions.push({n:1,kind:'Original',by:ME,at:stamp(),text:t});$('#soap').readOnly=true;$('#signNote').hidden=true;$('#amendBtn').hidden=false;
+ $('#noteBadge').className='badge ok';$('#noteBadge').textContent='Signed · version 1';renderVers();log(ME,'Verified and signed visit note, version 1')});
+$('#amendBtn').addEventListener('click',()=>{$('#amendBox').hidden=false;$('#amend').focus()});
+$('#signAmend').addEventListener('click',()=>{const t=$('#amend').value.trim();if(!t){$('#amend').setAttribute('aria-invalid','true');$('#amend').focus();return}
+ $('#amend').setAttribute('aria-invalid','false');const n=S.versions.length+1;S.versions.push({n,kind:'Amendment',by:ME,at:stamp(),text:t});$('#amend').value='';$('#amendBox').hidden=true;
+ $('#noteBadge').textContent=`Signed · version ${n}`;renderVers();log(ME,`Signed amendment, version ${n}`)});
+
+/* decision */
+const DEC={advise:'Advise only',refer:'Refer',tests:'Request tests',decline:'Decline treatment',plan:'Propose care plan'};
+$('#decOpts').addEventListener('change',e=>{S.dec=e.target.value;S.decRec=false;$('#decStatus').textContent='';$('#rxPanel').hidden=S.dec!=='plan';renderChecks()});
+$('#consent').addEventListener('change',e=>{S.consent=e.target.checked;renderChecks()});
+$('#rat').addEventListener('input',()=>{if(S.decRec){S.decRec=false;$('#decStatus').textContent='Rationale changed. Record the decision again.'}renderChecks()});
+$('#recDec').addEventListener('click',()=>{const r=$('#rat').value.trim(),err=$('#ratErr');
+ const bad=!S.dec?'Choose a decision first.':r.length<10?'Write a rationale of at least a sentence.':'';
+ err.hidden=!bad;err.textContent=bad;$('#rat').setAttribute('aria-invalid',r.length<10&&S.dec?'true':'false');if(bad){(S.dec?$('#rat'):$('#decOpts input')).focus();return}
+ S.decRec=true;$('#decStatus').textContent=`Recorded: ${DEC[S.dec]} · ${stamp()}${S.dec==='decline'?' · staff cannot override this decline':''}`;
+ log(ME,`Decision recorded: ${DEC[S.dec]}${$('#alts').checked?' · alternatives discussed':''}${S.consent?' · consent on file':''}`);renderChecks()});
+
+/* prescription order */
+const FORM={bpc157:true,tb500:true,kpv:false};
+$('#rxComp').innerHTML+=Object.entries(MD.COMPOUNDS).map(([k,c])=>`<option value="${k}">${c.name}</option>`).join('');
+const FIELDS=['#rxStr','#rxDose','#rxFreq','#rxQty','#rxFu'];
+const checks=()=>{const e=exam(),ok=examOk(),comp=$('#rxComp').value,filled=FIELDS.every(s=>$(s).value.trim());
+ return[
+  ['License active in Arizona',true,'Active through Jun 30, 2027'],
+  ['VCPR established and current',ok&&S.attest,!e?'No exam on file':!ok?'Exam is more than 12 months old':!S.attest?'Attest the VCPR in the VCPR card':'Attested by Dr. Reyes'],
+  ['In-person exam within 12 months',ok,e?`${fmt(e.date)} · ${days(e.date,today)} days ago`:'No exam on file'],
+  ['Signed owner consent',S.consent,S.consent?'On file':'Confirm the signed consent in the decision card'],
+  ['Decision and rationale recorded',S.decRec&&S.dec==='plan',S.decRec?'Recorded':'Record the decision first'],
+  ['Order details complete',filled,filled?'Strength, dose, frequency, quantity and follow-up entered':'Enter strength, dose, frequency, quantity and follow-up'],
+  ['Pharmacy accepts compound',!!comp&&FORM[comp],!comp?'Choose a compound':FORM[comp]?'On the partner pharmacy formulary':`${MD.COMPOUNDS[comp].name} isn't on the partner pharmacy formulary`]]};
+const renderChecks=()=>{if(S.sent)return;const c=checks(),fails=c.filter(x=>!x[1]),rx=MD.flags.rx;
+ $('#ckList').innerHTML=c.map(([n,ok,d])=>`<li><span>${n}<small>${esc(d)}</small></span><span class="badge ${ok?'ok':'bad'}">${ok?'Pass':'Not met'}</span></li>`).join('');
+ const block=[...(rx?[]:['Prescriptions are off until clinical and regulatory sign-off.']),...fails.map(f=>f[0])];
+ $('#rxGate').hidden=!block.length;
+ $('#rxGate').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong>Can't send yet</strong><ul class="dots" style="margin-top:6px">${block.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
+ $('#rxSend').disabled=!!block.length};
+['#rxComp',...FIELDS,'#rxRef'].forEach(s=>{$(s).addEventListener('input',renderChecks);$(s).addEventListener('change',renderChecks)});
+const STEPS=['Draft','Clinician signed','Compliance review','Pharmacy accepted or rejected','Prepared','Shipped','Delivered or exception'];
+$('#rxSend').addEventListener('click',()=>{if($('#rxSend').disabled)return;S.sent=true;
+ $$('#rxFields input,#rxFields select,#decOpts input,#rat').forEach(i=>i.disabled=true);$('#rxSend').hidden=true;$('#rxGate').hidden=true;
+ $('#rxBadge').className='badge info';$('#rxBadge').textContent='Compliance review';$('#pipeBox').hidden=false;
+ $('#pipe').innerHTML=STEPS.map((s,i)=>`<li class="${i<2?'done':i===2?'now':''}">${s}${i===2?' · now':''}</li>`).join('');
+ log(ME,`Signed prescription order RX-20126 (${MD.COMPOUNDS[$('#rxComp').value].name}); sent to compliance review`)});
+
+/* adverse events */
+$('#aeBtn').addEventListener('click',()=>{const f=$('#aeForm'),open=f.hidden;f.hidden=!open;$('#aeBtn').setAttribute('aria-expanded',open);if(open)$('#aeWhat').focus()});
+$('#aeForm').addEventListener('submit',e=>{e.preventDefault();const w=$('#aeWhat').value.trim(),err=$('#aeErr');
+ err.hidden=!!w;err.textContent=w?'':'Describe what happened.';$('#aeWhat').setAttribute('aria-invalid',w?'false':'true');if(!w){$('#aeWhat').focus();return}
+ const esc2=$('#aeEsc').checked;$('#aeForm').hidden=true;$('#aeBtn').setAttribute('aria-expanded','false');
+ $('#aeDone').textContent=`Report AE-0007 filed · ${$('#aeSev').value} · ${$('#aeAct').value}${esc2?' · escalated to the medical director':''}.`;
+ log(ME,`Adverse event AE-0007 reported (${$('#aeSev').value})${esc2?', escalated to medical director':''}`);$('#aeForm').reset()});
+
+renderVcpr();renderChecks();
+}
+</script>
+</body>
+</html>

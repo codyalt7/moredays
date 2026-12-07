@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Days</title>
+<meta name="description" content="Personalized veterinary care designed around your dog's mobility, recovery, healthy aging and quality of life.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='5.5' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.steps.v{grid-template-columns:1fr;gap:34px;padding-left:44px}
+.steps.v::before{left:11px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+.steps.v li{padding-top:0}.steps.v .dot{left:-44px}
+.md{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:center;margin-top:clamp(40px,5vw,64px);border-top:1px solid rgba(244,242,232,.22);padding-top:clamp(32px,4vw,48px)}
+.md .slot{aspect-ratio:4/5;border-radius:18px}
+.md blockquote{margin:0 0 14px;font:italic 400 clamp(22px,2.2vw,30px)/1.35 var(--serif)}
+.pharm{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-top:28px;border:1px solid rgba(244,242,232,.22);border-radius:20px;padding:22px 26px}
+.pharm p{opacity:.85}.pharm strong{font:500 22px var(--serif);display:block;opacity:1}
+.lineup{border-radius:24px;aspect-ratio:16/7;margin-bottom:20px}
+.consult{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 28px}
+.consult p{max-width:46em;color:var(--mute)}.consult strong{color:var(--ink)}
+.kit{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,112px)}
+.kit .slot{aspect-ratio:4/3;border-radius:24px}
+.kit ul{display:grid;gap:18px;margin-top:24px}.kit li b{display:block;font:500 21px var(--serif)}.kit li span{color:var(--mute);font-size:16px}
+.science ul{margin:28px 0 32px;display:grid;gap:0}
+.science li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.science li b{font:500 19px var(--serif)}.science li span{color:var(--mute)}
+.faqgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:40px clamp(32px,6vw,96px);align-items:start}
+.side3{display:grid;gap:16px;margin-top:28px}
+.elig{gap:12px}.eres{display:grid;gap:12px}.eres p{color:var(--mute);font-size:15px}.eres b{color:var(--ink)}
+.prices{display:grid;gap:6px;font-size:15px}.prices div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.prices strong{font:500 20px var(--serif)}
+@media (max-width:900px){.closing{min-height:600px}.closing::after{background:linear-gradient(180deg,rgba(16,32,26,.1) 0,rgba(16,32,26,.6) 42%,rgba(16,32,26,.85))}}
+@media (min-width:901px){.closing{min-height:clamp(560px,50vw,760px)}.closing .wrap{padding-left:max(52%,20px)}.closing::after{background:linear-gradient(180deg,transparent 45%,rgba(16,32,26,.55)),linear-gradient(90deg,transparent 36%,rgba(16,32,26,.6) 58%,rgba(16,32,26,.72))}}
+.mpic{aspect-ratio:2/1;border-radius:28px}
+@media (max-width:760px){.mpic{aspect-ratio:4/3}.clin{aspect-ratio:4/3!important}}
+.clin{aspect-ratio:21/9;border-radius:24px;margin:0 0 clamp(40px,5vw,64px)}
+@media (max-width:900px){.md,.kit,.faqgrid{grid-template-columns:1fr}.md .slot{max-width:280px}.science li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body data-page="home" data-dock>
+<header id="hdr"></header>
+<main id="main">
+
+<!-- 01 Emotion -->
+<section class="hero comp" id="hero" aria-labelledby="h1" data-hide-dock>
+  <div class="hbg"><img id="heroImg" src="img/hero.webp" alt="A woman walking her senior golden retriever on a sunlit morning path" fetchpriority="high"></div>
+  <div class="hcopy"><div>
+    <p class="eyebrow">The future of pet healthcare</p>
+    <h1 id="h1">Because forever isn't long enough.</h1>
+    <p class="sub">Personalized veterinary care designed around your dog's mobility, recovery, healthy aging and quality of life.</p>
+    <div class="acts"><a class="btn" data-cta="primary" href="#"></a><a class="tlink" data-cta="secondary" href="#"></a></div>
+    <p class="hnote" data-req="pre">Launching first in Arizona. No payment required to join.</p>
+    <p class="hnote" data-req="live price">$49 veterinary consultation · Care plans from $149/mo · Cancel anytime</p>
+  </div></div>
+  <a class="hot cta" href="waitlist.html" aria-label="Join the Waitlist"></a>
+  <a class="hot sec" href="care.html" aria-label="Explore Our Care"></a>
+</section>
+
+<section class="band" id="mission" aria-labelledby="mish">
+  <div class="wrap">
+    <div class="head mhead">
+      <div><p class="eyebrow">Our mission</p>
+      <h2 id="mish">More good days, for every dog, for as long as you have together.</h2></div>
+      <div><p class="lead">Dogs give us their whole lives. As they get older, the small things change first: a slower start in the morning, a shorter walk, a pause at the bottom of the stairs. More Days connects you with a veterinarian who has time for those changes, and a plan built around your dog.</p>
+      <p class="lead" style="margin-top:16px;color:var(--ink)">We can't promise more years. We can help you take better care of the ones you have.</p></div>
+    </div>
+    <div class="slot mpic" data-img="mission" data-alt="A woman embracing her senior brindle dog"></div>
+  </div>
+</section>
+
+<!-- 02 Credibility -->
+<section class="band dark" id="standards" aria-labelledby="crh">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Veterinary-led</p><h2 id="crh">Real veterinarians. Clear standards. Care for one dog at a time.</h2></div><p>Every decision about your dog's care is made by a licensed veterinarian, never by a sales plan or an algorithm.</p></div>
+    <div class="slot deep clin" data-img="clinical" data-alt="A veterinarian examining a border collie with its owner in a modern clinic"></div>
+    <div class="pillars">
+      <div><h3>Veterinary leadership</h3><p>A medical director owns our clinical policies, reviews the evidence and monitors safety. Veterinarians can advise, refer, test or decline.</p></div>
+      <div><h3>Transparent standards</h3><p>We publish how we evaluate evidence, what we prescribe and why, and where the limits are, including what isn't yet known.</p></div>
+      <div><h3>Personalized care</h3><p>Every plan starts with your dog's history, an exam and a real conversation. Nothing is chosen from a menu.</p></div>
+    </div>
+    <div class="md" data-req="samples">
+      <div class="slot deep" data-img="vet-1"></div>
+      <div><blockquote>"Our job is to tell owners the truth about what helps, what might, and what won't."</blockquote><p><b>Dr. Maya Okafor, DVM</b> · Medical Director<span class="smp">Sample</span></p><p style="opacity:.8;margin-top:6px">16 years in orthopedics and rehabilitation. Leads clinical policy, evidence review and safety monitoring.</p></div>
+    </div>
+    <div class="empty" data-unless="samples" style="margin-top:40px"><strong>Our medical director</strong><p>Introduced here, with verified credentials, before we offer care.</p></div>
+  </div>
+</section>
+
+<!-- 03 Healthcare solution -->
+<section class="band" id="care" aria-labelledby="careh">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Care</p><h2 id="careh">Care for the changes that matter most</h2></div><p>Four areas where a veterinarian can make a real difference in how your dog feels day to day.</p></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<!-- 04 Products: only when treatment-specific content is authorized -->
+<section class="band alt" id="plans" aria-labelledby="plh">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Care plans</p><h2 id="plh">Prescribed by your vet. Delivered to your door.</h2></div><p data-req="treat">If your veterinarian decides it's right for your dog, they'll prescribe a plan. It's compounded for your dog by a licensed pharmacy and shipped to you.</p><p data-unless="treat">Care plans, products and pricing are published once they're authorized. Join the waitlist to see them first.</p></div>
+    <div data-req="treat">
+      <div class="slot lineup ivory" data-optional data-img="lineup" data-alt="The More Days product lineup"></div>
+      <div class="plans" id="planGrid"></div>
+      <div class="consult" data-req="price"><p><strong>Every plan starts with a $49 veterinary consultation,</strong> credited to your first month if your vet prescribes a plan. You're never charged for a plan your vet hasn't approved.</p><a class="btn ghost sm" href="pricing.html">See full pricing</a></div>
+      <div class="kit">
+        <div class="slot ivory" data-img="unboxing" data-alt="An open More Days delivery box"></div>
+        <div><p class="eyebrow">Delivery</p><h2>What arrives at your door</h2>
+          <ul><li><b>Compounded for your dog</b><span>Prepared by a licensed US pharmacy from your vet's prescription.</span></li><li><b>Shipped cold</b><span>Insulated packaging keeps medication at the right temperature.</span></li><li><b>Supplies and instructions</b><span>Everything you need, with step-by-step guidance written for owners.</span></li><li><b>Help when you need it</b><span>Message your care team, or book a video walkthrough.</span></li></ul></div>
+      </div>
+    </div>
+    <div class="gate" data-unless="treat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><strong>Published at launch.</strong> Plan details and product imagery appear here once clinical and regulatory sign-off is complete. Switch the prototype to Live to preview them.</p></div>
+  </div>
+</section>
+
+<!-- 05 How it works -->
+<section class="band" id="how" aria-labelledby="howh">
+  <div class="wrap split">
+    <div class="slot cool" data-img="telehealth" data-alt="A man on a video visit with a veterinarian, his beagle beside him"></div>
+    <div>
+      <p class="eyebrow">How it works</p><h2 id="howh" style="margin-bottom:36px">A relationship with a vet, not a product picked from a menu</h2>
+      <ol class="steps v">
+        <li><span class="dot" aria-hidden="true"></span><p class="when">Assessment</p><h3>Tell us about your dog</h3><p>History, medications, routine and what you've noticed. Not sure about something? You can say so.</p></li>
+        <li><span class="dot" aria-hidden="true"></span><p class="when">Veterinary evaluation</p><h3>Meet your veterinarian</h3><p>A video visit with a licensed vet who reviews your dog's records, with an in-person exam where it's required.</p></li>
+        <li><span class="dot" aria-hidden="true"></span><p class="when">Personalized care</p><h3>Get a plan made for your dog</h3><p>Options, risks, costs and alternatives, explained plainly. Your vet may also refer you, suggest tests or advise against treatment.</p></li>
+        <li><span class="dot" aria-hidden="true"></span><p class="when">Follow-up</p><h3>Care that adjusts</h3><p>Share how your dog is doing. Your vet checks in, and adjusts or stops treatment when that makes sense.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Science -->
+<section class="band alt science" id="science" aria-labelledby="sch">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Our science</p><h2 id="sch">Science, stated plainly</h2>
+      <ul>
+        <li><b>Evidence</b><span>For every treatment, we say what kind of evidence exists and whether it comes from dogs, other animals or people.</span></li>
+        <li><b>Research</b><span>Our medical director reviews new research and updates our guidance, with dates and sources.</span></li>
+        <li><b>Safety</b><span>Side effects are tracked and reviewed. Any concern goes straight to a veterinarian.</span></li>
+        <li><b>Limitations</b><span>Remote care has limits, and not every dog is a candidate. We'll tell you when your dog needs to be seen in person.</span></li>
+      </ul>
+      <a class="btn ghost sm" href="science.html">Read our science and standards</a>
+    </div>
+    <div class="slot cool" data-img="science" data-alt="A contemporary laboratory"></div>
+  </div>
+</section>
+
+<!-- 07 Trust -->
+<section class="band dark" id="vets" aria-labelledby="veth">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Our veterinarians</p><h2 id="veth">The people behind your dog's care</h2></div><p>Every More Days veterinarian is licensed in the state where your dog lives, and every license is verified before their first visit.</p></div>
+    <div data-vets></div>
+    <div class="pharm" data-req="samples"><div><p class="eyebrow" style="margin-bottom:6px">Pharmacy partner</p><strong>Desert Ridge Compounding Pharmacy<span class="smp">Sample</span></strong><p>Licensed in Arizona · 503A compounding pharmacy · license numbers listed on our standards page</p></div><a class="tlink" href="science.html#pharmacy" style="color:inherit">How we choose pharmacies</a></div>
+    <div class="empty" data-unless="samples" style="margin-top:28px"><strong>Our pharmacy partner</strong><p>Named here, with its licenses, before any medication is dispensed.</p></div>
+  </div>
+</section>
+
+<section class="band" id="stories" aria-labelledby="sth" data-req="samples">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Stories</p><h2 id="sth">Owners, in their own words</h2></div><p>Real stories from real owners, shared with their permission. Figures come from our own follow-up data, with how we measured them.</p></div>
+    <div class="stats"><div><strong>00%</strong><p>of owners reporting more comfortable walks at 12 weeks</p></div><div><strong>0.0</strong><p>average veterinary check-ins in the first 90 days</p></div><div><strong>0.0/5</strong><p>average owner rating of their veterinarian</p></div></div>
+    <p class="fine" style="margin-bottom:40px">How we measure: owner-reported scores at each check-in, with sample size and dates linked. <span class="smp">Sample figures</span></p>
+    <div data-stories></div>
+  </div>
+</section>
+
+<!-- 08 Objections -->
+<section class="band alt" id="faq" aria-labelledby="faqh">
+  <div class="wrap faqgrid">
+    <div>
+      <p class="eyebrow">Questions</p><h2 id="faqh">Answered plainly</h2>
+      <div class="side3">
+        <div class="panel elig"><label for="eSt">Is More Days available where you live?</label><select id="eSt"></select><div class="eres" id="eRes" role="status" aria-live="polite"></div></div>
+        <div class="panel" data-req="price"><p class="lbl" style="margin:0">Pricing at a glance</p><div class="prices"><div><span>Veterinary consultation</span><strong>$49</strong></div><div><span>Care plans, monthly</span><strong>$149 to $289</strong></div></div><a class="tlink" href="pricing.html">See full pricing</a></div>
+        <div class="sos" role="note"><strong>If your dog needs help now</strong><p>Don't wait for us. Call your veterinarian or the nearest emergency animal hospital.</p><p>Suspected poisoning: ASPCA Animal Poison Control, (888) 426-4435. A fee may apply.</p></div>
+      </div>
+    </div>
+    <div>
+      <details class="q"><summary>Is More Days available now?</summary><div class="ans"><p data-req="pre">Not yet. We're launching first in Arizona. Join the waitlist for early access; there's no payment and no medical information required.</p><p data-req="live">Yes, in Arizona, with more states as our veterinarians are licensed there.</p></div></details>
+      <details class="q"><summary>What does a veterinarian evaluate?</summary><div class="ans"><p>Concerns like mobility, recovery after injury or surgery, digestive problems and changes that come with age. Your vet reviews your dog's history and records, and may ask for an in-person exam or tests.</p></div></details>
+      <details class="q"><summary>Will my dog get a prescription?</summary><div class="ans"><p>Not necessarily. Your vet may suggest changes at home, refer you to a specialist or your local clinic, ask for tests, or decide a plan isn't right for your dog. If they don't prescribe, the consultation is the only charge.</p></div></details>
+      <details class="q" data-req="treat"><summary>What are peptides?</summary><div class="ans"><p>Peptides are short chains of amino acids, the building blocks of proteins. Some are being studied for their roles in tissue repair, inflammation and gut health. Much of that research is early, and much of it is in lab animals, so your vet will explain what's known, what isn't, and the alternatives.</p></div></details>
+      <details class="q" data-req="treat"><summary>Are compounded medications FDA-approved?</summary><div class="ans"><p>No. Compounded medications aren't FDA-approved. They're prepared by a licensed pharmacy for one patient, on a veterinarian's prescription. Your vet will also tell you about approved options that could work for your dog.</p></div></details>
+      <details class="q"><summary>How much does it cost?</summary><div class="ans"><p data-req="price">A $49 consultation, then $149 to $289 a month if your vet prescribes a plan, with the $49 credited to your first month. Every charge is itemized before you pay.</p><p data-unless="price">We'll publish every fee before launch. Joining the waitlist is free, and you'll see the full cost before you're ever asked to pay.</p></div></details>
+      <details class="q"><summary>Can I pause or cancel?</summary><div class="ans"><p>Yes, anytime from your account, before your next billing date. Your vet can also pause or stop treatment at a check-in.</p></div></details>
+      <details class="q"><summary>What if it's an emergency?</summary><div class="ans"><p>Go to in-person care right away. Signs that can't wait include:</p><ul><li>Trouble breathing, or pale or blue gums</li><li>Collapse, seizures or being unable to stand</li><li>Repeated vomiting, or a swollen, tight belly</li><li>Heavy bleeding or a serious injury</li><li>Suspected poisoning</li></ul></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Reconnect -->
+<section class="closing" aria-labelledby="clh" data-hide-dock>
+  <div class="slot" data-img="closing" data-alt="A woman and her terrier on a coastal trail at golden hour"></div>
+  <div class="wrap"><p class="eyebrow" style="color:#E7E1D2;margin:0">More walks. More adventures.</p><h2 id="clh">Here's to more days together.</h2><p class="lead" style="color:#E7E1D2;max-width:30em">Discover a more personal approach to your best friend's healthcare.</p><a class="btn" data-cta="primary" href="#"></a></div>
+</section>
+</main>
+<footer id="ftr"></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,esc}=MD;
+$('#tiles').innerHTML=MD.CARE_AREAS.map(a=>`<a class="tile" href="care.html#${a.id}"><div class="pic photo"><div class="slot" data-img="area-${a.id}" data-crop="m" data-alt=""></div></div><h3>${a.name}</h3><p class="tg">${a.tag}</p><p>${a.blurb}</p><span class="more">Learn more →</span></a>`).join('');
+MD.fillSlots($('#tiles'));
+MD.renderPlans($('#planGrid'),false);
+const sel=$('#eSt'),res=$('#eRes');
+sel.innerHTML='<option value="">Select your state</option>'+MD.STATES.map(s=>`<option>${s}</option>`).join('');
+sel.addEventListener('change',()=>{const s=sel.value;if(!s){res.innerHTML='';return}
+  const ok=MD.LAUNCH_STATES.includes(s);
+  res.innerHTML=ok?(MD.mode==='live'?`<p><b>Good news: we're in ${esc(s)}.</b> Start with a short assessment.</p><a class="btn sm" href="assessment.html">Get Started</a>`:`<p><b>We're launching in ${esc(s)} first.</b> Join the waitlist for early access.</p><a class="btn sm" href="waitlist.html">Join the Waitlist</a>`)
+   :`<p><b>We're not in ${esc(s)} yet.</b> Join the waitlist and we'll tell you when we are. Your signup helps us decide where to go next.</p><a class="btn sm ghost" href="waitlist.html">Join the Waitlist</a>`;});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* More Days: launch configuration and catalog.
+   One place decides what is public. In production these values come from server-side
+   feature flags (never trusted from the browser); this prototype lets you preview both modes. */
+window.MD = window.MD || {};
+
+MD.MODES = {
+  prelaunch: {
+    label: 'Prelaunch',
+    primary: { text: 'Join the Waitlist', href: 'waitlist.html' },
+    flags: { waitlist: true, assess: false, checkout: false, rx: false, treat: true, price: true }
+  },
+  live: {
+    label: 'Live',
+    primary: { text: 'Get Started', href: 'assessment.html' },
+    flags: { waitlist: false, assess: true, checkout: true, rx: true, treat: true, price: true }
+  }
+};
+/* Prelaunch shows the whole site (care plans, peptides, product imagery, launch pricing) but nothing can be bought:
+   every conversion CTA goes to the waitlist, and the assessment, checkout and prescriptions stay off.
+   flags: assess = assessment funnel open · checkout = payments · rx = prescription orders
+   treat = treatment-specific plans, compounds and product imagery public · price = public pricing */
+MD.DEFAULT_MODE = 'prelaunch';
+
+/* Public site lock. It is on everywhere except previews: the claude.ai prototype, localhost and files opened
+   directly, which keep the full prototype. While it's on, every visitor sees prelaunch (waitlist) mode with sample content off,
+   the prototype bar is off, and the private pages below send visitors to the home page.
+   To see everything yourself, open any page with ?preview=<PREVIEW_KEY> added to the address. That browser
+   remembers it and shows the prototype bar; ?preview=off turns it off. The key keeps casual visitors out;
+   it is not a password (anyone who reads this file can find it). */
+MD.PUBLIC = !/claude|^localhost$|^127\.0\.0\.1$|^$/i.test(location.hostname);
+MD.PREVIEW_KEY = 'moredays-team';
+MD.PRIVATE_PAGES = ['assessment', 'account', 'clinician', 'ops', 'brand'];
+MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };
+MD.CONSULT = 49;
+MD.LAUNCH_STATES = ['Arizona'];
+
+/* Image map. src = desktop file, m = phone crop (both WebP), pos = focal point.
+   status: ready (file in /img) · pending (you've made it, file not received) · needed (not created yet).
+   Illustrative photography only: never presented as real patients, staff, facilities or outcomes. */
+MD.IMAGES = {
+  hero:            { src: 'img/hero.webp', m: 'img/hero-m.webp', status: 'ready', label: 'Homepage hero · woman walking her senior golden retriever (approved composite, copy in image)' },
+  mission:         { src: 'img/closing-embrace-brindle.webp', m: 'img/closing-embrace-brindle-m.webp', pos: '80% 40%', status: 'ready', label: 'Our mission · woman embracing her senior brindle mixed-breed dog (swapped with the final CTA so it doesn\'t echo the hero walk)' },
+  closing:         { src: 'img/mission-coast-terrier.webp', m: 'img/mission-coast-terrier-m.webp', pos: '25% 6%', status: 'ready', label: 'Final CTA · woman and terrier on a coastal trail ("More walks. More adventures.")' },
+  'area-mobility': { src: 'img/mobility-lab-fetch.webp', m: 'img/mobility-lab-fetch-m.webp', pos: '35% 50%', status: 'ready', label: 'Mobility · man playing fetch with his senior Labrador in a park' },
+  'area-recovery': { src: 'img/recovery-beagle-couch.webp', m: 'img/recovery-beagle-couch-m.webp', pos: '75% 50%', status: 'standin', label: 'Recovery · stand-in: woman and beagle resting at home (brief: young woman comforting a French bulldog)' },
+  'area-digestive':{ src: 'img/digestive-kitchen-frenchie.webp', m: 'img/digestive-kitchen-frenchie-m.webp', pos: '55% 50%', status: 'ready', label: 'Digestive health · older woman preparing food for her French bulldog in a bright kitchen' },
+  'area-healthy-aging': { src: 'img/aging-golden-home.webp', m: 'img/aging-golden-home-m.webp', pos: '70% 50%', status: 'standin', label: 'Healthy aging · stand-in: older man and senior golden at home (brief: retired man with a gray-muzzled German shepherd)' },
+  waitlist:        { src: 'img/recovery-beagle-couch.webp', m: 'img/recovery-beagle-couch-m.webp', pos: '80% 50%', status: 'ready', label: 'Waitlist · woman and beagle resting at home' },
+  clinical:        { src: 'img/clinical-exam-collie.webp', m: 'img/clinical-exam-collie-m.webp', pos: '60% 40%', status: 'ready', label: 'Clinical approach · veterinarian examining a border collie with its owner in a modern clinic' },
+  telehealth:      { src: 'img/telehealth-video-beagle.webp', m: 'img/telehealth-video-beagle-m.webp', pos: '80% 50%', status: 'ready', label: 'How it works · man on a veterinary video consultation with his beagle' },
+  science:         { src: 'img/science-lab.webp', m: 'img/science-lab-m.webp', pos: '40% 50%', status: 'ready', label: 'Our science · clean, contemporary laboratory, no people or botanicals' },
+  unboxing:        { src: 'img/delivery-unboxing.webp', m: 'img/delivery-unboxing-m.webp', status: 'ready', label: 'Delivery · More Days box opened (care-plan preview; brief adds an owner with their dog nearby)' },
+  lineup:          { src: '', status: 'pending', label: 'Care-plan preview · full product lineup · 16:9' },
+  'core-recovery': { src: 'img/product-core-recovery.webp', status: 'ready', label: 'Core Recovery carton and vial' },
+  'mobility-stack':{ src: 'img/product-mobility-stack.webp', status: 'ready', label: 'Mobility Stack package' },
+  'gut-reset':     { src: 'img/product-gut-reset.webp', status: 'ready', label: 'Gut Reset package' },
+  comprehensive:   { src: 'img/product-comprehensive.webp', status: 'ready', label: 'Comprehensive Care package' },
+  bpc157:          { src: 'img/product-bpc157.webp', status: 'ready', label: 'BPC-157 carton and vial' },
+  tb500:           { src: 'img/product-tb500.webp', status: 'ready', label: 'TB-500 carton and vial' },
+  kpv:             { src: 'img/product-kpv.webp', status: 'ready', label: 'KPV carton and vial' },
+  'vet-1':         { src: 'img/vet-portrait-1.webp', pos: '50% 20%', status: 'ready', label: 'DVM portrait · shown only with the sample vet profiles until a real veterinarian is named' },
+  'vet-2':         { src: '', status: 'needed', label: 'Real DVM portrait · 4:5' },
+  'vet-3':         { src: '', status: 'needed', label: 'Real DVM portrait · 4:5' },
+  'vet-4':         { src: '', status: 'needed', label: 'Real DVM portrait · 4:5' },
+  'story-1':       { src: '', status: 'needed', label: 'Real customer photo, with permission · 3:2' },
+  'story-2':       { src: '', status: 'needed', label: 'Real customer photo, with permission · 3:2' },
+  'story-3':       { src: '', status: 'needed', label: 'Real customer photo, with permission · 3:2' }
+};
+
+/* Where form submissions go. Every waitlist signup and veterinarian application is always kept in the visitor's
+   own browser, and is also sent as form fields (_kind = 'waitlist', 'waitlist-update' or 'vet-application'):
+   - netlify: true  -> on Netlify (a *.netlify.app address or joinmoredays.com), to Netlify Forms. Turn on form
+     detection in the Netlify dashboard (Forms) and redeploy once. The hidden form definitions are in
+     waitlist.html and veterinarians.html.
+   - endpoint: a form-backend URL (Formspree, a Google Apps Script web app, Basin, Getform...). Used instead of
+     Netlify Forms when set. */
+MD.FORMS = { endpoint: '', netlify: true };
+
+/* Care areas are always public: they describe concerns a vet evaluates, not treatments. */
+MD.CARE_AREAS = [
+  { id: 'mobility', tag: 'For the love of movement.', name: 'Mobility and joint health', short: 'Mobility', plan: 'mobility-stack', tint: 't1',
+    blurb: 'For dogs who are slowing down: stiffness after rest, shorter walks, a pause at the stairs.',
+    concerns: ['Stiffness after rest', 'Slower on stairs or getting into the car', 'Shorter walks, more time lying down', 'Changes in how they sit, stand or jump'] },
+  { id: 'recovery', tag: 'Care for every step of the journey.', name: 'Recovery and rehabilitation', short: 'Recovery', plan: 'core-recovery', tint: 't2',
+    blurb: 'For dogs healing from surgery or injury, and getting back to normal activity at the right pace.',
+    concerns: ['Healing after surgery or an injury', 'Soft-tissue strains and sprains', 'Returning to activity safely', 'Comfort and rest during recovery'] },
+  { id: 'digestive', tag: 'Thoughtful care for digestive wellness.', name: 'Digestive wellness', short: 'Digestive health', plan: 'gut-reset', tint: 't3',
+    blurb: 'For dogs with stomach trouble that keeps coming back.',
+    concerns: ['Recurring loose stools or vomiting', 'Changes in appetite or weight', 'A sensitive stomach that flares up', 'Food sensitivities your vet wants to rule out'] },
+  { id: 'healthy-aging', tag: 'Make the good years count.', name: 'Healthy aging', short: 'Healthy aging', plan: 'longevity', tint: 't4',
+    blurb: 'For older dogs, and the owners who want to stay ahead of the changes.',
+    concerns: ['Changes in energy, sleep or interest in play', 'Weight and muscle changes with age', 'Keeping up with senior screening', 'Quality of life as they get older'] }
+];
+
+/* Care plans: treatment-specific, shown only when flags.treat is on; prices only when flags.price is on.
+   A plan is a set of SEPARATE single-ingredient prescriptions (one vial or product per peptide), never a blended vial:
+   the 2026 HHS peptide policy and LegitScript's review criteria treat blends as outside single-ingredient compounding.
+   Ballpark pricing from the build brief. A vet decides whether and what to prescribe. */
+MD.PLANS = [
+  { id: 'core-recovery', name: 'Core Recovery', area: 'recovery', img: 'core-recovery', price: { s: 149, m: 179, l: 219 },
+    tagline: 'Our foundational plan for healing and getting back to normal activity.', compounds: ['bpc157'], extras: [] },
+  { id: 'mobility-stack', name: 'Mobility Stack', area: 'mobility', img: 'mobility-stack', price: 269,
+    tagline: 'Joint, movement and recovery support for dogs who are slowing down.', compounds: ['bpc157', 'tb500'], extras: ['Joint Support soft chews (120)'] },
+  { id: 'gut-reset', name: 'Gut Reset', area: 'digestive', img: 'gut-reset', price: 249,
+    tagline: 'Digestive and immune support for sensitive stomachs.', compounds: ['bpc157', 'kpv'], extras: ['Probiotic+ powder'] },
+  { id: 'comprehensive', name: 'Comprehensive Care', area: 'mobility', img: 'comprehensive', price: 289, confirm: true,
+    tagline: 'Our most complete plan, for ongoing orthopedic concerns.', compounds: ['bpc157', 'tb500', 'kpv'], extras: [] }
+];
+MD.SIZES = [['s', 'Under 25 lb'], ['m', '25 to 60 lb'], ['l', 'Over 60 lb']];
+MD.LATER = [
+  { name: 'Longevity', note: 'A healthy-aging plan' },
+  { name: 'More Days Daily', note: 'Vet-formulated daily supplements' },
+  { name: 'Diagnostics', note: 'At-home tests and lab work' }
+];
+
+/* Plain-language evidence summaries. Drafts: the medical director must review before publishing. */
+MD.COMPOUNDS = {
+  bpc157: { name: 'BPC-157', img: 'bpc157',
+    what: 'A 15-amino-acid peptide based on a protein found in gastric juice.',
+    studied: 'Tendon, ligament, muscle and gut healing',
+    evidence: 'Mostly lab and rodent studies',
+    dogs: 'Very little published data in dogs',
+    unknown: 'Long-term safety, the right dose for dogs, and how results in rodents carry over' },
+  tb500: { name: 'TB-500', img: 'tb500',
+    what: 'A synthetic fragment of thymosin beta-4, a protein involved in cell movement and tissue repair.',
+    studied: 'Wound healing and soft-tissue repair',
+    evidence: 'Lab and animal studies of thymosin beta-4 and its fragments',
+    dogs: 'Very little published data in dogs',
+    unknown: 'Long-term safety and dosing in dogs; no approved product exists for any species' },
+  kpv: { name: 'KPV', img: 'kpv',
+    what: 'A three-amino-acid peptide (lysine, proline, valine) taken from the hormone alpha-MSH.',
+    studied: 'Inflammation, especially in the gut',
+    evidence: 'Lab and rodent studies',
+    dogs: 'No controlled studies in dogs that we know of',
+    unknown: 'Whether lab results translate to dogs, and long-term safety' }
+};
+
+/* SAMPLE people and figures: shown only in design preview (Sample labels on). Never ship these. */
+MD.VETS = [
+  { name: 'Dr. Maya Okafor, DVM', role: 'Medical Director', years: 16, states: 'Arizona and Colorado', focus: 'Orthopedics and rehabilitation', img: 'vet-1' },
+  { name: 'Dr. Daniel Reyes, DVM', role: 'Staff veterinarian', years: 11, states: 'Arizona', focus: 'Senior dogs and pain management', img: 'vet-2' },
+  { name: 'Dr. Hannah Lindqvist, DVM', role: 'Staff veterinarian', years: 9, states: 'Arizona and New Mexico', focus: 'Internal medicine and digestive health', img: 'vet-3' },
+  { name: 'Dr. Sam Whitaker, DVM', role: 'Staff veterinarian', years: 7, states: 'Arizona', focus: 'Sports medicine and recovery', img: 'vet-4' }
+];
+MD.STORIES = [
+  { quote: 'Our evening walks are back to the long loop. Dr. Reyes checked in every few weeks and adjusted things when she had a stiff day.', who: 'Priya S.', dog: 'Juniper, 11, Labrador mix', area: 'Mobility', img: 'story-1' },
+  { quote: 'After his knee surgery we wanted more support at home. The plan was clear, and someone always answered our questions.', who: 'Mark and Jen T.', dog: 'Otis, 9, German Shepherd', area: 'Recovery', img: 'story-2' },
+  { quote: 'For the first time, a vet looked at her whole history, not just the latest flare-up.', who: 'Dana R.', dog: 'Lulu, 13, Corgi', area: 'Digestive', img: 'story-3' }
+];
+MD.PHARMACY = { name: 'Desert Ridge Compounding Pharmacy', detail: 'Licensed in Arizona · 503A compounding pharmacy · accreditation shown here if held' };
+
+MD.STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+MD.INTERESTS = ['Mobility and joint health', 'Recovery and rehabilitation', 'Digestive wellness', 'Healthy aging', 'General preventative care'];
+MD.AGES = ['Under 1 year', '1 to 3 years', '4 to 7 years', '8 to 10 years', '11 years or older'];
+
+/* Line pictograms for care areas (no paws, no cartoons). */
+MD.ICONS = {
+  mobility: '<svg viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 62h18V50h16V38h16V26h18V14h16"/><path d="M8 62h96" opacity=".35"/></svg>',
+  recovery: '<svg viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 62C34 62 40 40 58 38S86 22 94 12"/><circle cx="94" cy="12" r="4" fill="currentColor"/><path d="M8 62h96" opacity=".35"/></svg>',
+  digestive: '<svg viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 34h68c0 16-14 26-34 26S22 50 22 34Z"/><path d="M16 64h80" opacity=".35"/><circle cx="46" cy="28" r="2.5" fill="currentColor"/><circle cx="56" cy="24" r="2.5" fill="currentColor"/><circle cx="66" cy="28" r="2.5" fill="currentColor"/></svg>',
+  'healthy-aging': '<svg viewBox="0 0 112 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M56 64V30"/><path d="M56 44c-14 0-22-8-24-20 12 0 22 6 24 20Z"/><path d="M56 36c12 0 20-8 22-20-12 0-20 6-22 20Z"/><path d="M20 64h72" opacity=".35"/></svg>'
+};

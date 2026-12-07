@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* hidden on the public site unless previewing: see MD.PUBLIC in config.js */try{if(localStorage.getItem("md-preview")!=="1"&&!/[?&]preview=/.test(location.search))document.documentElement.style.visibility="hidden"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Days operations</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='7' y='22.5' font-family='Manrope,Arial,sans-serif' font-weight='800' font-size='19' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.view{display:grid;gap:24px;align-content:start}
+.sub2{font-size:15px;color:var(--mute)}
+.hbar small{font-weight:500;color:var(--mute);margin-left:4px}
+.hbar b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;min-width:4.5em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sage);margin-right:6px;vertical-align:-1px}
+.legend i.hi{background:var(--btn)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--line)}
+.chart i{flex:1;min-width:0;background:var(--sage);border-radius:4px 4px 0 0;min-height:2px}
+.chart i.wk{background:var(--btn)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.msg{font-size:14px;color:var(--mute)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.q{display:grid;gap:0}
+.q li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.q li:last-child{border-bottom:0}
+.q .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.hidden-txt{font-style:italic;color:var(--mute)}
+.board{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
+.board:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
+.col{flex:none;width:220px;background:var(--alt);border-radius:14px;padding:12px;scroll-snap-align:start}
+.col h3{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px!important}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;display:grid;gap:2px}
+.ord b{font-weight:600}.ord span{color:var(--mute)}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;margin-top:12px;font-size:14px}
+.states li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600}
+.cur{outline:2px solid var(--btn);outline-offset:-2px}
+.fin dl{margin:0;display:grid}
+.fin dl>div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fin dl>div:last-child{border-bottom:0}
+.fin dt{color:var(--mute)}.fin dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.fin .neg{color:var(--err)}
+.who .nm{white-space:nowrap}
+@media (max-width:600px){.who .nm{display:none}.hbar{grid-template-columns:minmax(80px,38%) 1fr auto}}
+</style>
+</head>
+<body data-page="ops">
+<div class="synth">Private testing environment · synthetic data only</div>
+<header class="appbar">
+  <a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a>
+  <span class="ctx">Operations</span>
+  <div class="who"><span class="nm">Jordan Lee · Operations lead</span><span class="avatar" aria-hidden="true">JL</span></div>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Operations sections">
+    <p class="grp">Growth</p>
+    <a href="#waitlist">Waitlist demand</a>
+    <p class="grp">Operations</p>
+    <a href="#queues">Queues <span class="n" id="qCount"></span></a>
+    <a href="#providers">Providers</a>
+    <a href="#pharmacy">Pharmacy orders</a>
+    <p class="grp">Governance</p>
+    <a href="#launch">Launch and availability</a>
+    <a href="#audit">Audit log</a>
+    <p class="grp">Business</p>
+    <a href="#finance">Finance model</a>
+  </nav>
+  <main id="main" class="pane" tabindex="-1">
+
+    <section class="view" id="v-waitlist" aria-labelledby="h-wl">
+      <div class="phead"><div><h1 id="h-wl">Waitlist demand</h1><p>Who's waiting, where they live, and what they want help with.</p></div><span class="badge info">Synthetic seed plus this browser's signups</span></div>
+      <div class="kpis" id="wlKpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>Signups by state, top 10</h3><div id="wlStates"></div><p class="legend"><span><i class="hi"></i>Launch state</span><span><i></i>Not yet available</span></p></div>
+        <div class="card"><h3>What owners want help with</h3><div id="wlInterests"></div><p class="legend">Owners can choose more than one, so shares add up to more than 100%.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Dog age ranges</h3><div id="wlAges"></div></div>
+        <div class="card"><h3>Daily signups, last 30 days</h3><div class="chart" id="wlChart" role="img"></div><div class="axis" id="wlAxis"></div><p class="legend"><span><i class="hi"></i>Last 7 days</span><span><i></i>Earlier</span></p></div>
+      </div>
+      <div class="card">
+        <div class="qh"><h3 style="margin:0">Recent signups</h3><div class="tools"><button class="btn sm ghost" type="button" id="csvBtn">Copy all as CSV</button><span class="msg" id="csvMsg" aria-live="polite"></span></div></div>
+        <p class="sub2" style="margin-bottom:12px">Emails are hidden here. Exporting contact details needs the growth-lead role and is logged.</p>
+        <div class="tblwrap"><table class="stack"><thead><tr><th>First name</th><th>Dog</th><th>Age range</th><th>State</th><th>Interests</th><th>Date</th></tr></thead><tbody id="wlRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-queues" aria-labelledby="h-q" hidden>
+      <div class="phead"><div><h1 id="h-q">Queues</h1><p>Every exception has a human owner and a next step.</p></div></div>
+      <div class="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>You're viewing as Operations.</strong> Clinical message contents, medications and dosing are hidden. Medical questions go to licensed clinical staff, never to support.</p></div>
+      <div class="grid2" id="queues"></div>
+    </section>
+
+    <section class="view" id="v-providers" aria-labelledby="h-p" hidden>
+      <div class="phead"><div><h1 id="h-p">Providers</h1><p>Licenses are checked against state boards. A veterinarian whose license has expired can't be scheduled.</p></div></div>
+      <div class="gate" id="expAlert"></div>
+      <div class="tblwrap"><table class="stack"><thead><tr><th>Veterinarian</th><th>Licensed in</th><th>License</th><th>Expires</th><th>Checks</th><th>Status</th></tr></thead><tbody id="provRows"></tbody></table></div>
+      <div class="card"><h3>State coverage</h3><div id="coverage"></div><p class="legend"><span><i class="hi"></i>Launch state</span><span><i></i>Licensed there, but the state isn't open</span></p></div>
+    </section>
+
+    <section class="view" id="v-launch" aria-labelledby="h-l" hidden>
+      <div class="phead"><div><h1 id="h-l">Launch and availability</h1><p>One configuration decides what's public. Changing it requires the sign-offs below.</p></div></div>
+      <div class="kpis" id="modeKpis"></div>
+      <div class="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><p><strong>In this prototype, the launch mode switch is in the top bar.</strong> In production, mode and flags are set server-side, versioned and audited, and a flag can't be turned on until its required sign-offs are recorded.</p></div>
+      <div class="tblwrap"><table class="stack"><thead><tr><th>Flag</th><th id="thPre">Prelaunch</th><th id="thLive">Live</th><th>Requires sign-off</th></tr></thead><tbody id="flagRows"></tbody></table></div>
+      <div class="card">
+        <h3>State availability</h3>
+        <ul class="list" id="stateOn"></ul>
+        <details class="more"><summary>50 other states and DC <span class="badge">Off · requires counsel sign-off</span></summary><p class="sub2">These can't be switched on here. Each state needs a counsel memo on veterinary telehealth and compounding rules first.</p><ul class="states" id="stateOff"></ul></details>
+      </div>
+      <div class="card"><div class="qh"><h3 style="margin:0">Release gates</h3><span class="badge info">Synthetic statuses</span></div>
+        <div class="tblwrap"><table class="stack"><thead><tr><th>Gate</th><th>Required evidence</th><th>Owner</th><th>Status</th><th>On file</th></tr></thead><tbody id="gateRows"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="v-pharmacy" aria-labelledby="h-ph" hidden>
+      <div class="phead"><div><h1 id="h-ph">Pharmacy orders</h1><p>Mock adapter with synthetic orders. Live transmission waits for the pharmacy agreement.</p></div></div>
+      <div class="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12v10H3zM15 10h4l2 3v4h-6"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg><p><strong>Shipment is never inferred from payment.</strong> Orders move only on a clinician's signature or a signed pharmacy webhook. A failed payment can't trigger fulfillment.</p></div>
+      <div class="board" id="board" tabindex="0" aria-label="Order board, scrolls sideways"></div>
+      <div class="card"><h3>Pharmacy webhook log</h3>
+        <div class="tblwrap"><table class="stack"><thead><tr><th>Time</th><th>Event</th><th>Order</th><th>Signature</th><th>Idempotency key</th><th>Result</th></tr></thead><tbody id="hookRows"></tbody></table></div></div>
+    </section>
+
+    <section class="view fin" id="v-finance" aria-labelledby="h-f" hidden>
+      <div class="phead"><div><h1 id="h-f">Finance model</h1><p>Scenario from the partner brief. These are planning inputs, not forecasts.</p></div><span class="badge warn">Model inputs, not actuals</span></div>
+      <div class="kpis" id="finKpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>Inputs</h3><dl id="finIn"></dl></div>
+        <div class="card"><h3>Month one result</h3><dl id="finOut"></dl><p class="sub2" style="margin-top:10px">Growth policy: the ad budget grows by 20% of positive operating profit, subject to cash and capacity. At a modeled loss, it stays flat.</p></div>
+      </div>
+      <div class="gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><p><strong>No clinical quotas.</strong> Eligibility, prescribing and treatment length are never targets and never optimized against these numbers. Clinicians don't see this page.</p></div>
+    </section>
+
+    <section class="view" id="v-audit" aria-labelledby="h-a" hidden>
+      <div class="phead"><div><h1 id="h-a">Audit log</h1><p>Append-only. Every access to clinical records, flag change and export is recorded.</p></div></div>
+      <div class="tblwrap"><table class="stack"><thead><tr><th>Time</th><th>Actor</th><th>Role</th><th>Action</th><th>Record</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+    </section>
+
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,$$,esc}=MD;
+const fmt=n=>n.toLocaleString('en-US');
+const usd=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const DAY=864e5,now=new Date(),today=new Date();today.setHours(0,0,0,0);
+const short=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const longd=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const at=(daysAgo,h,m)=>{const d=new Date(today.getTime()-daysAgo*DAY);d.setHours(h,m);return d};
+const tm=d=>d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const lab=(tbody)=>{const hs=[...tbody.closest('table').tHead.rows[0].cells].map(c=>c.textContent);$$('tr',tbody).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=hs[i]||''))};
+const badge=(t,k='')=>`<span class="badge ${k}">${esc(t)}</span>`;
+
+/* ---------- synthetic waitlist (seeded, so it's the same every load) ---------- */
+let s=20261205;const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pickW=arr=>{let r=rnd()*arr.reduce((a,x)=>a+x[1],0);for(const [v,w] of arr)if((r-=w)<0)return v;return arr[arr.length-1][0]};
+const FIRST=['Sarah','Michael','Jessica','David','Emily','Chris','Ashley','Matt','Lauren','Ryan','Megan','Josh','Rachel','Daniel','Amanda','Kevin','Nicole','Brian','Stephanie','Jason','Priya','Marcus','Elena','Tom','Grace','Luis','Hannah','Omar','Kate','Ben'];
+const DOGS=['Biscuit','Bailey','Max','Luna','Cooper','Daisy','Charlie','Rosie','Murphy','Sadie','Tucker','Maple','Juniper','Otis','Penny','Bear','Willow','Gus','Hazel','Winston','Lulu','Scout','Moose','Ruby','Finn','Honey','Duke','Olive','Teddy','Remy'];
+const SW={Arizona:260,California:150,Texas:120,Florida:95,'New York':60,Colorado:70,Nevada:45,Washington:45,Illinois:40,Utah:35,Oregon:30,Georgia:30,'North Carolina':28,'New Mexico':26};
+const STATE_W=MD.STATES.map(st=>[st,SW[st]||5]);
+const AGE_W=MD.AGES.map((a,i)=>[a,[3,8,18,34,37][i]||10]);
+const INT_W=MD.INTERESTS.map((x,i)=>[x,[55,30,28,45,22][i]||20]);
+const seed=[];
+for(let i=0;i<1236;i++){
+  const off=Math.min(59,Math.floor(60*(1-Math.sqrt(rnd()))));
+  let d=new Date(today.getTime()-off*DAY+Math.floor(rnd()*16+6)*36e5+Math.floor(rnd()*60)*6e4);if(d>now)d=new Date(now.getTime()-Math.floor(rnd()*90)*6e4);
+  const n=1+Math.floor(rnd()*rnd()*3),ints=new Set();while(ints.size<n)ints.add(pickW(INT_W));
+  seed.push({first:FIRST[Math.floor(rnd()*FIRST.length)],dog:DOGS[Math.floor(rnd()*DOGS.length)],age:pickW(AGE_W),state:pickW(STATE_W),interests:[...ints],date:d,local:false});
+}
+const local=(MD.waitlist.all()||[]).map(e=>{const ts=e.ts||e.date||e.at||e.created;const d=ts?new Date(ts):new Date();const iv=e.interests||e.interest;
+  return{first:e.first||e.firstName||e.name||'',dog:e.dog||e.dogName||e.pet||e.petName||'',age:e.age||e.ageRange||'',state:e.state||'',interests:Array.isArray(iv)?iv:(iv?[iv]:[]),date:isNaN(d)?new Date():d,local:true}});
+const ALL=[...seed,...local].sort((a,b)=>b.date-a.date);
+const tally=f=>{const m=new Map();ALL.forEach(e=>[].concat(f(e)).forEach(k=>k&&m.set(k,(m.get(k)||0)+1)));return m};
+const bars=(entries,hi,total)=>{const max=Math.max(1,...entries.map(e=>e[1]));return entries.map(([k,v])=>`<div class="hbar"><span>${esc(k)}</span><i class="${hi&&hi.has(k)?'hi':''}" style="width:${(v/max*100).toFixed(1)}%"></i><b>${fmt(v)}${total?`<small>${Math.round(v/total*100)}%</small>`:''}</b></div>`).join('')};
+
+const total=ALL.length,wkStart=today.getTime()-6*DAY,last7=ALL.filter(e=>e.date>=wkStart).length;
+const launch=new Set(MD.LAUNCH_STATES),inLaunch=ALL.filter(e=>launch.has(e.state)).length;
+const ints=tally(e=>e.interests),topInt=[...ints].sort((a,b)=>b[1]-a[1])[0]||['',0];
+$('#wlKpis').innerHTML=[[fmt(total),'Total signups'+(local.length?` (${local.length} from this browser)`:'')],[fmt(last7),'In the last 7 days'],[Math.round(inLaunch/total*100)+'%','Live in a launch state ('+MD.LAUNCH_STATES.join(', ')+')'],[Math.round(topInt[1]/total*100)+'%','Want help with '+topInt[0].toLowerCase()]].map(([b,t])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+$('#wlStates').innerHTML=bars([...tally(e=>e.state)].sort((a,b)=>b[1]-a[1]).slice(0,10),launch);
+$('#wlInterests').innerHTML=bars(MD.INTERESTS.map(k=>[k,ints.get(k)||0]),null,total);
+const ages=tally(e=>e.age);$('#wlAges').innerHTML=bars(MD.AGES.map(k=>[k,ages.get(k)||0]),null,total);
+const days=[...Array(30)].map((_,i)=>{const d=new Date(today.getTime()-(29-i)*DAY);return{d,n:0}});
+ALL.forEach(e=>{const i=29-Math.floor((today.getTime()-new Date(e.date).setHours(0,0,0,0))/DAY);if(i>=0&&i<30)days[i].n++});
+const dmax=Math.max(1,...days.map(x=>x.n));
+$('#wlChart').innerHTML=days.map((x,i)=>`<i class="${i>=23?'wk':''}" style="height:${(x.n/dmax*100).toFixed(1)}%" title="${short(x.d)}: ${x.n}"></i>`).join('');
+$('#wlChart').setAttribute('aria-label',`Daily signups from ${short(days[0].d)} to ${short(days[29].d)}, between ${Math.min(...days.map(x=>x.n))} and ${dmax} a day, ${fmt(last7)} in the last week.`);
+$('#wlAxis').innerHTML=`<span>${short(days[0].d)}</span><span>${short(days[15].d)}</span><span>Today</span>`;
+const rows=$('#wlRows');
+rows.innerHTML=ALL.slice(0,25).map(e=>`<tr><td>${esc(e.first)}${e.local?' '+badge('From this browser','info'):''}</td><td>${esc(e.dog)}</td><td>${esc(e.age)}</td><td>${esc(e.state)}</td><td>${esc(e.interests.join(', '))}</td><td style="white-space:nowrap">${esc(short(e.date))}</td></tr>`).join('');lab(rows);
+const csvq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+$('#csvBtn').addEventListener('click',async()=>{
+  const csv=[['First name','Dog','Age range','State','Interests','Date','Source']].concat(ALL.map(e=>[e.first,e.dog,e.age,e.state,e.interests.join('; '),longd(e.date),e.local?'this browser':'synthetic'])).map(r=>r.map(csvq).join(',')).join('\n');
+  try{await navigator.clipboard.writeText(csv);$('#csvMsg').textContent=`Copied ${fmt(ALL.length)} rows.`}
+  catch(err){$('#csvMsg').textContent='Your browser blocked copying. Select the table and copy it instead.'}
+});
+
+/* ---------- queues ---------- */
+const QUEUES=[
+ ['Onboarding',[['OB-2281','Email not verified after 48 hours','Owner','2d'],['OB-2279','Permission to act for the animal is missing','Owner','1d'],['OB-2274','Duplicate account merge request','Support','6h'],['OB-2270','Records upload failed (file too large)','Owner','3h']]],
+ ['Appointment exceptions',[['AP-0912','No Arizona appointments in the next 72 hours','Scheduling','5h'],['AP-0907','Video failed twice; visit not marked complete','Clinician','2h'],['AP-0903','In-person exam required; needs a referral clinic','Clinician','1d']]],
+ ['Billing',[['BL-3318','Card declined at consultation booking','Owner','4h'],['BL-3311','Refund request after clinician referral','Finance','1d'],['BL-3302','Possible duplicate charge flagged by processor','Finance','7h']]],
+ ['Clinical referral coordination',[['RF-0144','Referred to a local clinic for X-rays','Clinician','1d'],['RF-0141','Urgent symptoms at intake; owner sent to emergency care','Safety','3h']]],
+ ['Pharmacy exceptions',[['PX-0420','Pharmacy rejected the order: patient weight missing','Clinician','2h'],['PX-0417','Cold-pack temperature alert in transit','Pharmacy','9h'],['PX-0411','Address undeliverable','Owner','1d']]],
+ ['Support',[['SP-5530',null,'Clinical inbox','40m'],['SP-5528','How to change a delivery date','Support','1h'],['SP-5525',null,'Medical director','25m'],['SP-5521','Update payment method','Support','3h']]]
+];
+const CLIN={'SP-5530':'Medical question about a care plan','SP-5525':'Adverse event report'};
+$('#queues').innerHTML=QUEUES.map(([name,items])=>`<div class="card"><div class="qh"><h3 style="margin:0">${esc(name)}</h3>${badge(items.length+' open',items.length>3?'warn':'')}</div><ul class="q">${items.map(([id,txt,owner,age])=>`<li><span class="mono">${id}</span><span>${txt?esc(txt):`<span class="hidden-txt">${esc(CLIN[id])}: contents hidden from support</span>`}</span><span class="meta">${badge(owner,txt?'':'info')}<span>Waiting ${age}</span>${txt?'':'<span>Routed to licensed clinical staff</span>'}</span></li>`).join('')}</ul></div>`).join('');
+$('#qCount').textContent=QUEUES.reduce((a,q)=>a+q[1].length,0);
+
+/* ---------- providers ---------- */
+const plus=d=>new Date(today.getTime()+d*DAY);
+const PROV=MD.VETS.map((v,i)=>({...v,lic:'AZ VET-'+[40812,51277,47390,58104][i],exp:plus([212,21,410,95][i]),checks:i===3?'DVM verified · insurance pending':'DVM, board lookup, insurance'}));
+$('#provRows').innerHTML=PROV.map(p=>{const days=Math.round((p.exp-today)/DAY);const st=p.checks.includes('pending')?badge('Checks incomplete','warn'):days<=30?badge(`Expires in ${days} days`,'warn'):badge('Verified','ok');
+  return`<tr><td><b>${esc(p.name)}</b><br><span class="sub2">${esc(p.role)}</span></td><td>${esc(p.states)}</td><td class="mono">${esc(p.lic)}</td><td>${esc(longd(p.exp))}</td><td>${esc(p.checks)}</td><td>${st}</td></tr>`}).join('');lab($('#provRows'));
+const soon=PROV.find(p=>Math.round((p.exp-today)/DAY)<=30);
+$('#expAlert').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><p><strong>${esc(soon.name)}'s Arizona license expires on ${esc(longd(soon.exp))}, in 21 days.</strong> Renewal reminder sent. If it lapses, new appointments stop automatically and their open cases are reassigned.</p>`;
+const cov=new Map();PROV.forEach(p=>p.states.split(' and ').forEach(st=>cov.set(st,(cov.get(st)||0)+1)));
+$('#coverage').innerHTML=bars([...cov].sort((a,b)=>b[1]-a[1]),launch).replace(/<b>(\d+)/g,(m,n)=>`<b>${n} ${n==='1'?'vet':'vets'}`);
+
+/* ---------- launch ---------- */
+const FLAGS=[['waitlist','Waitlist open','Privacy'],['assess','Assessment funnel','Clinical, Privacy, VCPR'],['checkout','Checkout and payments','Commercial, Production'],['rx','Prescription orders','Federal, VCPR, Clinical, Pharmacy'],['treat','Treatment plans, compounds and product imagery public','Clinical, Federal, Advertising'],['price','Public pricing','Commercial, Advertising']];
+const on=v=>v?badge('On','ok'):badge('Off');
+const P=MD.MODES.prelaunch,L=MD.MODES.live;
+$(MD.mode==='live'?'#thLive':'#thPre').textContent+=' (this preview)';
+$('#flagRows').innerHTML=FLAGS.map(([k,t,so])=>`<tr><td>${esc(t)}</td><td>${on(P.flags[k])}</td><td>${on(L.flags[k])}</td><td>${esc(so)}</td></tr>`).join('')+`<tr><td>Primary button</td><td>${esc(P.primary.text)} → ${esc(P.primary.href)}</td><td>${esc(L.primary.text)} → ${esc(L.primary.href)}</td><td>None</td></tr>`;lab($('#flagRows'));
+$('#modeKpis').innerHTML=[[MD.MODES[MD.mode].label,'Current launch mode'],[Object.values(MD.flags).filter(Boolean).length+' of '+FLAGS.length,'Flags on'],[MD.primary.text,'Primary button'],[MD.LAUNCH_STATES.length+' state','Open for care']].map(([b,t])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+$('#stateOn').innerHTML=MD.LAUNCH_STATES.map(st=>`<li><span><b>${esc(st)}</b><br><span class="sub2">Proposed first market. Hybrid in-person referral path available where an exam is required.</span></span>${badge('On','ok')}</li>`).join('');
+$('#stateOff').innerHTML=MD.STATES.filter(st=>!launch.has(st)).map(st=>`<li><span>${esc(st)}</span><span class="sub2">Off</span></li>`).join('');
+const GATES=[
+ ['Brand','Trademark clearance and domain control','Founder, counsel','In progress','warn','Domain held; trademark search ordered'],
+ ['Entity','Counsel-approved ownership, management and clinical structure; permits','Counsel','In progress','warn','Draft operating agreement'],
+ ['Federal','Ingredient-specific compounding analysis under FDA GFI #256','Regulatory counsel','Open','bad','Nothing yet'],
+ ['VCPR','Federal and state exam rules; initial and renewal; referrals','Medical director, counsel','Open','bad','Arizona memo in draft'],
+ ['Clinical','Medical director approval of evidence, candidacy, safety, monitoring and alternatives','Medical director','Open','bad','Nothing yet'],
+ ['Pharmacy','Verified licenses, contract, quality standards, ordering and labeling','Operations, counsel','In progress','warn','Letter of intent'],
+ ['Privacy','Policies, consent, retention, vendor agreements, security review','Counsel, engineering','In progress','warn','Draft privacy notice'],
+ ['Commercial','Payment processor approval, fees and refunds, availability, insurance','Founder','Open','bad','Processor application submitted'],
+ ['Advertising','LegitScript and Meta approval; separate claims review','Founder','Reported approved · attach certificate','warn','Certificate not attached'],
+ ['Production','QA, security test, incident procedures, signed release','Engineering','Not started','','Nothing yet']];
+$('#gateRows').innerHTML=GATES.map(([g,ev,o,st,k,f])=>`<tr><td><b>${esc(g)}</b></td><td>${esc(ev)}</td><td>${esc(o)}</td><td>${badge(st,k)}</td><td>${esc(f)}</td></tr>`).join('');lab($('#gateRows'));
+
+/* ---------- pharmacy ---------- */
+const STAGES=['Clinician signed','Compliance review','Pharmacy accepted','Pharmacy rejected','Prepared','Shipped','Delivered','Exception'];
+const pn=MD.PLANS.map(p=>p.name),docs=MD.VETS.map(v=>v.name.replace(', DVM',''));
+const ORD=[[1052,'Biscuit',0,0,1,'12m'],[1051,'Maple',1,1,1,'40m'],[1050,'Gus',1,2,1,'1h'],[1049,'Hazel',2,3,2,'2h'],[1048,'Otis',2,0,1,'3h'],[1044,'Penny',3,1,2,'5h'],[1047,'Teddy',4,2,0,'6h'],[1046,'Olive',4,0,3,'8h'],[1043,'Juniper',5,1,1,'1d'],[1041,'Scout',5,3,0,'1d'],[1039,'Ruby',5,2,2,'2d'],[1036,'Lulu',6,2,2,'3d'],[1031,'Bear',6,0,1,'4d'],[1038,'Moose',7,1,1,'2d']];
+$('#board').innerHTML=STAGES.map((st,i)=>{const os=ORD.filter(o=>o[2]===i);return`<div class="col"><h3><span>${esc(st)}</span>${badge(String(os.length),i===3||i===7?'bad':'')}</h3>${os.map(o=>`<div class="ord"><b class="mono">PO-${o[0]}</b><span>${esc(o[1])} · ${esc(pn[o[3]])}</span><span>${esc(docs[o[4]])} · ${o[5]} in this state</span>${i===7?'<span>Cold-pack temperature alert</span>':i===3?'<span>Missing patient weight</span>':''}</div>`).join('')}</div>`}).join('');
+const HOOKS=[[at(0,9,14),'order.accepted','PO-1048','Verified','idem_7f3a…c21','Applied','ok'],[at(0,9,14),'order.accepted','PO-1048','Verified','idem_7f3a…c21','Duplicate ignored (same key)','info'],[at(0,9,2),'order.shipped','PO-1039','Verified','idem_19be…a07','Retried 2 of 5 after a 502, then applied','warn'],[at(0,8,47),'order.rejected','PO-1044','Verified','idem_c4d0…5e1','Applied; opened PX-0420','ok'],[at(0,8,31),'order.delivered','PO-1031','Verified','idem_88aa…f02','Applied','ok'],[at(0,8,10),'order.shipped','PO-1050','Failed','none','Rejected with 401; security alerted','bad']];
+$('#hookRows').innerHTML=HOOKS.map(([d,ev,o,sig,key,res,k])=>`<tr><td>${esc(tm(d))}</td><td class="mono">${ev}</td><td class="mono">${o}</td><td>${badge(sig,sig==='Verified'?'ok':'bad')}</td><td class="mono">${esc(key)}</td><td>${badge(res,k)}</td></tr>`).join('');lab($('#hookRows'));
+
+/* ---------- finance (Build Spec 17) ---------- */
+const F={ads:15000,cac:120,rps:212.90,gm:.563,churn:.12,fixed:12500};
+const cust=Math.round(F.ads/F.cac),rev=cust*F.rps,gp=rev*F.gm,op=gp-F.ads-F.fixed,next=F.ads+Math.max(0,op)*.2;
+$('#finKpis').innerHTML=[[usd(rev),'Modeled revenue, month one'],[usd(gp),'Modeled gross profit'],[usd(op),'Modeled operating result'],[fmt(cust),'New customers at target CAC']].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
+const dl=rows=>rows.map(([t,v,c])=>`<div><dt>${t}</dt><dd${c?` class="${c}"`:''}>${v}</dd></div>`).join('');
+$('#finIn').innerHTML=dl([['Meta test budget','$15,000 / month ($500 a day for 30 days)'],['Target paying-customer CAC','$120'],['Revenue per subscriber','$212.90 / month'],['Gross margin','56.3% (unvalidated)'],['Monthly churn','12% (unvalidated)'],['Fixed overhead','$12,500 (planning range $10k to $15k)']]);
+$('#finOut').innerHTML=dl([['New customers','125'],['Revenue','$26,612.50'],['Gross profit',usd(gp)],['Ad spend','−$15,000.00'],['Fixed overhead','−$12,500.00'],['Operating result',usd(op),op<0?'neg':''],['Next month ad budget',usd(next)]]);
+
+/* ---------- audit ---------- */
+const AUD=[[at(0,9,21),'Jordan Lee','Operations lead','Viewed waitlist demand','Waitlist'],[at(0,9,14),'Pharmacy webhook','System','Order accepted; duplicate delivery ignored','PO-1048'],[at(0,9,5),'Dr. Maya Okafor','Medical director','Signed care plan, version 2 (version 1 kept, read-only)','CP-0337'],[at(0,8,58),'Alex Kim','Support','Routed message to clinical inbox; contents not opened','SP-5530'],[at(0,8,47),'Compliance check','System','Prescription passed license, VCPR and consent checks','RX-0291'],[at(0,8,40),'Jordan Lee','Operations lead','Tried to turn on public pricing; blocked, missing Commercial sign-off','Flag: price'],[at(0,8,12),'Dr. Daniel Reyes','Veterinarian','Opened encounter record','EN-1180'],[at(1,17,30),'Sam Patel','Growth lead','Exported waitlist with emails (412 rows)','Waitlist'],[at(1,15,2),'Credential bot','System','License verified with Arizona board','AZ VET-47390'],[at(1,11,45),'Riley Chen','Engineer','Rotated pharmacy webhook signing secret','Integration']];
+$('#auditRows').innerHTML=AUD.map(([d,a,r,act,rec])=>`<tr><td>${esc(tm(d))}</td><td>${esc(a)}</td><td>${esc(r)}</td><td>${esc(act)}</td><td class="mono">${esc(rec)}</td></tr>`).join('');lab($('#auditRows'));
+
+/* ---------- routing ---------- */
+const VIEWS=['waitlist','queues','providers','launch','pharmacy','finance','audit'];
+const route=()=>{let h=location.hash.slice(1);if(!VIEWS.includes(h))h='waitlist';
+  VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);
+  $$('.side a').forEach(a=>{if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

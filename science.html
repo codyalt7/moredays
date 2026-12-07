@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science and standards · More Days</title>
+<meta name="description" content="How More Days evaluates evidence, keeps dogs safe and chooses veterinarians and pharmacies.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382F'/%3E%3Ctext x='5.5' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F2E8'%3Em.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.shero .slot{aspect-ratio:4/3;border-radius:28px;min-height:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:99px;text-decoration:none;background:var(--card);font-size:15px;font-weight:500}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.rung{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start;position:relative}
+.rung:nth-child(1){min-height:200px}.rung:nth-child(2){min-height:250px}.rung:nth-child(3){min-height:300px}.rung:nth-child(4){min-height:350px;background:var(--panel);color:#F4F2E8;border-color:var(--panel)}
+.rung .lv{font-size:13px;font-weight:600;color:var(--mute)}.rung:nth-child(4) .lv,.rung:nth-child(4) p{color:#C9D6C9}
+.rung h3{font-size:22px}.rung p{font-size:15px;color:var(--mute)}
+.marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.lib{display:grid;gap:24px}
+.ev{display:grid;grid-template-columns:300px 1fr;gap:clamp(20px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.5vw,32px);scroll-margin-top:100px}
+.ev>.slot{aspect-ratio:1/1;border-radius:18px}
+.ev h3{font-size:34px;margin-bottom:6px}
+.ev dl{margin:18px 0 0;display:grid;grid-template-columns:170px 1fr;gap:0}
+.ev dt,.ev dd{padding:12px 0;border-top:1px solid var(--line)}.ev dt{font-weight:600;font-size:15px}.ev dd{margin:0;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin-top:16px}
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.safe>div{border-top:2px solid var(--sage);padding-top:18px}.safe h3{font-size:22px;margin-bottom:8px}.safe p{color:var(--mute);font-size:16px}
+.gov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.gov li{padding:18px 0;border-top:1px solid rgba(244,242,232,.22);display:grid;gap:4px}.gov b{font:500 21px var(--serif)}.gov span{opacity:.85}
+.pcard{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:900px){.ladder{grid-template-columns:1fr 1fr}.rung{min-height:0!important}.ev{grid-template-columns:1fr}.ev>.slot{max-width:320px}.safe,.gov,.pcard{grid-template-columns:1fr}}
+@media (max-width:600px){.ladder{grid-template-columns:1fr}.ev dl{grid-template-columns:1fr}.ev dd{border-top:0;padding-top:0}}
+</style>
+</head>
+<body data-page="science" data-dock>
+<header id="hdr"></header>
+<main id="main">
+<section class="band shero" aria-labelledby="sh1"><div class="wrap split">
+  <div><p class="eyebrow">Science and standards</p><h1 id="sh1">Science, stated plainly</h1>
+    <p class="lead" style="margin-top:20px">We tell you what's known, what isn't, and where the evidence comes from. Some of what we offer is promising but early. You deserve to know which is which before you decide.</p>
+    <nav class="toc" aria-label="On this page"><a href="#evidence">How we grade evidence</a><a href="#library" data-req="treat">Evidence library</a><a href="#safety">Safety and limits</a><a href="#standards">Clinical standards</a><a href="#vets">Our veterinarians</a><a href="#pharmacy">Pharmacy</a></nav></div>
+  <div class="slot cool" data-img="science" data-alt="A veterinarian in a laboratory"></div>
+</div></section>
+
+<section class="band alt" id="evidence" aria-labelledby="eh"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Evidence</p><h2 id="eh">How we grade evidence</h2></div><p>Not all research is equal. Every treatment we describe is placed on this ladder, so you can see how far up the evidence actually goes.</p></div>
+  <div class="ladder" id="ladder"></div>
+</div></section>
+
+<section class="band" id="library" aria-labelledby="lh"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Evidence library</p><h2 id="lh">What we know about each treatment</h2></div><p data-req="treat">Plain-language summaries, reviewed by our medical director, with the questions that are still open.</p><p data-unless="treat">Summaries for specific treatments are published at launch, after medical director review.</p></div>
+  <div class="lib" id="lib" data-req="treat"></div>
+  <div class="gate" data-unless="treat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><strong>Published at launch.</strong> Switch the prototype to Live to preview the evidence library.</p></div>
+</div></section>
+
+<section class="band alt" id="safety" aria-labelledby="sfh"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Safety</p><h2 id="sfh">Safety, and the limits of what we do</h2></div><p>Telehealth makes good care easier to reach. It doesn't replace an exam when your dog needs one.</p></div>
+  <div class="safe">
+    <div><h3>Emergencies go in person</h3><p>Trouble breathing, collapse, seizures, a swollen belly or suspected poisoning need an emergency hospital now, not a message to us.</p></div>
+    <div><h3>Remote exams have limits</h3><p>Your vet will ask for an in-person exam, tests or a referral when video isn't enough, and some states require an exam first.</p></div>
+    <div><h3>No guaranteed prescription</h3><p>Not every dog is a candidate. Paying for a consultation never guarantees a prescription.</p></div>
+    <div><h3>Side effects are tracked</h3><p>Report anything unusual from your account. A veterinarian reviews every report, and serious ones are escalated the same day.</p></div>
+    <div><h3>Approved options first</h3><p>Your vet will tell you about FDA-approved treatments that could work for your dog, and why a compounded option might or might not make sense.</p></div>
+    <div><h3>Medications and interactions</h3><p>Your vet reviews everything your dog already takes, including supplements, before prescribing.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="standards" aria-labelledby="gh"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Clinical standards</p><h2 id="gh">How decisions get made</h2></div><p>Our clinical governance keeps veterinary judgment independent from anything commercial.</p></div>
+  <ul class="gov">
+    <li><b>A medical director owns clinical policy</b><span>Evidence reviews, prescribing standards, safety monitoring and incident review.</span></li>
+    <li><b>Veterinarians decide independently</b><span>No quotas, no preselected treatments, no revenue targets tied to prescribing.</span></li>
+    <li><b>Staff can't change a prescription</b><span>Administrative staff can't alter prescriptions or override a veterinarian's decision to decline.</span></li>
+    <li><b>Every record is signed and versioned</b><span>Signed notes can't be edited, only amended, with a full audit history.</span></li>
+    <li><b>AI assists, never decides</b><span>Software can draft notes and summaries for a vet to check. It never diagnoses, prescribes or chooses a dose.</span></li>
+    <li><b>Licenses are verified</b><span>Every veterinarian's license is checked before their first visit and monitored for expiry.</span></li>
+  </ul>
+</div></section>
+
+<section class="band dark" id="vets" aria-labelledby="vh" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Meet your veterinarians</p><h2 id="vh">The people behind your dog's care</h2></div><p>Licensed in the state where your dog lives, and verified before their first visit.</p></div>
+  <div data-vets></div>
+</div></section>
+
+<section class="band" id="pharmacy" aria-labelledby="pyh"><div class="wrap pcard">
+  <div><p class="eyebrow">Pharmacy</p><h2 id="pyh">How we choose pharmacies</h2><p class="lead" style="margin-top:16px">Your dog's medication is prepared by a licensed compounding pharmacy, not by More Days. Their label stays on every vial.</p>
+    <ul class="ticks" style="margin-top:24px"><li>Licensed in every state where they ship</li><li>Documented quality procedures and testing</li><li>Independent pharmacist review of every prescription</li><li>Cold-chain shipping that matches each formulation</li><li>A clear way to report a problem with a medication</li></ul></div>
+  <div>
+    <div class="panel" data-req="samples"><p class="eyebrow" style="margin:0">Our partner<span class="smp">Sample</span></p><h3 style="font-size:28px">Desert Ridge Compounding Pharmacy</h3><p class="fine">Licensed in Arizona · 503A compounding pharmacy</p><ul class="list"><li><span>Arizona pharmacy license</span><span>Number listed here</span></li><li><span>Accreditation</span><span>Shown if held</span></li><li><span>Pharmacist in charge</span><span>Named here</span></li></ul></div>
+    <div class="empty" data-unless="samples"><strong>Our pharmacy partner</strong><p>Named here, with its license numbers and accreditation, before any medication is dispensed.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="ftr"></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$}=MD;
+const LEVELS=[['Level 1','Lab studies','Cells or tissue in a dish. Useful for ideas, far from proof.'],['Level 2','Animal studies','Mostly rodents. Shows what might happen in a living body.'],['Level 3','Studies in dogs','Case reports and observational studies in dogs.'],['Level 4','Controlled trials in dogs','Randomized, controlled studies in dogs: the strongest evidence.']];
+const AT={bpc157:2,tb500:2,kpv:2};
+$('#ladder').innerHTML=LEVELS.map(([lv,h,p],i)=>`<div class="rung"><span class="lv">${lv}</span><h3>${h}</h3><p>${p}</p><div class="marks" data-req="treat">${Object.entries(AT).filter(([,l])=>l===i+1).map(([id])=>`<span class="chip">${MD.COMPOUNDS[id].name}</span>`).join('')}</div></div>`).join('');
+$('#lib').innerHTML=Object.entries(MD.COMPOUNDS).map(([id,c])=>`<article class="ev" id="${id}">${MD.slot(c.img,'ivory')}<div><h3>${c.name}</h3><p class="lead">${c.what}</p>
+<dl><dt>Studied for</dt><dd>${c.studied}</dd><dt>Evidence so far</dt><dd>${c.evidence} (level 2 of 4)</dd><dt>In dogs</dt><dd>${c.dogs}</dd><dt>Still unknown</dt><dd>${c.unknown}</dd><dt>Status</dt><dd>Compounded for one patient by a licensed pharmacy on a veterinarian's prescription. Not FDA-approved.</dd><dt>Used in plans</dt><dd>${MD.PLANS.filter(p=>p.compounds.includes(id)).map(p=>p.name).join(', ')}</dd></dl>
+<p class="meta"><span data-req="samples">Reviewed by Dr. Maya Okafor, DVM · Nov 2026<span class="smp">Sample</span></span><span data-unless="samples">Reviewed by our medical director before launch</span><span>Sources listed at review</span><span data-req="samples">Corrections: none</span></p></div></article>`).join('');
+MD.fillSlots($('#lib'));
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}
+}
+</script>
+</body>
+</html>
