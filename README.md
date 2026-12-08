@@ -22,6 +22,10 @@ Tag every ad link with `utm_source`, `utm_campaign` and `utm_content` (one value
 
 To add a landing page, copy `mobility.html` and set `data-lp` on its `<body>` to a new name. Add that name to the preselect map in `waitlist.html` if it matches a care area.
 
+## LegitScript seal
+
+When LegitScript issues the certification, open `config.js` and paste the seal ID from LegitScript's email into `MD.LEGITSCRIPT.seal` (the number in `static.legitscript.com/seals/<ID>.png`). The seal then appears in every page footer, linked to LegitScript's verification page for joinmoredays.com. Until then, the site shows no seal and doesn't say "certified".
+
 ## How the public lock works
 
 `config.js` turns the lock on everywhere except previews: the claude.ai prototype, `localhost` and files opened directly. While the lock is on:

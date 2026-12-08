@@ -85,8 +85,12 @@ else if(hdr){hdr.className='top';hdr.innerHTML=`<div class="bar">
 
 /* ---- footer ---- */
 const ftr=$('#ftr');
+/* The real LegitScript seal once MD.LEGITSCRIPT.seal is set; until then only a placeholder, and only with samples on */
+function sealHtml(){const L=MD.LEGITSCRIPT||{},id=String(L.seal||'').replace(/\D/g,''),dom=esc(L.domain||'joinmoredays.com');
+ return id?`<a class="lsseal" href="https://www.legitscript.com/websites/?checker_keywords=${dom}" target="_blank" rel="noopener" title="Verify LegitScript Approval for www.${dom}"><img src="https://static.legitscript.com/seals/${id}.png" alt="Verify LegitScript Approval for www.${dom}" width="73" height="79"></a>`
+ :'<div class="slot deep seal" data-req="samples"><span>LegitScript seal</span></div>'}
 if(ftr){ftr.className='foot';ftr.setAttribute('data-hide-dock','');ftr.innerHTML=`<div class="fgrid">
-<div><a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a><p class="tagline">Because forever isn't long enough.</p><div class="slot deep seal" data-req="samples"><span>LegitScript seal</span></div></div>
+<div><a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a><p class="tagline">Because forever isn't long enough.</p>${sealHtml()}</div>
 <div><p class="fh">Care</p><ul>${MD.CARE_AREAS.map(a=>`<li><a href="care.html#${a.id}">${a.short}</a></li>`).join('')}<li><a href="pricing.html">Pricing</a></li></ul></div>
 <div><p class="fh">More Days</p><ul><li><a href="index.html#how">How it works</a></li><li><a href="science.html">Science and standards</a></li><li><a href="science.html#vets">Our veterinarians</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="veterinarians.html">For veterinarians</a></li></ul></div>
 <div><p class="fh">Policies</p><ul><li><a href="privacy.html">Privacy</a></li>${locked?'':'<li>Terms</li><li>Telehealth consent</li><li>Refunds</li>'}</ul></div>

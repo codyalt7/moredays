@@ -30,6 +30,11 @@ MD.DEFAULT_MODE = 'prelaunch';
 MD.PUBLIC = !/claude|^localhost$|^127\.0\.0\.1$|^$/i.test(location.hostname);
 MD.PREVIEW_KEY = 'moredays-team';
 MD.PRIVATE_PAGES = ['assessment', 'account', 'clinician', 'ops', 'brand'];
+/* LegitScript certification seal. Leave seal empty until LegitScript issues the certification: showing a seal or
+   saying "certified" before then is a false claim, and LegitScript and ad reviewers check it.
+   Once issued, paste the seal ID from LegitScript's email (the number in static.legitscript.com/seals/<ID>.png).
+   The seal then appears in every page footer, linked to the verification page for this domain. */
+MD.LEGITSCRIPT = { seal: '', domain: 'joinmoredays.com' };
 MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };
 MD.CONSULT = 49;
 MD.LAUNCH_STATES = ['Arizona'];
