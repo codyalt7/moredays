@@ -56,13 +56,13 @@ MD.IMAGES = {
   science:         { src: 'img/science-lab.webp', m: 'img/science-lab-m.webp', pos: '40% 50%', status: 'ready', label: 'Our science · clean, contemporary laboratory, no people or botanicals' },
   unboxing:        { src: 'img/delivery-unboxing.webp', m: 'img/delivery-unboxing-m.webp', status: 'ready', label: 'Delivery · More Days box opened (care-plan preview; brief adds an owner with their dog nearby)' },
   lineup:          { src: '', status: 'pending', label: 'Care-plan preview · full product lineup · 16:9' },
-  'core-recovery': { src: 'img/product-core-recovery.webp', status: 'ready', label: 'Core Recovery carton and vial' },
-  'mobility-stack':{ src: 'img/product-mobility-stack.webp', status: 'ready', label: 'Mobility Stack package' },
-  'gut-reset':     { src: 'img/product-gut-reset.webp', status: 'ready', label: 'Gut Reset package' },
-  comprehensive:   { src: 'img/product-comprehensive.webp', status: 'ready', label: 'Comprehensive Care package' },
-  bpc157:          { src: 'img/product-bpc157.webp', status: 'ready', label: 'BPC-157 carton and vial' },
-  tb500:           { src: 'img/product-tb500.webp', status: 'ready', label: 'TB-500 carton and vial' },
-  kpv:             { src: 'img/product-kpv.webp', status: 'ready', label: 'KPV carton and vial' },
+  'core-recovery': { src: 'img/product-core-recovery.webp', status: 'ready', label: 'Recovery Protocol carton and bottle (current file still shows an injectable vial: replace with oral drops)' },
+  'mobility-protocol':{ src: 'img/product-mobility-protocol.webp', status: 'ready', label: 'Mobility Protocol package (current file still shows the old name and injectable vials: replace)' },
+  'gut-reset':     { src: 'img/product-gut-reset.webp', status: 'ready', label: 'Digestive Protocol package' },
+  comprehensive:   { src: 'img/product-comprehensive.webp', status: 'ready', label: 'Comprehensive Protocol package (current file still shows an injectable vial: replace)' },
+  bpc157:          { src: 'img/product-bpc157.webp', status: 'ready', label: 'BPC-157 carton and bottle (current file shows an injectable vial: replace with oral drops)' },
+  tb500:           { src: 'img/product-tb500.webp', status: 'ready', label: 'TB-500 carton and bottle (current file shows an injectable vial: replace with oral drops)' },
+  kpv:             { src: 'img/product-kpv.webp', status: 'ready', label: 'KPV carton and bottle (current file shows an injectable vial: replace with oral drops)' },
   'vet-1':         { src: 'img/vet-portrait-1.webp', pos: '50% 20%', status: 'ready', label: 'DVM portrait · shown only with the sample vet profiles until a real veterinarian is named' },
   'vet-2':         { src: '', status: 'needed', label: 'Real DVM portrait · 4:5' },
   'vet-3':         { src: '', status: 'needed', label: 'Real DVM portrait · 4:5' },
@@ -83,7 +83,7 @@ MD.FORMS = { endpoint: '', netlify: true };
 
 /* Care areas are always public: they describe concerns a vet evaluates, not treatments. */
 MD.CARE_AREAS = [
-  { id: 'mobility', tag: 'For the love of movement.', name: 'Mobility and joint health', short: 'Mobility', plan: 'mobility-stack', tint: 't1',
+  { id: 'mobility', tag: 'For the love of movement.', name: 'Mobility and joint health', short: 'Mobility', plan: 'mobility-protocol', tint: 't1',
     blurb: 'For dogs who are slowing down: stiffness after rest, shorter walks, a pause at the stairs.',
     concerns: ['Stiffness after rest', 'Slower on stairs or getting into the car', 'Shorter walks, more time lying down', 'Changes in how they sit, stand or jump'] },
   { id: 'recovery', tag: 'Care for every step of the journey.', name: 'Recovery and rehabilitation', short: 'Recovery', plan: 'core-recovery', tint: 't2',
@@ -98,17 +98,18 @@ MD.CARE_AREAS = [
 ];
 
 /* Care plans: treatment-specific, shown only when flags.treat is on; prices only when flags.price is on.
-   A plan is a set of SEPARATE single-ingredient prescriptions (one vial or product per peptide), never a blended vial:
+   A plan (a "protocol") is a set of SEPARATE single-ingredient prescriptions (one bottle per peptide), never a blend:
    the 2026 HHS peptide policy and LegitScript's review criteria treat blends as outside single-ingredient compounding.
-   Ballpark pricing from the build brief. A vet decides whether and what to prescribe. */
+   Ballpark pricing from the build brief. A vet decides whether and what to prescribe.
+   Form: oral liquid drops given with food (no injections). The pharmacy confirms each oral formulation. */
 MD.PLANS = [
-  { id: 'core-recovery', name: 'Core Recovery', area: 'recovery', img: 'core-recovery', price: { s: 149, m: 179, l: 219 },
+  { id: 'core-recovery', name: 'Recovery Protocol', area: 'recovery', img: 'core-recovery', price: { s: 149, m: 179, l: 219 },
     tagline: 'Our foundational plan for healing and getting back to normal activity.', compounds: ['bpc157'], extras: [] },
-  { id: 'mobility-stack', name: 'Mobility Stack', area: 'mobility', img: 'mobility-stack', price: 269,
+  { id: 'mobility-protocol', name: 'Mobility Protocol', area: 'mobility', img: 'mobility-protocol', price: 269,
     tagline: 'Joint, movement and recovery support for dogs who are slowing down.', compounds: ['bpc157', 'tb500'], extras: ['Joint Support soft chews (120)'] },
-  { id: 'gut-reset', name: 'Gut Reset', area: 'digestive', img: 'gut-reset', price: 249,
+  { id: 'gut-reset', name: 'Digestive Protocol', area: 'digestive', img: 'gut-reset', price: 249,
     tagline: 'Digestive and immune support for sensitive stomachs.', compounds: ['bpc157', 'kpv'], extras: ['Probiotic+ powder'] },
-  { id: 'comprehensive', name: 'Comprehensive Care', area: 'mobility', img: 'comprehensive', price: 289, confirm: true,
+  { id: 'comprehensive', name: 'Comprehensive Protocol', area: 'mobility', img: 'comprehensive', price: 289, confirm: true,
     tagline: 'Our most complete plan, for ongoing orthopedic concerns.', compounds: ['bpc157', 'tb500', 'kpv'], extras: [] }
 ];
 MD.SIZES = [['s', 'Under 25 lb'], ['m', '25 to 60 lb'], ['l', 'Over 60 lb']];

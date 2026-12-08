@@ -123,11 +123,11 @@
 <section data-sec="orders" aria-labelledby="h-orders" hidden>
   <div class="phead"><div><h1 id="h-orders" tabindex="-1">Orders</h1><p>Status comes from the pharmacy, not from payment.</p></div></div>
   <div class="gate" id="rxGate" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>Pharmacy orders are off.</strong> They activate after pharmacy and legal sign-off. This is a synthetic example.</p></div>
-  <div class="card"><div class="phead"><div><h3>Order MD-10482 · Mobility Stack, month 2</h3><p class="muted" id="phName"></p></div><span class="badge info">Shipped</span></div>
+  <div class="card"><div class="phead"><div><h3>Order MD-10482 · Mobility Protocol, month 2</h3><p class="muted" id="phName"></p></div><span class="badge info">Shipped</span></div>
     <ol class="tl" id="orderTl" style="margin-top:18px"></ol>
-    <dl class="kv"><dt>Tracking</dt><dd>1Z 999 AA1 01 2345 6784</dd><dt>On arrival</dt><dd>Refrigerate vials straight away. Follow the storage note on your pharmacy label.</dd></dl>
+    <dl class="kv"><dt>Tracking</dt><dd>1Z 999 AA1 01 2345 6784</dd><dt>On arrival</dt><dd>Store the bottles as your pharmacy label says.</dd></dl>
     <p class="muted" style="margin-top:14px">Refills are decided by your vet at check-ins. Problem with a delivery? <a href="#messages">Message your care team</a>.</p></div>
-  <div class="card"><h3>Earlier orders</h3><ul class="list"><li><span>MD-10371 · Mobility Stack, month 1 · Oct 31</span><span class="badge ok">Delivered Nov 3</span></li></ul></div>
+  <div class="card"><h3>Earlier orders</h3><ul class="list"><li><span>MD-10371 · Mobility Protocol, month 1 · Oct 31</span><span class="badge ok">Delivered Nov 3</span></li></ul></div>
 </section>
 
 <section data-sec="billing" aria-labelledby="h-billing" hidden>
@@ -188,14 +188,14 @@
 const {$,$$,esc}=MD;
 const SECS=['overview','profile','plan','appointments','messages','orders','billing','progress','privacy'];
 const PETS={
- biscuit:{name:'Biscuit',breed:'Golden retriever',age:11,weight:'72 lb, reported Nov 29',sex:'Male, neutered',vet:'Mesa Verde Veterinary Clinic',plan:'mobility-stack',
-  conditions:['Osteoarthritis in both hips, diagnosed 2024 by primary vet','Mild dental disease'],meds:['Mobility Stack, as prescribed (current)','Carprofen, 2024 to 2025 (stopped after stomach upset)'],allergies:'None known',
+ biscuit:{name:'Biscuit',breed:'Golden retriever',age:11,weight:'72 lb, reported Nov 29',sex:'Male, neutered',vet:'Mesa Verde Veterinary Clinic',plan:'mobility-protocol',
+  conditions:['Osteoarthritis in both hips, diagnosed 2024 by primary vet','Mild dental disease'],meds:['Mobility Protocol, as prescribed (current)','Carprofen, 2024 to 2025 (stopped after stomach upset)'],allergies:'None known',
   records:[['Hip X-rays','Mesa Verde Veterinary Clinic · Mar 2025'],['Bloodwork panel','Mesa Verde Veterinary Clinic · Oct 2026'],['Initial consultation summary','More Days · Dr. Daniel Reyes · Oct 30, 2026']]},
  pepper:{name:'Pepper',breed:'Pembroke Welsh corgi',age:7,weight:'28 lb, reported Oct 12',sex:'Female, spayed',vet:'Mesa Verde Veterinary Clinic',plan:null,
   conditions:['None on record'],meds:['None'],allergies:'Chicken (owner-reported)',records:[['Vaccination record','Mesa Verde Veterinary Clinic · Jun 2026']]}};
 const SEED={biscuit:[['Oct 11',3,7,3],['Oct 18',4,7,3],['Oct 25',4,8,4],['Nov 1',5,7,4],['Nov 8',5,8,5],['Nov 15',6,8,5],['Nov 22',6,8,6],['Nov 29',7,8,6]].map(([d,m,a,x])=>({d,m,a,x,note:''})),pepper:[]};
 let pet='biscuit',cur='overview';
-const plan=MD.plan('mobility-stack'),price=MD.priceOf(plan);
+const plan=MD.plan('mobility-protocol'),price=MD.priceOf(plan);
 const pharm=MD.samples?MD.PHARMACY.name:'our partner pharmacy';
 const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 
@@ -215,7 +215,7 @@ const renderPet=()=>{const p=PETS[pet];$$('.petName').forEach(n=>n.textContent=p
  $('#ovCards').innerHTML=p.plan?`
  <div class="card"><h3>Next appointment</h3><p class="big">Fri, Dec 12 · 10:30 AM</p><p class="muted">Video check-in with Dr. Daniel Reyes. Your join link appears 15 minutes before.</p><div class="acts"><a class="btn sm" href="#" data-soon="The video room opens 15 minutes before your visit.">Join visit</a><a class="btn ghost sm" href="#appointments">Reschedule</a></div></div>
  <div class="card"><h3>Care status</h3><p class="big">${plan.name}</p><p><span class="badge ok">Active</span> Plan version 2, signed Nov 28</p><a class="btn ghost sm" href="#plan">View care plan</a></div>
- <div class="card"><h3>Latest order</h3><p class="big">Shipped Dec 4</p><p class="muted">Expected Saturday, Dec 6. Refrigerate on arrival.</p><a class="btn ghost sm" href="#orders">Track order</a></div>
+ <div class="card"><h3>Latest order</h3><p class="big">Shipped Dec 4</p><p class="muted">Expected Saturday, Dec 6. Check the storage note on the label when it arrives.</p><a class="btn ghost sm" href="#orders">Track order</a></div>
  <div class="card"><h3>Weekly check-in</h3><p class="big">Due this week</p><p class="muted">Last logged Nov 29. It takes about two minutes.</p><a class="btn sm" href="#progress">Log check-in</a></div>
  <div class="card"><h3>Contact us</h3><p><a href="#messages">Message your care team</a></p><p class="muted">Phone: (480) 555-0142 · Mon to Fri, 8 AM to 6 PM MST<span class="smp" data-req="samples">Sample</span></p></div>`
  :`<div class="card"><h3>Care status</h3><p class="big">No active plan</p><p class="muted">${p.name} doesn't have a care plan. If something's changed, start with a $${MD.CONSULT} consultation.</p><a class="btn sm" data-cta="primary" href="#"></a></div>
@@ -232,7 +232,7 @@ const renderPlan=()=>{$('#planGate').hidden=MD.flags.treat;const p=PETS[pet];
  if(!p.plan){$('#planBody').innerHTML=`<div class="card"><h3>No care plan yet</h3><p class="muted">${p.name} doesn't have a plan. Care plans are written by your vet after a consultation.</p></div>`;return}
  $('#planBody').innerHTML=`<div class="card"><div class="phead"><div><p class="big">${plan.name} for ${p.name}</p><p class="muted">Version 2 · signed by Dr. Daniel Reyes, DVM on Nov 28, 2026</p></div><span class="badge ok">Signed</span></div>
  <dl class="kv" style="margin-top:16px"><dt>Prescribed</dt><dd>${plan.compounds.map(c=>MD.COMPOUNDS[c].name).join(', ')}${plan.compounds.length>1?' (each a separate single-ingredient prescription)':''}, compounded by ${esc(pharm)}${MD.samples?'<span class="smp">Sample</span>':''}</dd><dt>Also included</dt><dd>${plan.extras.join(', ')||'Nothing else'}</dd><dt>Dose and schedule</dt><dd>Follow your pharmacy label exactly. Your vet sets these; the app never calculates them.</dd><dt>Follow-up</dt><dd>Video check-in every 4 weeks. Next: Fri, Dec 12.</dd></dl></div>
- <div class="grid2"><div class="card"><h3>Instructions</h3><ul class="ticks"><li>Keep vials in the refrigerator.</li><li>Log a check-in each week, even if nothing has changed.</li><li>Keep walks to about 30 minutes, on flat ground, until your next check-in.</li><li>Message us if you notice swelling where you inject, vomiting, low energy or appetite loss.</li></ul></div>
+ <div class="grid2"><div class="card"><h3>Instructions</h3><ul class="ticks"><li>Add the drops to a small portion of food first, so the whole dose gets eaten.</li><li>Store the bottles as your pharmacy label says.</li><li>Log a check-in each week, even if nothing has changed.</li><li>Keep walks to about 30 minutes, on flat ground, until your next check-in.</li><li>Message us if you notice vomiting, loose stools, low energy or appetite loss.</li></ul></div>
  <div class="card"><h3>Alternatives we discussed</h3><ul class="dots"><li>An FDA-approved arthritis medication, with bloodwork monitoring</li><li>Weight management to ease load on the hips</li><li>Referral to a rehabilitation clinic for physical therapy</li></ul><p class="muted" style="margin-top:10px">You chose this plan on Oct 30. You can revisit the choice at any check-in.</p></div></div>
  <div class="card"><h3>Version history</h3><ul class="list"><li><span><b>Version 2</b> · Nov 28, 2026 · Added Joint Support soft chews; check-ins every 4 weeks</span><span class="badge ok">Current</span></li><li><span><b>Version 1</b> · Oct 30, 2026 · Initial plan</span><span class="badge">Superseded</span></li></ul><p class="fine" style="margin-top:10px">Signed plans can't be edited. Changes are added as new versions.</p></div>`;};
 
