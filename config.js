@@ -43,7 +43,7 @@ MD.LAUNCH_STATES = ['Arizona'];
    status: ready (file in /img) · pending (you've made it, file not received) · needed (not created yet).
    Illustrative photography only: never presented as real patients, staff, facilities or outcomes. */
 MD.IMAGES = {
-  hero:            { src: 'img/hero.webp', m: 'img/hero-m.webp', status: 'ready', label: 'Homepage hero · woman walking her senior golden retriever (approved composite, copy in image)' },
+  hero:            { src: 'img/hero.webp', m: 'img/hero-m.webp', status: 'ready', label: 'Homepage hero · woman walking her senior golden retriever (approved composite, copy in image, baked-in wordmark removed)' },
   mission:         { src: 'img/closing-embrace-brindle.webp', m: 'img/closing-embrace-brindle-m.webp', pos: '80% 40%', status: 'ready', label: 'Our mission · woman embracing her senior brindle mixed-breed dog (swapped with the final CTA so it doesn\'t echo the hero walk)' },
   closing:         { src: 'img/mission-coast-terrier.webp', m: 'img/mission-coast-terrier-m.webp', pos: '25% 6%', status: 'ready', label: 'Final CTA · woman and terrier on a coastal trail ("More walks. More adventures.")' },
   'area-mobility': { src: 'img/mobility-lab-fetch.webp', m: 'img/mobility-lab-fetch-m.webp', pos: '35% 50%', status: 'ready', label: 'Mobility · man playing fetch with his senior Labrador in a park' },
