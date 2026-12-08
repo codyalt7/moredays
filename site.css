@@ -313,7 +313,22 @@ tbody tr:last-child>*{border-bottom:0}
 
 .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 .dock.show{transform:none;visibility:visible}.dock .btn{width:100%}
-.foot{padding-bottom:110px}.toast{bottom:96px}.closing{min-height:520px}}
+.foot{padding-bottom:110px}.toast{bottom:96px}.closing{min-height:520px}
+/* Phone hero: text-free crop of the photo, real headline and buttons below it */
+.hero.comp .hbg img{width:100%;height:min(58svh,520px);object-fit:cover;object-position:50% 6%}
+.hero.comp .hcopy{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:28px 20px 40px}
+.hero.comp .hcopy>div{gap:18px}
+.hero.comp .hcopy h1{font-size:clamp(38px,11vw,48px)}
+.hero.comp .hcopy .sub{font-size:17px}
+.hero.comp .hcopy .acts{display:grid;gap:10px;width:100%}
+.hero.comp .hcopy .acts .btn{width:100%;justify-content:center}
+.hero.comp .hot{display:none}}
+@media (min-width:561px) and (max-width:760px){
+.hero.comp{display:grid;grid-template-columns:44% 1fr;align-items:stretch}
+.hero.comp .hbg,.hero.comp .hbg picture{display:block;height:100%}
+.hero.comp .hbg img{height:100%;min-height:500px;object-position:50% 25%}
+.hero.comp .hcopy{display:grid;align-items:center;padding:32px 24px}
+.hero.comp .hcopy h1{font-size:clamp(34px,6vw,44px)}}
 @media (max-width:600px){
 .tiles,.plans,.vets,.fgrid,.row2{grid-template-columns:1fr}
 .vets{grid-template-columns:1fr 1fr;gap:20px 14px}.vet h3{font-size:18px}
@@ -321,6 +336,7 @@ tbody tr:last-child>*{border-bottom:0}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}
 .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:28px}}
 @media (max-width:480px){.logo{font-size:23px}.bar .btn{padding:0 14px;letter-spacing:.06em}}
+@media (max-width:380px){.btn{white-space:normal;text-align:center;line-height:1.25}.bar{gap:8px}.logo{font-size:21px}.bar .btn{padding:0 12px;font-size:12px;letter-spacing:.04em}.bar .btn.arrow::after{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 [tabindex="-1"]:focus{outline:none}

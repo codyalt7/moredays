@@ -44,6 +44,10 @@ To send submissions somewhere else instead, set `MD.FORMS.endpoint` in `config.j
 - **Icons:** `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `site.webmanifest`. They use the brand's "m." monogram.
 - **Absolute URLs:** canonical links and preview images point to `https://joinmoredays.com`. Previews will show images once that domain points at the site, with the bare domain as the primary domain.
 
-## Before turning on search indexing
+## Search indexing
 
-Every page has `<meta name="robots" content="noindex">` until an attorney has reviewed the copy and the privacy policy. After that review, remove the tag from the public pages only.
+Search indexing is on for the public pages (home, care, pricing, science, waitlist, veterinarians, privacy). They carry no robots tag, and robots.txt allows everything and points to sitemap.xml.
+
+The 404 page keeps `noindex`. The private pages (assessment, account, clinician, ops, brand) keep `noindex, nofollow` and are left out of the sitemap.
+
+After a copy change, update `lastmod` in sitemap.xml. To submit the sitemap, add joinmoredays.com in Google Search Console (verify with a DNS TXT record) and in Bing Webmaster Tools (it can import from Search Console), then submit `https://joinmoredays.com/sitemap.xml`.
