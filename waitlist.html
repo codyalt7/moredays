@@ -112,7 +112,7 @@ legend{padding:0}
 </main>
 <footer id="ftr"></footer>
 <!-- Form definitions for Netlify Forms (read when the site is deployed; never shown) -->
-<form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="first"><input name="email"><input name="dog"><input name="age"><input name="state"><input name="interests"><input name="ts"><input name="ref"><input name="bot-field"></form><form name="waitlist-update" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="ref"><input name="email"><input name="hardest"><input name="bot-field"></form>
+<form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="first"><input name="email"><input name="dog"><input name="age"><input name="state"><input name="interests"><input name="ts"><input name="ref"><input name="src"><input name="bot-field"></form><form name="waitlist-update" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="ref"><input name="email"><input name="hardest"><input name="bot-field"></form>
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script>
@@ -121,6 +121,9 @@ const {$,$$,esc}=MD,f=$('#wl'),done=$('#done');
 $('#age').insertAdjacentHTML('beforeend',MD.AGES.map(a=>`<option>${a}</option>`).join(''));
 $('#state').insertAdjacentHTML('beforeend',MD.STATES.map(s=>`<option>${s}</option>`).join(''));
 $('#ints').innerHTML=MD.INTERESTS.map((t,i)=>`<label class="check"><input type="checkbox" name="interests" value="${t}"${i?'':' aria-describedby="ints-e"'}><span>${t}</span></label>`).join('');
+/* Arrived from a landing page: start with its care area ticked */
+{const pre={mobility:'Mobility and joint health',recovery:'Recovery and rehabilitation',digestive:'Digestive wellness'}[(MD.src().match(/(?:^|; )lp=(\w+)/)||[])[1]];
+ const box=pre&&$$('#ints input').find(i=>i.value===pre);if(box)box.checked=true}
 
 const show=(id,msg)=>{const e=$('#'+id+'-e'),inp=$('#'+id);e.textContent=msg||'';e.hidden=!msg;if(inp)inp.setAttribute('aria-invalid',msg?'true':'false');return !msg};
 const checks={
@@ -143,7 +146,7 @@ f.addEventListener('submit',e=>{
   const order=['first','email','dog','age','state','ints'],bad=order.filter(k=>!checks[k]());
   if(bad.length){const k=bad[0];(k==='ints'?$('#ints input'):f[k]).focus();return}
   const entry={first:f.first.value.trim(),email:f.email.value.trim(),dog:f.dog.value.trim(),age:f.age.value,state:f.state.value,
-    interests:$$('input[name=interests]:checked',f).map(i=>i.value),ts:new Date().toISOString(),ref:Math.random().toString(36).slice(2,8)};
+    interests:$$('input[name=interests]:checked',f).map(i=>i.value),ts:new Date().toISOString(),ref:Math.random().toString(36).slice(2,8),src:MD.src()};
   MD.waitlist.add(entry);
   const first=esc(entry.first),dog=esc(entry.dog),st=esc(entry.state),inLaunch=MD.LAUNCH_STATES.includes(entry.state);
   const where=inLaunch

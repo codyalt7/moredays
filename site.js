@@ -33,6 +33,14 @@ MD.send=(kind,data)=>{const F=MD.FORMS||{},h=location.hostname;
  Object.entries(data).forEach(([k,v])=>b.append(k,Array.isArray(v)?v.join(', '):v==null?'':String(v)));
  fetch(url,net?{method:'POST',body:b,keepalive:true}:{method:'POST',body:b,mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}};
 MD.waitlist={all(){try{return JSON.parse(store.get('md-waitlist','[]'))}catch(e){return[]}},add(e){const a=MD.waitlist.all();a.push(e);store.set('md-waitlist',JSON.stringify(a));MD.send('waitlist',e)}};
+/* Where a visitor came from: ad tags (utm_*), an invite link (?ref=) or a landing page (data-lp on <body>).
+   The latest is kept in this browser and sent with a waitlist signup as the src field. */
+{const o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{const v=qs.get(k);if(v)o[k]=v.replace(/[;=]/g,' ').slice(0,80)});
+ const via=qs.get('ref');if(via&&/^[a-z0-9]{4,12}$/i.test(via))o.via=via;
+ if(D.body.dataset.lp)o.lp=D.body.dataset.lp;
+ const n=Object.keys(o).length,cur=store.get('md-src','');
+ if(n&&!(n===1&&o.lp&&(cur+';').includes('lp='+o.lp+';')))store.set('md-src',Object.entries(o).map(([k,v])=>k+'='+v).join('; '))}
+MD.src=()=>store.get('md-src','');
 MD.vetApps={all(){try{return JSON.parse(store.get('md-vet-apps','[]'))}catch(e){return[]}},add(e){const a=MD.vetApps.all();a.push(e);store.set('md-vet-apps',JSON.stringify(a));MD.send('vet-application',e)}};
 MD.slot=(key,cls='')=>`<div class="slot ${cls}" data-img="${key}"></div>`;
 const toastEl=D.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');
@@ -40,7 +48,7 @@ let tt;MD.toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeo
 
 /* ---- prototype bar ---- */
 const page=D.body.dataset.page||'';
-const PAGES=[['Public',[['home','index.html','Home'],['care','care.html','Care'],['pricing','pricing.html','Pricing'],['science','science.html','Science and standards'],['waitlist','waitlist.html','Waitlist'],['vets','veterinarians.html','For veterinarians'],['privacy','privacy.html','Privacy'],['assessment','assessment.html','Assessment']]],['Private',[['account','account.html','Owner account'],['clinician','clinician.html','Veterinarian portal'],['ops','ops.html','Operations console']]],['Design',[['brand','brand.html','Brand']]]];
+const PAGES=[['Public',[['home','index.html','Home'],['care','care.html','Care'],['pricing','pricing.html','Pricing'],['science','science.html','Science and standards'],['waitlist','waitlist.html','Waitlist'],['vets','veterinarians.html','For veterinarians'],['privacy','privacy.html','Privacy'],['mobility','mobility.html','Mobility landing page'],['assessment','assessment.html','Assessment']]],['Private',[['account','account.html','Owner account'],['clinician','clinician.html','Veterinarian portal'],['ops','ops.html','Operations console']]],['Design',[['brand','brand.html','Brand']]]];
 /* Hidden for sharing. Show it with ?proto=1 on any page (remembered; ?proto=0 hides it) or Alt+Shift+P.
    While the public lock is on, it only appears after ?preview=<key>. */
 if(qs.has('proto'))store.set('md-proto2',qs.get('proto')==='0'?'0':'1');
@@ -60,8 +68,10 @@ const skip=D.createElement('a');skip.className='skip';skip.href='#main';skip.tex
 
 /* ---- header ---- */
 const NAV=[['how','index.html#how','How it works'],['care','care.html','Care'],['science','science.html','Science'],['pricing','pricing.html','Pricing']];
-const hdr=$('#hdr');
-if(hdr){hdr.className='top';hdr.innerHTML=`<div class="bar">
+const hdr=$('#hdr'),lp=D.body.hasAttribute('data-lp');
+/* landing pages: wordmark and one call to action, no navigation */
+if(hdr&&lp){hdr.className='top';hdr.innerHTML=`<div class="bar"><a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a><a class="btn" data-cta="primary" href="#" style="margin-left:auto"></a></div>`}
+else if(hdr){hdr.className='top';hdr.innerHTML=`<div class="bar">
 <a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a>
 <nav class="nav" id="nav" aria-label="Main">${NAV.map(([id,h,t])=>`<a href="${h}"${id===page?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <a class="signin" href="account.html" data-req="live">Sign in</a>

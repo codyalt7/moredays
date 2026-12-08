@@ -5,7 +5,22 @@ The static site for More Days (JoinMoreDays.com): plain HTML, CSS and JavaScript
 ## Pages
 
 - **Public:** `index.html`, `care.html`, `pricing.html`, `science.html`, `waitlist.html`, `veterinarians.html`, `privacy.html`, `404.html`
+- **Landing page:** `mobility.html`, for ads to cold traffic (see below). It has no site menu, only the wordmark and the waitlist button.
 - **Private mockups:** `assessment.html`, `account.html`, `clinician.html`, `ops.html` and `brand.html`. On the public site these send visitors to the home page.
+
+## Landing pages and ad tracking
+
+`mobility.html` (joinmoredays.com/mobility) is written for people who have never heard of More Days, using the four-sales ad framework: earn the read, explain why nothing has worked, show why More Days fits, then give a reason to join now. The brief behind it is kept outside this repository.
+
+Every waitlist signup carries a `src` field showing where the person came from, for example `utm_source=meta; utm_campaign=tile-v1; utm_content=hook-a; lp=mobility`:
+
+- `utm_*`: the ad tags on the link they clicked
+- `lp`: the landing page they visited
+- `via`: the invite code, if a friend's invite link brought them
+
+Tag every ad link with `utm_source`, `utm_campaign` and `utm_content` (one value per hook), then compare signups by hook in Netlify Forms. Visitors from a landing page start with its care area already ticked on the waitlist form.
+
+To add a landing page, copy `mobility.html` and set `data-lp` on its `<body>` to a new name. Add that name to the preselect map in `waitlist.html` if it matches a care area.
 
 ## How the public lock works
 

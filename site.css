@@ -61,7 +61,7 @@ html.f-treat [data-unless~=treat],html.f-price [data-unless~=price],html.f-asses
 .arrow::after{content:"→";letter-spacing:0}
 
 /* ---------- header ---------- */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
 .bar{max-width:1200px;margin:0 auto;height:72px;display:flex;align-items:center;gap:12px}
 .logo{text-decoration:none;font:800 26px/1 var(--h);letter-spacing:-.05em;white-space:nowrap;padding:8px 0}
 .logo i{display:inline-block;width:.16em}
