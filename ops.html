@@ -236,8 +236,8 @@ const on=v=>v?badge('On','ok'):badge('Off');
 const P=MD.MODES.prelaunch,L=MD.MODES.live;
 $(MD.mode==='live'?'#thLive':'#thPre').textContent+=' (this preview)';
 $('#flagRows').innerHTML=FLAGS.map(([k,t,so])=>`<tr><td>${esc(t)}</td><td>${on(P.flags[k])}</td><td>${on(L.flags[k])}</td><td>${esc(so)}</td></tr>`).join('')+`<tr><td>Primary button</td><td>${esc(P.primary.text)} → ${esc(P.primary.href)}</td><td>${esc(L.primary.text)} → ${esc(L.primary.href)}</td><td>None</td></tr>`;lab($('#flagRows'));
-$('#modeKpis').innerHTML=[[MD.MODES[MD.mode].label,'Current launch mode'],[Object.values(MD.flags).filter(Boolean).length+' of '+FLAGS.length,'Flags on'],[MD.primary.text,'Primary button'],[MD.LAUNCH_STATES.length+' state','Open for care']].map(([b,t])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
-$('#stateOn').innerHTML=MD.LAUNCH_STATES.map(st=>`<li><span><b>${esc(st)}</b><br><span class="sub2">Proposed first market. Hybrid in-person referral path available where an exam is required.</span></span>${badge('On','ok')}</li>`).join('');
+$('#modeKpis').innerHTML=[[MD.MODES[MD.mode].label,'Current launch mode'],[Object.values(MD.flags).filter(Boolean).length+' of '+FLAGS.length,'Flags on'],[MD.primary.text,'Primary button'],[MD.LAUNCH_STATES.length+(MD.LAUNCH_STATES.length===1?' state':' states'),'Open for care']].map(([b,t])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+$('#stateOn').innerHTML=MD.LAUNCH_STATES.map(st=>`<li><span><b>${esc(st)}</b><br><span class="sub2">Launch market. Hybrid in-person referral path available where an exam is required.</span></span>${badge('On','ok')}</li>`).join('');
 $('#stateOff').innerHTML=MD.STATES.filter(st=>!launch.has(st)).map(st=>`<li><span>${esc(st)}</span><span class="sub2">Off</span></li>`).join('');
 const GATES=[
  ['Brand','Trademark clearance and domain control','Founder, counsel','In progress','warn','Domain held; trademark search ordered'],
