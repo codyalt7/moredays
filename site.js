@@ -48,7 +48,7 @@ let tt;MD.toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeo
 
 /* ---- prototype bar ---- */
 const page=D.body.dataset.page||'';
-const PAGES=[['Public',[['home','index.html','Home'],['care','care.html','Care'],['pricing','pricing.html','Pricing'],['science','science.html','Science and standards'],['waitlist','waitlist.html','Waitlist'],['vets','veterinarians.html','For veterinarians'],['privacy','privacy.html','Privacy'],['mobility','mobility.html','Mobility landing page'],['assessment','assessment.html','Assessment']]],['Private',[['account','account.html','Owner account'],['clinician','clinician.html','Veterinarian portal'],['ops','ops.html','Operations console']]],['Design',[['brand','brand.html','Brand']]]];
+const PAGES=[['Public',[['home','index.html','Home'],['care','care.html','Care'],['pricing','pricing.html','Pricing'],['science','science.html','Science and standards'],['waitlist','waitlist.html','Waitlist'],['vets','veterinarians.html','For veterinarians'],['privacy','privacy.html','Privacy'],['mobility','mobility.html','Mobility landing page'],['careers','careers.html','Careers (vet recruiting)'],['assessment','assessment.html','Assessment']]],['Private',[['account','account.html','Owner account'],['clinician','clinician.html','Veterinarian portal'],['ops','ops.html','Operations console']]],['Design',[['brand','brand.html','Brand']]]];
 /* Hidden for sharing. Show it with ?proto=1 on any page (remembered; ?proto=0 hides it) or Alt+Shift+P.
    While the public lock is on, it only appears after ?preview=<key>. */
 if(qs.has('proto'))store.set('md-proto2',qs.get('proto')==='0'?'0':'1');

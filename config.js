@@ -57,6 +57,7 @@ MD.IMAGES = {
   unboxing:        { src: 'img/delivery-unboxing.webp', m: 'img/delivery-unboxing-m.webp', status: 'ready', label: 'Delivery · More Days box opened (care-plan preview; brief adds an owner with their dog nearby)' },
   lineup:          { src: '', status: 'pending', label: 'Care-plan preview · full product lineup · 16:9' },
   'core-recovery': { src: 'img/product-core-recovery.webp', status: 'ready', label: 'Recovery Protocol carton and bottle (current file still shows an injectable vial: replace with oral drops)' },
+  'vet-recruit':      { src: 'img/vet-telehealth-laptop.webp', status: 'ready', label: 'Careers · veterinarian on a video consult at home, golden retriever nearby' },
   'mobility-protocol':{ src: 'img/product-mobility-protocol.webp', status: 'ready', label: 'Mobility Protocol package (current file still shows the old name and injectable vials: replace)' },
   'gut-reset':     { src: 'img/product-gut-reset.webp', status: 'ready', label: 'Digestive Protocol package' },
   comprehensive:   { src: 'img/product-comprehensive.webp', status: 'ready', label: 'Comprehensive Protocol package (current file still shows an injectable vial: replace)' },
