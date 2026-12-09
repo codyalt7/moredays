@@ -194,7 +194,7 @@
 </main>
 <footer id="ftr"></footer>
 <!-- Form definitions for Netlify Forms (read when the site is deployed; never shown) -->
-<form name="vet-application" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="first"><input name="last"><input name="email"><input name="phone"><input name="states"><input name="status"><input name="roles"><input name="focus"><input name="years"><input name="hours"><input name="city"><input name="link"><input name="message"><input name="ts"><input name="bot-field"></form>
+<form name="vet-application" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="first"><input name="last"><input name="email"><input name="phone"><input name="states"><input name="status"><input name="roles"><input name="focus"><input name="years"><input name="hours"><input name="city"><input name="link"><input name="message"><input name="src"><input name="ts"><input name="bot-field"></form>
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script>
@@ -220,7 +220,7 @@ f.addEventListener('submit',e=>{
   const order=['first','last','email','states','status','roles','ok'],bad=order.filter(k=>!checks[k]());
   if(bad.length){const k=bad[0];({states:$('#states input'),status:$('#status input'),roles:$('#rolesq input'),ok:$('#ok')}[k]||f[k]).focus();return}
   const entry={first:f.first.value.trim(),last:f.last.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),states:picked('states'),status:picked('status')[0],
-    roles:picked('roles'),focus:picked('focus'),years:f.years.value,hours:f.hours.value,city:f.city.value.trim(),link:f.link.value.trim(),message:f.msg.value.trim(),ts:new Date().toISOString()};
+    roles:picked('roles'),focus:picked('focus'),years:f.years.value,hours:f.hours.value,city:f.city.value.trim(),link:f.link.value.trim(),message:f.msg.value.trim(),src:MD.src(),ts:new Date().toISOString()};
   MD.vetApps.add(entry);
   done.innerHTML=`<div class="tick">${ICON}</div><h3>Thank you, Dr. ${esc(entry.last)}.</h3><p class="lead">We'll reply within a few days to set up a short call about ${entry.roles.length>1?'these roles':'the '+esc(entry.roles[0])+' role'}. If you have questions before then, just reply to our email.</p><p><a class="tlink" href="science.html">Read our science and standards</a></p>`;
   f.hidden=true;done.hidden=false;done.focus();
