@@ -32,7 +32,7 @@ MD.send=(kind,data)=>{const F=MD.FORMS||{},h=location.hostname;
  try{const b=new URLSearchParams();if(net)b.append('form-name',kind);b.append('_kind',kind);b.append('_page',location.pathname.split('/').pop()||'index.html');
  Object.entries(data).forEach(([k,v])=>b.append(k,Array.isArray(v)?v.join(', '):v==null?'':String(v)));
  fetch(url,net?{method:'POST',body:b,keepalive:true}:{method:'POST',body:b,mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}};
-MD.waitlist={all(){try{return JSON.parse(store.get('md-waitlist','[]'))}catch(e){return[]}},add(e){const a=MD.waitlist.all();a.push(e);store.set('md-waitlist',JSON.stringify(a));MD.send('waitlist',e)}};
+MD.waitlist={all(){try{return JSON.parse(store.get('md-waitlist','[]'))}catch(e){return[]}},add(e){const a=MD.waitlist.all();a.push(e);store.set('md-waitlist',JSON.stringify(a));MD.send('waitlist',e);MD.track('Lead')}};
 /* Where a visitor came from: ad tags (utm_*), an invite link (?ref=) or a landing page (data-lp on <body>).
    The latest is kept in this browser and sent with a waitlist signup as the src field. */
 {const o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{const v=qs.get(k);if(v)o[k]=v.replace(/[;=]/g,' ').slice(0,80)});
@@ -41,6 +41,14 @@ MD.waitlist={all(){try{return JSON.parse(store.get('md-waitlist','[]'))}catch(e)
  const n=Object.keys(o).length,cur=store.get('md-src','');
  if(n&&!(n===1&&o.lp&&(cur+';').includes('lp='+o.lp+';')))store.set('md-src',Object.entries(o).map(([k,v])=>k+'='+v).join('; '))}
 MD.src=()=>store.get('md-src','');
+/* ---- ads measurement: Meta Pixel (rules in config.js, choices on privacy.html#choices) ---- */
+MD.adsOptedOut=()=>store.get('md-ads-optout','0')==='1'||navigator.globalPrivacyControl===true;
+MD.setAdsOptOut=on=>{store.set('md-ads-optout',on?'1':'0');if(on)['','.'+location.hostname.replace(/^www\./,''),location.hostname].forEach(d=>{D.cookie='_fbp=; Max-Age=0; path=/'+(d?'; domain='+d:'')})};
+{const id=String((MD.PIXEL||{}).id||'').replace(/\D/g,'');
+ if(id&&locked&&/(^|\.)joinmoredays\.com$/i.test(location.hostname)&&D.body.hasAttribute('data-pixel')&&!MD.adsOptedOut()){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,D,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set','autoConfig',false,id);fbq('init',id);fbq('track','PageView')}}
+MD.track=ev=>{try{if(window.fbq)window.fbq('track',ev)}catch(e){}};
 MD.vetApps={all(){try{return JSON.parse(store.get('md-vet-apps','[]'))}catch(e){return[]}},add(e){const a=MD.vetApps.all();a.push(e);store.set('md-vet-apps',JSON.stringify(a));MD.send('vet-application',e)}};
 MD.slot=(key,cls='')=>`<div class="slot ${cls}" data-img="${key}"></div>`;
 const toastEl=D.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');
@@ -93,7 +101,7 @@ if(ftr){ftr.className='foot';ftr.setAttribute('data-hide-dock','');ftr.innerHTML
 <div><a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a><p class="tagline">Because forever isn't long enough.</p>${sealHtml()}</div>
 <div><p class="fh">Care</p><ul>${MD.CARE_AREAS.map(a=>`<li><a href="care.html#${a.id}">${a.short}</a></li>`).join('')}<li><a href="pricing.html">Pricing</a></li></ul></div>
 <div><p class="fh">More Days</p><ul><li><a href="index.html#how">How it works</a></li><li><a href="science.html">Science and standards</a></li><li><a href="science.html#vets">Our veterinarians</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="veterinarians.html">For veterinarians</a></li></ul></div>
-<div><p class="fh">Policies</p><ul><li><a href="privacy.html">Privacy</a></li>${locked?'':'<li>Terms</li><li>Telehealth consent</li><li>Refunds</li>'}</ul></div>
+<div><p class="fh">Policies</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="privacy.html#choices">Your Privacy Choices</a></li>${locked?'':'<li>Terms</li><li>Telehealth consent</li><li>Refunds</li>'}</ul></div>
 <div><p class="fh">Contact</p><p><a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a></p><p class="fh" style="margin-top:18px">Availability</p><p data-req="pre">Launching in ${MD.LAUNCH_STATES.join(' and ')}</p><p data-req="live">Now in ${MD.LAUNCH_STATES.join(' and ')}</p></div></div>
 <div class="fsos" role="note"><strong>In an emergency,</strong> contact your veterinarian or the nearest emergency animal hospital. More Days does not provide emergency care.</div>
 <div class="legal"><p>© <span class="yr">2026</span> More Days · JoinMoreDays.com</p><p>Veterinary services are provided by independently licensed veterinarians. Medications are compounded and dispensed by a licensed partner pharmacy, named here with its license numbers before launch.</p><p>Photography is illustrative. People and dogs shown are not patients, veterinarians or treatment results.</p></div>`;}

@@ -35,6 +35,13 @@ MD.PRIVATE_PAGES = ['assessment', 'account', 'clinician', 'ops', 'brand'];
    Once issued, paste the seal ID from LegitScript's email (the number in static.legitscript.com/seals/<ID>.png).
    The seal then appears in every page footer, linked to the verification page for this domain. */
 MD.LEGITSCRIPT = { seal: '', domain: 'joinmoredays.com' };
+/* Meta Pixel (measures which Facebook and Instagram ads lead to waitlist signups).
+   It loads only on joinmoredays.com, only on pages whose <body> has data-pixel (home, waitlist, careers),
+   never in a team preview browser, and never for visitors who opted out on the privacy page or whose browser
+   sends Global Privacy Control. Automatic page scanning (button clicks, page metadata) is off.
+   Events: PageView on load, and Lead when a waitlist signup is submitted. No form data is ever sent.
+   Keep it off pages about specific treatments and off the assessment, account, booking and checkout pages. */
+MD.PIXEL = { id: '1829583398140230' };
 MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };
 MD.CONSULT = 49;
 MD.LAUNCH_STATES = ['Arizona', 'California'];

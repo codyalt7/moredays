@@ -49,13 +49,13 @@
 <section class="band"><div class="wrap"><article class="doc">
 <p class="eyebrow">Policies</p>
 <h1>Privacy policy</h1>
-<p class="upd">Last updated December 7, 2026</p>
+<p class="upd">Last updated December 14, 2026</p>
 <p>More Days ("we", "us") is a veterinary telehealth service that is not yet open. This policy explains what we collect through this website, including our waitlist and our application form for veterinarians, and what we do with it. When we begin providing care, we'll update this policy and give you separate notices about veterinary records and telehealth consent.</p>
 
 <h2>What we collect</h2>
 <p><b>When you join the waitlist:</b> your first name and email address, your dog's name and age, your state, the areas of care you're interested in, and any optional answers you give us.</p>
 <p><b>When a veterinarian applies:</b> name, email address, phone number (optional), states of licensure and license status, roles and areas of interest, years in practice, available hours, city, a profile link and any message.</p>
-<p><b>Automatically:</b> the company that hosts this site and the service that receives our forms may record basic technical information, such as your IP address, browser type and the time of your visit. Our fonts load from Google Fonts, which receives your IP address and browser information when a page loads. This site also saves your waitlist entry in your own browser's storage so the page can recognize you; you can clear it in your browser settings. We don't use advertising cookies or tracking pixels today. If we add them, we'll update this policy first.</p>
+<p><b>Automatically:</b> the company that hosts this site and the service that receives our forms may record basic technical information, such as your IP address, browser type and the time of your visit. Our fonts load from Google Fonts, which receives your IP address and browser information when a page loads. This site also saves your waitlist entry in your own browser's storage so the page can recognize you; you can clear it in your browser settings. On some pages we also use the Meta Pixel to measure our ads; see <a href="#ads">Ads and measurement</a>.</p>
 
 <h2>How we use it</h2>
 <ul>
@@ -63,15 +63,29 @@
 <li>To decide where to launch and what care to offer first</li>
 <li>To review veterinarian applications and contact applicants</li>
 <li>To keep this site working and secure</li>
+<li>To measure which of our ads lead people to join the waitlist</li>
 </ul>
 <p>We don't provide veterinary care through this website, and nothing you send us here is used to make decisions about your dog's care.</p>
 
 <h2>Who we share it with</h2>
-<p>We share information only with service providers that help us run this site, our forms and our emails, and only so they can provide those services to us. We may also share information if the law requires it, or as part of a merger or sale of our business. <b>We don't sell your personal information, and we don't share it for cross-context behavioral advertising.</b></p>
+<p>We share information with service providers that help us run this site, our forms and our emails, and only so they can provide those services to us. We may also share information if the law requires it, or as part of a merger or sale of our business. <b>We don't sell your personal information.</b> The one exception to "service providers only" is the Meta Pixel described below, which California law may treat as "sharing" for cross-context behavioral advertising. You can turn it off under <a href="#choices">Your privacy choices</a>.</p>
+
+<h2 id="ads">Ads and measurement</h2>
+<p>We advertise on Facebook and Instagram. To see which ads lead people to join our waitlist, we use the Meta Pixel, a small piece of code from Meta Platforms, on three pages: our home page, our waitlist page and our careers page for veterinarians.</p>
+<ul>
+<li><b>What it sends to Meta:</b> the address of the page you're on and the page you came from, your browser and device details, your IP address, and cookies Meta uses to recognize your browser. When you join the waitlist, it also sends a signal that a signup happened. It never sends what you type into our forms: not your name, email, your dog's name or age, your state, or your answers.</li>
+<li><b>What Meta does with it:</b> Meta may link it to your Facebook or Instagram account, if you have one, to measure our ads and to show our ads to people who visited this site or who are similar to them. Meta also uses it as described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's privacy policy</a>.</li>
+<li><b>Where we don't use it:</b> pages about specific care plans or treatments, and any assessment, account, booking or checkout page.</li>
+</ul>
+
+<h2 id="choices">Your privacy choices</h2>
+<p id="adsstate" role="status">You can turn off the Meta Pixel on this site for this browser.</p>
+<p><button class="btn ghost sm" type="button" id="adsbtn" hidden>Turn off the Meta Pixel</button></p>
+<p>We save this choice in your browser, so if you clear your browser's storage or switch browsers or devices, you'll need to choose again. If your browser sends a <b>Global Privacy Control</b> signal, we treat it as an opt-out and never load the Meta Pixel. This site doesn't respond to Do Not Track signals; Global Privacy Control is the signal we honor. You can also manage how Meta uses your activity for ads in your <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener">Meta ad preferences</a>.</p>
 
 <h2>Your choices and rights</h2>
 <p>Every email we send has an unsubscribe link. You can ask us at any time to show you, correct or delete the information we hold about you by emailing <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a>.</p>
-<p><b>California residents</b> have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, and not to be treated differently for using these rights. We don't sell or share personal information as California law defines those terms. Residents of other states may have similar rights. We honor these requests from everyone.</p>
+<p><b>California residents</b> have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, to opt out of "sharing" for cross-context behavioral advertising, and not to be treated differently for using these rights. We don't sell personal information. Our use of the Meta Pixel may count as "sharing" under California law; you can opt out under <a href="#choices">Your privacy choices</a> or with Global Privacy Control. Residents of other states may have similar rights. We honor these requests from everyone.</p>
 
 <h2>How long we keep it</h2>
 <p>We keep waitlist information until we launch in your state and for a reasonable time after, or until you ask us to delete it. We keep veterinarian applications for up to two years.</p>
@@ -92,5 +106,15 @@
 <footer id="ftr"></footer>
 <script src="config.js"></script>
 <script src="site.js"></script>
+<script>
+/* Your privacy choices: turn the Meta Pixel off or back on for this browser (see MD.PIXEL in config.js) */
+(()=>{const b=document.getElementById('adsbtn'),s=document.getElementById('adsstate');if(!b||!s)return;
+ const gpc=navigator.globalPrivacyControl===true;
+ const draw=()=>{const off=MD.adsOptedOut();
+  s.textContent=gpc?'Your browser sends Global Privacy Control, so the Meta Pixel is off for you on this site.':off?'The Meta Pixel is off for this browser.':'The Meta Pixel is on for this browser. You can turn it off here.';
+  b.textContent=off?'Turn the Meta Pixel back on':'Turn off the Meta Pixel';b.hidden=gpc};
+ b.addEventListener('click',()=>{MD.setAdsOptOut(!MD.adsOptedOut());draw();MD.toast(MD.adsOptedOut()?'Done. The Meta Pixel is off for this browser.':'The Meta Pixel is back on for this browser.')});
+ draw()})();
+</script>
 </body>
 </html>
