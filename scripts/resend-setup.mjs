@@ -80,7 +80,15 @@ async function main() {
   const haveSegs = new Map((await list('/segments')).map(s => [s.name, s.id]));
   for (const name of WAITLIST.segmentNames) {
     if (haveSegs.has(name)) { log('·', `segment "${name}" exists`); continue }
-    if (!DRY) must(await resend('POST', '/segments', { name }), `create segment ${name}`);
+    if (!DRY) {
+      const r = await resend('POST', '/segments', { name });
+      // A plan's segment limit shouldn't block the emails: signups still land in "Waitlist" with their state saved
+      if (!r.ok && /plan includes \d+ segments/i.test(why(r))) {
+        log('!', `segment "${name}" skipped: ${why(r)} Free one up in Resend (Audience → Segments) and re-run.`);
+        continue;
+      }
+      must(r, `create segment ${name}`);
+    }
     log('+', `segment "${name}"`);
   }
 

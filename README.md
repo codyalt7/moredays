@@ -59,7 +59,7 @@ To send submissions somewhere else instead, set `MD.FORMS.endpoint` in `config.j
 
 Every verified form submission also runs `netlify/functions/submission-created.mjs`, which passes it on to [Resend](https://resend.com). The function does nothing until `RESEND_API_KEY` is set.
 
-- **Waitlist signup:** creates or updates the Resend contact (with dog name, state, interests, invite code and source), adds it to the `Waitlist` segment and a state segment (one each for the states we advertise in, listed in `WAITLIST.states` in `netlify/lib/resend.mjs`, plus `Waitlist other states`), and sends the `waitlist.joined` event. The **Waitlist welcome series** automation in Resend then sends the welcome right away, "How a visit works" 3 days later and "5 signs your dog may be slowing down" 5 days after that. A second signup with the same email updates the contact and doesn't restart the series.
+- **Waitlist signup:** creates or updates the Resend contact (with dog name, state, interests, invite code and source), adds it to the `Waitlist` segment and, for the states we advertise in (`WAITLIST.states` in `netlify/lib/resend.mjs`), a state segment such as `Waitlist Arizona`. Resend's free plan allows 3 segments, so other states are only in `Waitlist`, with their state saved on the contact, and sends the `waitlist.joined` event. The **Waitlist welcome series** automation in Resend then sends the welcome right away, "How a visit works" 3 days later and "5 signs your dog may be slowing down" 5 days after that. A second signup with the same email updates the contact and doesn't restart the series.
 - **"Hardest part" answer:** saved on the contact as `hardest`.
 - **Vet application:** a confirmation to the applicant and a notice to `TEAM_EMAIL`.
 

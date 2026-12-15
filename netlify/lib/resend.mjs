@@ -49,13 +49,15 @@ export const clean = (s, max = 60) => String(s ?? '').replace(/[\u0000-\u001f\u0
 /* Names shared by the form handler and scripts/resend-setup.mjs. */
 export const WAITLIST = {
   event: 'waitlist.joined',
-  // States we advertise in get their own segment ("Waitlist New Jersey"), so each can get its own launch email.
-  // Everyone else goes to "Waitlist other states" (their state is still saved on the contact).
-  states: ['Arizona', 'California', 'New Jersey'],
+  // States we advertise in get their own segment ("Waitlist Arizona"), so each can get its own launch email.
+  // Everyone else is only in "Waitlist"; their state is still saved on the contact.
+  // Resend's free plan allows 3 segments, so this is Waitlist + 2 states. On a paid plan, add states here
+  // and set `other` to a segment name (e.g. 'Waitlist other states'), then re-run scripts/resend-setup.mjs.
+  states: ['Arizona', 'California'],
   all: 'Waitlist',
-  other: 'Waitlist other states',
+  other: null,
   properties: ['dog_name', 'dog_age', 'state', 'interests', 'ref_code', 'source', 'waitlist_joined', 'hardest'],
   automation: 'Waitlist welcome series',
 };
 WAITLIST.segmentFor = state => WAITLIST.states.includes(state) ? `Waitlist ${state}` : WAITLIST.other;
-WAITLIST.segmentNames = [WAITLIST.all, ...WAITLIST.states.map(s => `Waitlist ${s}`), WAITLIST.other];
+WAITLIST.segmentNames = [WAITLIST.all, ...WAITLIST.states.map(s => `Waitlist ${s}`), WAITLIST.other].filter(Boolean);
