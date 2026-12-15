@@ -55,6 +55,23 @@ Waitlist signups and veterinarian applications appear under **Forms** in the Net
 
 To send submissions somewhere else instead, set `MD.FORMS.endpoint` in `config.js`. A Formspree form or a Google Apps Script web app both work.
 
+## Emails (Resend)
+
+Every verified form submission also runs `netlify/functions/submission-created.mjs`, which passes it on to [Resend](https://resend.com). The function does nothing until `RESEND_API_KEY` is set.
+
+- **Waitlist signup:** creates or updates the Resend contact (with dog name, state, interests, invite code and source), adds it to the `Waitlist` segment and a state segment, and sends the `waitlist.joined` event. The **Waitlist welcome series** automation in Resend then sends the welcome right away, "How a visit works" 3 days later and "5 signs your dog may be slowing down" 5 days after that. A second signup with the same email updates the contact and doesn't restart the series.
+- **"Hardest part" answer:** saved on the contact as `hardest`.
+- **Vet application:** a confirmation to the applicant and a notice to `TEAM_EMAIL`.
+
+Email copy and layout live in `netlify/lib/emails.mjs` and `netlify/lib/email-layout.mjs`; images are in `email/`. `scripts/resend-setup.mjs` creates the contact properties, segments, templates and automation in Resend, and re-running it updates the templates. Resend's own link handles unsubscribes for waitlist emails.
+
+| Netlify environment variable | Value |
+|---|---|
+| `RESEND_API_KEY` | A Resend API key (mark it secret) |
+| `EMAIL_FROM` | `More Days <hello@mail.joinmoredays.com>` (on a domain verified in Resend) |
+| `EMAIL_REPLY_TO` | Optional. Defaults to `hello@joinmoredays.com` |
+| `TEAM_EMAIL` | Where vet applications go (comma-separate several) |
+
 ## Search, AI answers and link previews
 
 - **Every public page** has its own title, description, canonical URL, Open Graph and Twitter tags, and a 1200×630 preview image in `og/`. The image shows the page's headline and subheadline, so a shared link shows a branded card.
