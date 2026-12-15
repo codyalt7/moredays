@@ -13,7 +13,7 @@
    Logs carry submission IDs and Resend errors only, never names or email addresses. */
 
 import { resend, why, segmentsByName, clean, WAITLIST } from '../lib/resend.mjs';
-import { welcomeCopy, vetApplicant, vetTeamNotice, LAUNCH_STATES } from '../lib/emails.mjs';
+import { welcomeCopy, vetApplicant, vetTeamNotice } from '../lib/emails.mjs';
 
 const SITE = 'https://joinmoredays.com';
 const EMAIL_RE = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[a-z]{2,}$/i;
@@ -29,7 +29,7 @@ async function withoutPropsIfMissing(call, body, id) {
   const { properties, ...rest } = body;
   return call(rest);
 }
-const { segments: SEGMENTS, event: EVENT } = WAITLIST;
+const EVENT = WAITLIST.event;
 
 export default async req => {
   if (!process.env.RESEND_API_KEY) return new Response('resend off');
@@ -66,8 +66,7 @@ async function waitlist(data, id) {
   };
 
   const segs = await segmentsByName();
-  const stateSeg = LAUNCH_STATES.includes(state) ? SEGMENTS[state] : SEGMENTS.other;
-  const segIds = [SEGMENTS.all, stateSeg].map(n => segs[n]).filter(Boolean);
+  const segIds = [WAITLIST.all, WAITLIST.segmentFor(state)].map(n => segs[n]).filter(Boolean);
 
   // Contacts are one per email. Look first: Resend doesn't document what POST does with an existing email.
   const got = await resend('GET', `/contacts/${encodeURIComponent(email)}`);

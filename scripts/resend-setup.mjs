@@ -3,7 +3,7 @@
 
    Creates what's missing and updates what's there:
      1. contact properties (dog_name, state, ...)       the form handler saves these on each contact
-     2. segments (Waitlist, Waitlist Arizona, ...)      for launch announcements by state
+     2. segments (Waitlist, Waitlist Arizona, ...)      for launch announcements by state (see WAITLIST.states)
      3. three templates, published                      welcome, how a visit works, signs of slowing down
      4. the "Waitlist welcome series" automation        waitlist.joined → welcome → 3 days → how → 5 days → signs
         It's created turned off. Add --enable to turn it on (Resend checks every email step first).
@@ -78,7 +78,7 @@ async function main() {
 
   // 2. Segments
   const haveSegs = new Map((await list('/segments')).map(s => [s.name, s.id]));
-  for (const name of Object.values(WAITLIST.segments)) {
+  for (const name of WAITLIST.segmentNames) {
     if (haveSegs.has(name)) { log('·', `segment "${name}" exists`); continue }
     if (!DRY) must(await resend('POST', '/segments', { name }), `create segment ${name}`);
     log('+', `segment "${name}"`);

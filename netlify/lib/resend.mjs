@@ -49,7 +49,13 @@ export const clean = (s, max = 60) => String(s ?? '').replace(/[\u0000-\u001f\u0
 /* Names shared by the form handler and scripts/resend-setup.mjs. */
 export const WAITLIST = {
   event: 'waitlist.joined',
-  segments: { all: 'Waitlist', Arizona: 'Waitlist Arizona', California: 'Waitlist California', other: 'Waitlist other states' },
+  // States we advertise in get their own segment ("Waitlist New Jersey"), so each can get its own launch email.
+  // Everyone else goes to "Waitlist other states" (their state is still saved on the contact).
+  states: ['Arizona', 'California', 'New Jersey'],
+  all: 'Waitlist',
+  other: 'Waitlist other states',
   properties: ['dog_name', 'dog_age', 'state', 'interests', 'ref_code', 'source', 'waitlist_joined', 'hardest'],
   automation: 'Waitlist welcome series',
 };
+WAITLIST.segmentFor = state => WAITLIST.states.includes(state) ? `Waitlist ${state}` : WAITLIST.other;
+WAITLIST.segmentNames = [WAITLIST.all, ...WAITLIST.states.map(s => `Waitlist ${s}`), WAITLIST.other];
