@@ -9,7 +9,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const qs=new URLSearchParams(location.search);
 if(qs.has('preview')){const ok=qs.get('preview')===MD.PREVIEW_KEY;store.set('md-preview',ok?'1':'0');if(ok)store.set('md-proto2','1')}
 const locked=!!MD.PUBLIC&&store.get('md-preview','0')!=='1';MD.locked=locked;
-if(locked&&(MD.PRIVATE_PAGES||[]).includes(D.body.dataset.page)){location.replace('index.html');break main}
+MD.privatePages=[...(MD.PRIVATE_PAGES||[]),...(MD.LEGAL_REVIEWED?[]:MD.LEGAL_PAGES||[])];
+if(locked&&MD.privatePages.includes(D.body.dataset.page)){location.replace('index.html');break main}
 root.style.visibility='';
 
 /* ---- launch mode ---- */
@@ -109,7 +110,7 @@ if(ftr){ftr.className='foot';ftr.setAttribute('data-hide-dock','');ftr.innerHTML
 <div><a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a><p class="tagline">Because forever isn't long enough.</p>${sealHtml()}</div>
 <div><p class="fh">Care</p><ul>${MD.CARE_AREAS.map(a=>`<li><a href="care.html#${a.id}">${a.short}</a></li>`).join('')}<li><a href="pricing.html">Pricing</a></li></ul></div>
 <div><p class="fh">More Days</p><ul><li><a href="index.html#how">How it works</a></li><li><a href="science.html">Science and standards</a></li><li><a href="science.html#vets">Our veterinarians</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="veterinarians.html">For veterinarians</a></li></ul></div>
-<div><p class="fh">Policies</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="privacy.html#choices">Your Privacy Choices</a></li>${locked?'':'<li>Terms</li><li>Telehealth consent</li><li>Refunds</li>'}</ul></div>
+<div><p class="fh">Policies</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="privacy.html#choices">Your Privacy Choices</a></li>${locked&&!MD.LEGAL_REVIEWED?'':'<li><a href="terms.html">Terms</a></li><li><a href="subscription-terms.html">Care plan terms</a></li><li><a href="consent.html">Telehealth consent</a></li><li><a href="side-effects.html">Side effects</a></li>'}</ul></div>
 <div><p class="fh">Contact</p><p><a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a></p><p class="fh" style="margin-top:18px">Availability</p><p data-req="pre">Launching first in ${MD.LAUNCH_STATES.join(' and ')}, with more states soon</p><p data-req="live">Now in ${MD.LAUNCH_STATES.join(' and ')}</p></div></div>
 <div class="fsos" role="note"><strong>In an emergency,</strong> contact your veterinarian or the nearest emergency animal hospital. More Days does not provide emergency care.</div>
 <div class="legal"><p>© <span class="yr">2026</span> More Days · JoinMoreDays.com</p><p>Veterinary services are provided by independently licensed veterinarians. Medications are compounded and dispensed by a licensed partner pharmacy, named here with its license numbers before launch.</p><p>Photography is illustrative. People and dogs shown are not patients, veterinarians or treatment results.</p></div>`;}
@@ -132,7 +133,8 @@ MD.fillSlots=(r=D)=>$$('[data-img]',r).forEach(el=>{const im=MD.IMAGES[el.datase
 
 /* ---- sample people (only with sample content shown) ---- */
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8.2l2 2 4-4.4"/></svg>';
-MD.renderVets=el=>{el.innerHTML=MD.samples&&MD.VETS.length?`<div class="vets">${MD.VETS.map(v=>`<article class="vet">${MD.slot(v.img,'deep')}<h3>${v.name}<span class="smp">Sample</span></h3><p class="role">${v.role}</p><ul class="vf"><li>${v.years} years in practice</li><li>Licensed in ${v.states}</li><li>Focus: ${v.focus}</li></ul><p class="ver">${check}License verified Nov 2026</p></article>`).join('')}</div>`
+MD.renderVets=el=>{const smp=!!MD.SAMPLE_DATA,e=MD.esc;/* real vets from config.js show on any page; the fictional ones in samples.js only with the team's samples switch */
+ el.innerHTML=MD.VETS.length&&(!smp||MD.samples)?`<div class="vets">${MD.VETS.map(v=>`<article class="vet">${MD.slot(v.img,'deep')}<h3>${e(v.name)}${smp?'<span class="smp">Sample</span>':''}</h3><p class="role">${e(v.role)}</p><ul class="vf"><li>${e(v.years)} years in practice</li><li>Licensed in ${e(v.states)}</li><li>Focus: ${e(v.focus)}</li></ul><p class="ver">${check}License verified ${e(v.verified||'Nov 2026')}</p></article>`).join('')}</div>`
  :`<div class="empty"><strong>Our veterinarians</strong><p>Each veterinarian's profile appears here once their license and credentials are verified. We don't publish placeholder names, photos or credentials.</p></div>`;MD.fillSlots(el)};
 MD.renderStories=el=>{el.innerHTML=MD.samples&&MD.STORIES.length?`<div class="stories">${MD.STORIES.map(s=>`<figure class="story">${MD.slot(s.img)}<blockquote>"${s.quote}"</blockquote><figcaption><b>${s.who}</b> and ${s.dog} · ${s.area}<span class="smp">Sample</span></figcaption></figure>`).join('')}</div>`:'';MD.fillSlots(el)};
 $$('[data-vets]').forEach(MD.renderVets);$$('[data-stories]').forEach(MD.renderStories);

@@ -153,3 +153,98 @@ export function vetTeamNotice({ name, fields }) {
   const text = [`New vet application: ${name}`, '', ...fields.map(([k, v]) => `${k}: ${v || '—'}`), '', 'Full entry: Netlify → Forms → vet-application.'].join('\n');
   return { subject, preheader: '', html, text };
 }
+
+/* ---------- Assessment (intake) ---------- */
+const INTAKE_REASON = `You're getting this because you sent us your dog's assessment at joinmoredays.com.`;
+
+/* Owner confirmation after an assessment. Never repeats health details (email previews show on lock screens).
+   first, dog: raw text (escaped here). booking: a booking link or '' (then the care team emails one).
+   offer: true when the person joined the waitlist before launch (50% off the first visit). consult: visit fee in dollars. */
+export function intakeReceived({ first, dog, ref, booking = '', offer = false, consult = 0 }) {
+  const f = esc(first || 'there'), d = esc(dog || 'your dog'), r = esc(ref);
+  const subject = `We've got ${dog || 'your dog'}'s answers`;
+  const preheader = booking ? 'Next: choose a time for your video visit.' : 'Next: we email you a link to choose a time.';
+  const fee = consult ? `The visit is $${consult}` + (offer ? `, and as a waitlist member your first visit is 50% off.` : '.') : (offer ? 'As a waitlist member, your first visit is 50% off.' : '');
+  const nextHtml = booking
+    ? p(`Next, choose a time for ${d}'s video visit with a licensed veterinarian.`) + button(esc(booking), 'Choose a time')
+    : p(`Our care team will email you within one business day with a link to choose a time for ${d}'s video visit with a licensed veterinarian.`);
+  const html = layout({
+    subject, preheader, reason: INTAKE_REASON,
+    body: [
+      h1(`Thanks, ${em(f + '.')} We've got ${d}'s answers.`),
+      nextHtml,
+      fee ? note(fee) : '',
+      h2('Before the visit'),
+      ticks([
+        'Your vet reads your answers before the visit.',
+        'Find a quiet spot with good light, and keep your dog nearby.',
+        'Have any medications or supplements on hand.',
+        'Your vet decides what is right for your dog. Not every dog is prescribed treatment.',
+      ]),
+      small(`Your reference: ${r}. Questions? Just reply to this email.`),
+    ].join(''),
+  });
+  const text = [
+    `Thanks, ${first || 'there'}. We've got ${dog || 'your dog'}'s answers.`, '',
+    booking ? `Next, choose a time for ${dog || 'your dog'}'s video visit: ${booking}` : `Our care team will email you within one business day with a link to choose a time for ${dog || 'your dog'}'s video visit with a licensed veterinarian.`,
+    fee ? `\n${fee}` : '', '',
+    'Before the visit:',
+    '- Your vet reads your answers before the visit.',
+    '- Find a quiet spot with good light, and keep your dog nearby.',
+    '- Have any medications or supplements on hand.',
+    '- Your vet decides what is right for your dog. Not every dog is prescribed treatment.', '',
+    `Your reference: ${ref}. Questions? Just reply to this email.`, '', 'The More Days team',
+    textFooter({ reason: INTAKE_REASON }),
+  ].join('\n');
+  return { subject, preheader, html, text };
+}
+
+/* Team notice for a new assessment (internal). Contact details and the booking essentials only:
+   health answers stay in Netlify Forms. All values raw (escaped here). */
+export function intakeTeamNotice({ ref, state, dog, areas, owner, email, phone, offer, booking }) {
+  const subject = `New assessment ${ref}: ${dog || 'dog'} in ${state || '?'}`;
+  const rows = [['Reference', ref], ['State', state], ['Dog', dog], ['Help with', areas], ['Owner', owner], ['Email', email], ['Phone', phone],
+    ['Waitlist 50% off', offer ? 'Yes, joined the waitlist before launch' : 'No'],
+    ['Next step', booking ? 'Owner was sent the booking link' : 'Email the owner a booking link within one business day']];
+  const table = `<table role="presentation" cellpadding="0" cellspacing="0">${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;font-family:Arial,sans-serif;font-size:14px;color:#525A55;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-family:Arial,sans-serif;font-size:14px;color:#242826">${esc(v) || '—'}</td></tr>`).join('')}</table>`;
+  const html = layout({ subject, signoff: false, body: h1('New assessment') + table + small('Health answers, consent and any vet records: Netlify → Forms → intake.') });
+  const text = [subject, '', ...rows.map(([k, v]) => `${k}: ${v || '—'}`), '', 'Health answers, consent and any vet records: Netlify → Forms → intake.'].join('\n');
+  return { subject, preheader: '', html, text };
+}
+
+/* ---------- Side-effect reports ---------- */
+const SIDE_REASON = `You're getting this because you reported a side effect at joinmoredays.com.`;
+
+export function sideEffectReceived({ first, dog }) {
+  const f = esc(first || 'there'), d = esc(dog || 'your dog');
+  const subject = `We got your report about ${dog || 'your dog'}`;
+  const preheader = 'A veterinarian reviews every report.';
+  const html = layout({
+    subject, preheader, reason: SIDE_REASON,
+    body: [
+      h1(`Thank you, ${em(f + '.')}`),
+      p(`We received your report about ${d}. A veterinarian reviews every report, and we'll contact you soon.`),
+      note(`<b>Don't give the next dose until your vet replies</b>, unless your vet has told you otherwise.`),
+      p(`If ${d} has trouble breathing, collapses, has a seizure, or has repeated or bloody vomiting or diarrhea, go to your vet or the nearest emergency animal hospital now. For suspected poisoning, call ASPCA Animal Poison Control at (888) 426-4435 (a fee may apply).`),
+      small('You can also report it to the FDA at 1-888-FDA-VETS (1-888-332-8387). Questions? Just reply to this email.'),
+    ].join(''),
+  });
+  const text = [
+    `Thank you, ${first || 'there'}.`, '',
+    `We received your report about ${dog || 'your dog'}. A veterinarian reviews every report, and we'll contact you soon.`, '',
+    `Don't give the next dose until your vet replies, unless your vet has told you otherwise.`, '',
+    `If ${dog || 'your dog'} has trouble breathing, collapses, has a seizure, or has repeated or bloody vomiting or diarrhea, go to your vet or the nearest emergency animal hospital now. For suspected poisoning, call ASPCA Animal Poison Control at (888) 426-4435 (a fee may apply).`, '',
+    'You can also report it to the FDA at 1-888-FDA-VETS (1-888-332-8387).', '', 'The More Days team',
+    textFooter({ reason: SIDE_REASON }),
+  ].join('\n');
+  return { subject, preheader, html, text };
+}
+
+/* Team notice for a side-effect report (internal, urgent). fields: [label, raw value] pairs. */
+export function sideEffectTeamNotice({ dog, fields }) {
+  const subject = `SIDE EFFECT REPORT: ${dog || 'dog'} (vet review needed)`;
+  const rows = fields.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;font-family:Arial,sans-serif;font-size:14px;color:#525A55;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-family:Arial,sans-serif;font-size:14px;color:#242826">${esc(v) || '—'}</td></tr>`).join('');
+  const html = layout({ subject, signoff: false, body: h1('Side-effect report') + note('<b>Steps:</b> log it, triage (emergency signs: tell the owner to go to an emergency hospital now), send to the treating or on-call vet the same day, hold shipments if the vet pauses treatment, tell the pharmacy the lot number within 1 business day.') + `<table role="presentation" cellpadding="0" cellspacing="0">${rows}</table>` + small('Full entry: Netlify → Forms → side-effect.') });
+  const text = [subject, '', 'Steps: log it, triage, vet review the same day, hold shipments if paused, tell the pharmacy the lot within 1 business day.', '', ...fields.map(([k, v]) => `${k}: ${v || '—'}`), '', 'Full entry: Netlify → Forms → side-effect.'].join('\n');
+  return { subject, preheader: '', html, text };
+}

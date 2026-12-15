@@ -7,13 +7,18 @@
                       sends the welcome and the follow-ups, with Resend's own unsubscribe link.
    waitlist-update  → save the "what's been hardest" answer on the contact.
    vet-application  → confirmation to the applicant + notice to TEAM_EMAIL (needs EMAIL_FROM).
+   intake           → the assessment: confirmation to the owner (no health details) + notice to TEAM_EMAIL.
+                      Looks the owner up in Resend: waitlist members who joined before launch get 50% off.
+   side-effect      → acknowledgment to the owner + urgent notice to TEAM_EMAIL.
 
    Env: RESEND_API_KEY (secret), EMAIL_FROM ("More Days <hello@mail.joinmoredays.com>"),
-        EMAIL_REPLY_TO (default hello@joinmoredays.com), TEAM_EMAIL (where vet applications go).
+        EMAIL_REPLY_TO (default hello@joinmoredays.com), TEAM_EMAIL (where applications, assessments and
+        side-effect reports go), BOOKING_URL (optional: the telehealth partner's booking link; {ref} is replaced
+        with the assessment reference. Without it the email says the care team will send a link).
    Logs carry submission IDs and Resend errors only, never names or email addresses. */
 
 import { resend, why, segmentsByName, clean, WAITLIST } from '../lib/resend.mjs';
-import { welcomeCopy, vetApplicant, vetTeamNotice } from '../lib/emails.mjs';
+import { welcomeCopy, vetApplicant, vetTeamNotice, intakeReceived, intakeTeamNotice, sideEffectReceived, sideEffectTeamNotice } from '../lib/emails.mjs';
 
 const SITE = 'https://joinmoredays.com';
 const EMAIL_RE = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[a-z]{2,}$/i;
@@ -42,6 +47,8 @@ export default async req => {
     if (form === 'waitlist') await waitlist(data, id);
     else if (form === 'waitlist-update') await waitlistUpdate(data, id);
     else if (form === 'vet-application') await vetApplication(data, id);
+    else if (form === 'intake') await intake(data, id);
+    else if (form === 'side-effect') await sideEffect(data, id);
   } catch (e) {
     console.error(`[resend] ${form} ${id}: ${e?.message || e}`);
   }
@@ -166,4 +173,75 @@ async function vetApplication(data, id) {
     if (!r.ok) console.error(`[resend] vet-application ${id}: team email: ${why(r)}`);
   }
   console.log(`[resend] vet-application ${id}: done`);
+}
+
+/* ---------- shared: send one email, log failures without personal data ---------- */
+const team = () => String(process.env.TEAM_EMAIL || '').split(',').map(x => x.trim()).filter(okEmail);
+async function mail(id, what, body, idem) {
+  const r = await resend('POST', '/emails', body, { idem });
+  if (!r.ok) console.error(`[resend] ${what} ${id}: ${why(r)}`);
+  return r.ok;
+}
+
+/* ---------- assessment (intake) ---------- */
+const OFFER_DEADLINE = '2026-12-31'; // waitlist members who joined by this date get 50% off their first visit
+
+async function intake(data, id) {
+  const from = process.env.EMAIL_FROM;
+  if (!from) return console.warn(`[resend] intake ${id}: EMAIL_FROM not set, no emails sent`);
+  const replyTo = process.env.EMAIL_REPLY_TO || 'hello@joinmoredays.com';
+  const email = String(data.email || '').trim().toLowerCase();
+  const ref = /^MD-[A-Z0-9]{6}$/.test(data.ref || '') ? data.ref : id.slice(0, 12);
+  const first = clean(data.owner_first, 40), last = clean(data.owner_last, 40);
+  const dog = clean(data.pet_name, 40) || 'your dog';
+  const state = /^[A-Za-z .]{2,30}$/.test(data.state || '') ? data.state.trim() : '';
+  const consult = /^\d{1,4}$/.test(String(data.fee || '')) ? +data.fee : 0;
+  const tpl = String(process.env.BOOKING_URL || '');
+  const booking = /^https:\/\/\S+$/.test(tpl) ? tpl.replace(/\{ref\}/g, encodeURIComponent(ref)).replace(/\{state\}/g, encodeURIComponent(state)) : '';
+
+  // Waitlist members who joined before launch get 50% off their first visit.
+  let offer = false;
+  if (okEmail(email)) {
+    const got = await resend('GET', `/contacts/${encodeURIComponent(email)}`);
+    const joined = got.ok ? String(got.data?.properties?.waitlist_joined?.value || '') : '';
+    offer = /^\d{4}-\d{2}-\d{2}$/.test(joined) && joined <= OFFER_DEADLINE;
+    const m = intakeReceived({ first, dog, ref, booking, offer, consult });
+    await mail(id, 'intake owner email', { from, to: [email], reply_to: replyTo, subject: m.subject, html: m.html, text: m.text,
+      tags: [{ name: 'flow', value: 'intake' }] }, `intake-owner/${id}`);
+  } else console.warn(`[resend] intake ${id}: invalid email, no owner email`);
+
+  const to = team();
+  if (to.length) {
+    const m = intakeTeamNotice({ ref, state, dog, areas: clean(data.areas, 200), owner: `${first} ${last}`.trim(), email,
+      phone: clean(data.phone, 30), offer, booking });
+    await mail(id, 'intake team email', { from, to, subject: m.subject, html: m.html, text: m.text,
+      ...(okEmail(email) ? { reply_to: email } : {}), tags: [{ name: 'flow', value: 'intake_team' }] }, `intake-team/${id}`);
+  }
+  console.log(`[resend] intake ${id}: done${offer ? ' (waitlist offer)' : ''}`);
+}
+
+/* ---------- side-effect report ---------- */
+const SIDE_FIELDS = [['first', 'First name'], ['last', 'Last name'], ['email', 'Email'], ['phone', 'Phone'], ['dog', 'Dog'],
+  ['product', 'What the dog is taking (label)'], ['lot', 'Lot number'], ['started', 'Started giving it'], ['began', 'When it began'],
+  ['happened', 'What happened'], ['still_giving', 'Still giving it'], ['ts', 'Submitted']];
+
+async function sideEffect(data, id) {
+  const from = process.env.EMAIL_FROM;
+  if (!from) return console.warn(`[resend] side-effect ${id}: EMAIL_FROM not set, no emails sent`);
+  const replyTo = process.env.EMAIL_REPLY_TO || 'hello@joinmoredays.com';
+  const email = String(data.email || '').trim().toLowerCase();
+  const dog = clean(data.dog, 40) || 'your dog';
+  if (okEmail(email)) {
+    const m = sideEffectReceived({ first: clean(data.first, 40), dog });
+    await mail(id, 'side-effect owner email', { from, to: [email], reply_to: replyTo, subject: m.subject, html: m.html, text: m.text,
+      tags: [{ name: 'flow', value: 'side_effect' }] }, `side-owner/${id}`);
+  }
+  const to = team();
+  if (to.length) {
+    const fields = SIDE_FIELDS.map(([k, label]) => [label, String(data[k] ?? '').slice(0, 2000)]);
+    const m = sideEffectTeamNotice({ dog, fields });
+    await mail(id, 'side-effect team email', { from, to, subject: m.subject, html: m.html, text: m.text,
+      ...(okEmail(email) ? { reply_to: email } : {}), tags: [{ name: 'flow', value: 'side_effect_team' }] }, `side-team/${id}`);
+  } else console.error(`[resend] side-effect ${id}: TEAM_EMAIL not set, nobody was told`);
+  console.log(`[resend] side-effect ${id}: done`);
 }

@@ -69,6 +69,12 @@ legend{padding:0}
 .ask{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
 .ref{display:flex;gap:8px}.ref input{flex:1;min-width:0;font-size:15px}
 .saved{font-size:14px;color:var(--ok,#2F6B4F);min-height:20px}
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fam>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,2.4vw,30px);display:grid;align-content:start;gap:10px}
+.fam .q{font:italic 400 clamp(22px,2vw,26px)/1.25 Newsreader,Georgia,serif;color:var(--ink);margin-bottom:6px}
+.fam h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.fam>div>p:last-child{color:var(--mute)}
+.famcta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(28px,3vw,40px)}.famcta span{color:var(--mute);font-size:15px}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .why>div{border-top:2px solid var(--sage);padding-top:18px}.why h3{font-size:24px;margin-bottom:8px}.why p{color:var(--mute)}
 @media (max-width:900px){
@@ -76,7 +82,7 @@ legend{padding:0}
 .wl::after{display:none}
 .wl .wrap{padding-top:0;margin-top:-56px}
 .card{width:100%}
-.why,.wsteps,.whyus{grid-template-columns:1fr}
+.why,.wsteps,.whyus,.fam{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -90,7 +96,7 @@ legend{padding:0}
       <span class="logo wm" aria-hidden="true">more<i></i>days.</span>
       <p class="launch" id="launch"><b>Launching January 1, 2027</b><span id="daysleft"></span></p>
       <h1 id="wh1">Here's to more days together.</h1>
-      <p class="lead">Video visits with licensed vets who focus on how your dog moves, heals and feels, and care that goes beyond &ldquo;it&rsquo;s just age.&rdquo; <span id="where">Opening in Arizona and California, with more states soon.</span></p>
+      <p class="lead">Video visits with licensed vets who focus on how your dog moves, recovers and feels, and care that goes beyond &ldquo;it&rsquo;s just age.&rdquo; <span id="where">Opening in Arizona and California, with more states soon.</span></p>
       <div class="offer" id="offer"><b>Join before launch: 50% off your first vet visit.</b><span>For waitlist members, once we open in your state.</span></div>
       <div class="livebar" data-req="live"><span><b>Now open in Arizona and California.</b> In one of those states? You can start today.</span><a class="btn sm" href="assessment.html">Get Started</a></div>
       <form id="wl" novalidate>
@@ -114,6 +120,16 @@ legend{padding:0}
     </div>
   </div>
 </section>
+
+<section class="band alt" aria-labelledby="famh"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Sound familiar?</p><h2 id="famh">Most owners notice it long before anyone calls it a problem.</h2></div><p>If one of these sounds like your dog, a More Days vet can take a closer look.</p></div>
+  <div class="fam">
+    <div><p class="q">&ldquo;He used to race up the stairs. Now he waits at the bottom.&rdquo;</p><h3>Slowing down</h3><p>Stiff mornings, shorter walks, a pause before jumping into the car. It&rsquo;s easy to call it age. Our vets look at what&rsquo;s behind it and what could help.</p></div>
+    <div><p class="q">&ldquo;The surgery went fine. The comeback is taking forever.&rdquo;</p><h3>Getting back on their feet</h3><p>After a sprain, a torn ligament or surgery, most of the work happens at home. Our vets build a plan for those weeks and check in along the way.</p></div>
+    <div><p class="q">&ldquo;Another week of chicken and rice. Another food switch.&rdquo;</p><h3>A stomach that won&rsquo;t settle</h3><p>Loose stools that come and go, a picky appetite, a belly that&rsquo;s never quite right. Our vets look at the whole picture, from food to newer options.</p></div>
+  </div>
+  <p class="famcta"><a class="btn arrow" href="#card" id="famjoin">Join the waitlist</a><span>Free to join. 50% off your first vet visit.</span></p>
+</div></section>
 
 <section class="band" aria-labelledby="storyh"><div class="wrap">
   <div class="whyus">
@@ -207,6 +223,7 @@ f.addEventListener('submit',e=>{
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u.value).then(()=>MD.toast('Link copied')).catch(fallback);else fallback()});
 });
 }
+{const j=document.getElementById('famjoin');if(j)j.addEventListener('click',e=>{const f=document.querySelector('#wl input:not([type=hidden])');if(!f)return;e.preventDefault();document.getElementById('card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>f.focus({preventScroll:true}),400)})}
 </script>
 </body>
 </html>

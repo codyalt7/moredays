@@ -1,5 +1,6 @@
 /* SAMPLE people and figures for the private prototype pages (assessment, account, clinician, ops, brand).
    Fictional: never load this on a public page. Loaded after config.js. */
+MD.SAMPLE_DATA = true;
 MD.VETS = [
   { name: 'Dr. Maya Okafor, DVM', role: 'Medical Director', years: 16, states: 'Arizona and Colorado', focus: 'Orthopedics and rehabilitation', img: 'vet-1' },
   { name: 'Dr. Daniel Reyes, DVM', role: 'Staff veterinarian', years: 11, states: 'Arizona', focus: 'Senior dogs and pain management', img: 'vet-2' },

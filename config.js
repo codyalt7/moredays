@@ -29,7 +29,7 @@ MD.DEFAULT_MODE = 'prelaunch';
    it is not a password (anyone who reads this file can find it). */
 MD.PUBLIC = !/claude|^localhost$|^127\.0\.0\.1$|^$/i.test(location.hostname);
 MD.PREVIEW_KEY = 'moredays-team';
-MD.PRIVATE_PAGES = ['assessment', 'account', 'clinician', 'ops', 'brand'];
+MD.PRIVATE_PAGES = ['account', 'clinician', 'ops', 'brand'];
 /* LegitScript certification seal. Leave seal empty until LegitScript issues the certification: showing a seal or
    saying "certified" before then is a false claim, and LegitScript and ad reviewers check it.
    Once issued, paste the seal ID from LegitScript's email (the number in static.legitscript.com/seals/<ID>.png).
@@ -49,6 +49,22 @@ MD.CONSULT = 49;
 MD.LAUNCH_STATES = ['Arizona', 'California'];
 // Launch day shown on the waitlist page with a countdown (the date is also written out in waitlist.html and netlify/lib/emails.mjs)
 MD.LAUNCH_DATE = '2027-01-01';
+
+/* ---- Launch plug-ins: fill these in as partners are ready (step by step in "Launch runbook" in the team docs) ----
+   Going live is one change: set MD.DEFAULT_MODE above to 'live'. Every "Join the Waitlist" button becomes
+   "Get Started" and the assessment opens. Before launch, the assessment page says it opens at launch.
+   BOOKING.url     the telehealth partner's booking link. {ref} and {state} are replaced with the assessment reference
+                   and the dog's state. Empty: the confirmation says our care team emails a booking link within one
+                   business day. Set the same link as BOOKING_URL in Netlify so the confirmation email matches.
+   CHECKOUT.url    the payment processor's hosted page for the visit fee ({ref} is replaced). Empty: no payment button,
+                   and the care team sends the payment link with the booking link.
+   LEGAL_REVIEWED  true once counsel signs off. Until then the terms, consent, side-effect and launch privacy pages
+                   are team-preview only. Turn it on before going live: the assessment links to them. */
+MD.BOOKING = { url: '' };
+MD.CHECKOUT = { url: '' };
+MD.LEGAL_REVIEWED = false;
+MD.LEGAL_PAGES = ['terms', 'subscription-terms', 'consent', 'side-effects', 'privacy-launch'];
+MD.CONSENT_VERSION = 'Telehealth consent, draft of December 15, 2026';
 
 /* Image map. src = desktop file, m = phone crop (both WebP), pos = focal point.
    status: ready (file in /img) · pending (you've made it, file not received) · needed (not created yet).
@@ -154,7 +170,10 @@ MD.COMPOUNDS = {
 };
 
 /* Real vets, owner stories and the pharmacy partner go here once they're verified and agreed.
-   The sample versions used by the private prototype pages live in samples.js, which public pages never load. */
+   The sample versions used by the private prototype pages live in samples.js, which public pages never load.
+   A vet shows on the home and science pages as soon as it's listed here, with their written OK:
+   { name: 'Dr. First Last, DVM', role: 'Medical Director', years: 12, states: 'Arizona', focus: 'Rehabilitation and senior dogs',
+     img: 'vet-1', verified: 'Dec 2026' }   (img: a photo added to the image map; verified: the month you checked the license) */
 MD.VETS = [];
 MD.STORIES = [];
 MD.PHARMACY = null;
