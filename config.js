@@ -40,6 +40,8 @@ MD.LEGITSCRIPT = { seal: '', domain: 'joinmoredays.com' };
    never in a team preview browser, and never for visitors who opted out on the privacy page or whose browser
    sends Global Privacy Control. Automatic page scanning (button clicks, page metadata) is off.
    Events: PageView on load, and Lead when a waitlist signup is submitted. No form data is ever sent.
+   The Lead is also sent from our server (Conversions API, netlify/functions/meta-lead.mjs) with the same event ID,
+   so Meta counts it once. It needs META_CAPI_TOKEN set in Netlify's environment variables; without it, it does nothing.
    Keep it off pages about specific treatments and off the assessment, account, booking and checkout pages. */
 MD.PIXEL = { id: '1829583398140230' };
 MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };

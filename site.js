@@ -41,14 +41,22 @@ MD.waitlist={all(){try{return JSON.parse(store.get('md-waitlist','[]'))}catch(e)
  const n=Object.keys(o).length,cur=store.get('md-src','');
  if(n&&!(n===1&&o.lp&&(cur+';').includes('lp='+o.lp+';')))store.set('md-src',Object.entries(o).map(([k,v])=>k+'='+v).join('; '))}
 MD.src=()=>store.get('md-src','');
-/* ---- ads measurement: Meta Pixel (rules in config.js, choices on privacy.html#choices) ---- */
+/* ---- ads measurement: Meta Pixel + Conversions API (rules in config.js, choices on privacy.html#choices) ---- */
 MD.adsOptedOut=()=>store.get('md-ads-optout','0')==='1'||navigator.globalPrivacyControl===true;
-MD.setAdsOptOut=on=>{store.set('md-ads-optout',on?'1':'0');if(on)['','.'+location.hostname.replace(/^www\./,''),location.hostname].forEach(d=>{D.cookie='_fbp=; Max-Age=0; path=/'+(d?'; domain='+d:'')})};
-{const id=String((MD.PIXEL||{}).id||'').replace(/\D/g,'');
- if(id&&locked&&/(^|\.)joinmoredays\.com$/i.test(location.hostname)&&D.body.hasAttribute('data-pixel')&&!MD.adsOptedOut()){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,D,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('set','autoConfig',false,id);fbq('init',id);fbq('track','PageView')}}
-MD.track=ev=>{try{if(window.fbq)window.fbq('track',ev)}catch(e){}};
+MD.setAdsOptOut=on=>{store.set('md-ads-optout',on?'1':'0');if(on){store.set('md-fbc','');['','.'+location.hostname.replace(/^www\./,''),location.hostname].forEach(d=>['_fbp','_fbc'].forEach(n=>{D.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:'')}))}};
+MD.adsOn=()=>!!String((MD.PIXEL||{}).id||'').replace(/\D/g,'')&&locked&&/(^|\.)joinmoredays\.com$/i.test(location.hostname)&&D.body.hasAttribute('data-pixel')&&!MD.adsOptedOut();
+const cookie=n=>{const m=D.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''};
+if(MD.adsOn()){const id=String(MD.PIXEL.id).replace(/\D/g,'');
+ /* Keep the ad-click ID so a later signup still matches the ad, even if the pixel script is blocked */
+ {const c=qs.get('fbclid');if(c&&/^[\w-]{8,500}$/.test(c))store.set('md-fbc','fb.1.'+Date.now()+'.'+c)}
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,D,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('set','autoConfig',false,id);fbq('init',id);fbq('track','PageView')}
+/* Sends an event from the browser; a Lead also goes from our server (netlify/functions/meta-lead.mjs) with the
+   same event ID, so Meta counts it once. Neither copy carries anything typed into a form. */
+MD.track=ev=>{if(!MD.adsOn())return;const eid=ev+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ try{if(window.fbq)window.fbq('track',ev,{},{eventID:eid})}catch(e){}
+ if(ev==='Lead')try{fetch('/.netlify/functions/meta-lead',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,
+  body:JSON.stringify({event_id:eid,event_source_url:location.href,fbp:cookie('_fbp'),fbc:cookie('_fbc')||store.get('md-fbc','')})}).catch(()=>{})}catch(e){}};
 MD.vetApps={all(){try{return JSON.parse(store.get('md-vet-apps','[]'))}catch(e){return[]}},add(e){const a=MD.vetApps.all();a.push(e);store.set('md-vet-apps',JSON.stringify(a));MD.send('vet-application',e)}};
 MD.slot=(key,cls='')=>`<div class="slot ${cls}" data-img="${key}"></div>`;
 const toastEl=D.createElement('div');toastEl.className='toast';toastEl.setAttribute('role','status');toastEl.setAttribute('aria-live','polite');
