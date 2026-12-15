@@ -47,6 +47,8 @@ MD.PIXEL = { id: '1829583398140230' };
 MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };
 MD.CONSULT = 49;
 MD.LAUNCH_STATES = ['Arizona', 'California'];
+// Launch day shown on the waitlist page with a countdown (the date is also written out in waitlist.html and netlify/lib/emails.mjs)
+MD.LAUNCH_DATE = '2027-01-01';
 
 /* Image map. src = desktop file, m = phone crop (both WebP), pos = focal point.
    status: ready (file in /img) · pending (you've made it, file not received) · needed (not created yet).

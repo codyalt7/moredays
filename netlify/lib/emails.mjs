@@ -23,8 +23,8 @@ export function welcomeCopy({ dog, state }) {
   const inLaunch = LAUNCH_STATES.includes(state);
   if (!state) return { where: `We'll email you the day we open near you.`, next: `You'll hear from us the day we open near you.` };
   return inLaunch
-    ? { where: `We're launching in ${state} soon, so you and ${dog} will be among the first we invite.`, next: `You'll get a link to book ${dog}'s first video visit.` }
-    : { where: `We're not in ${state} yet. We're starting in Arizona and California, and every signup from ${state} helps us decide where to go next. We'll email you the day we arrive.`, next: `You'll hear from us the day we reach ${state}.` };
+    ? { where: `We open in ${state} on January 1, 2027, and you and ${dog} will be among the first we invite.`, next: `You'll get a link to book ${dog}'s first video visit, at 50% off for waitlist members.` }
+    : { where: `We're not in ${state} yet. We're starting in Arizona and California on January 1, 2027, and every signup from ${state} helps us decide where to go next. We'll email you the day we arrive.`, next: `You'll hear from us the day we reach ${state}, and your first video visit will be 50% off.` };
 }
 
 /* 1. Welcome: sent right after a waitlist signup.
