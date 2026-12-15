@@ -6,3 +6,7 @@
 
 /site.webmanifest
   Content-Type: application/manifest+json
+
+# Sample data for the private prototype pages: keep it out of search results
+/samples.js
+  X-Robots-Tag: noindex
