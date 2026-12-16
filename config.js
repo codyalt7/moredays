@@ -46,6 +46,7 @@ MD.LEGITSCRIPT = { seal: '', domain: 'joinmoredays.com' };
 MD.PIXEL = { id: '1829583398140230' };
 MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };
 MD.CONSULT = 49;
+MD.FOLLOWUP = 49; // follow-up video visit, billed by the vet practice only when the vet needs one. Not part of the monthly plan.
 MD.LAUNCH_STATES = ['Arizona', 'California'];
 // Launch day shown on the waitlist page with a countdown (the date is also written out in waitlist.html and netlify/lib/emails.mjs)
 MD.LAUNCH_DATE = '2027-01-01';
@@ -82,7 +83,7 @@ MD.IMAGES = {
   telehealth:      { src: 'img/telehealth-video-beagle.webp', m: 'img/telehealth-video-beagle-m.webp', pos: '80% 50%', status: 'ready', label: 'How it works · man on a veterinary video consultation with his beagle' },
   science:         { src: 'img/science-lab.webp', m: 'img/science-lab-m.webp', pos: '40% 50%', status: 'ready', label: 'Our science · clean, contemporary laboratory, no people or botanicals' },
   unboxing:        { src: 'img/delivery-unboxing.webp', m: 'img/delivery-unboxing-m.webp', status: 'ready', label: 'Delivery · open More Days box with three oral dropper bottles and a welcome card' },
-  lineup:          { src: 'img/product-lineup.webp', status: 'ready', label: 'Care-plan preview · the four protocol cartons with oral dropper bottles' },
+  lineup:          { src: 'img/product-lineup.webp', status: 'ready', label: 'Care-plan preview · each protocol carton with its labeled oral dropper bottles: BPC-157, TB-500 and KPV' },
   'core-recovery': { src: 'img/product-core-recovery.webp', status: 'ready', label: 'Recovery Protocol carton and oral dropper bottle' },
   'vet-recruit':      { src: 'img/vet-telehealth-laptop.webp', status: 'ready', label: 'Careers · veterinarian on a video consult at home, golden retriever nearby' },
   'mobility-protocol':{ src: 'img/product-mobility-protocol.webp', status: 'ready', label: 'Mobility Protocol carton and two oral dropper bottles' },
@@ -128,16 +129,17 @@ MD.CARE_AREAS = [
 /* Care plans: treatment-specific, shown only when flags.treat is on; prices only when flags.price is on.
    A plan (a "protocol") is a set of SEPARATE single-ingredient prescriptions (one bottle per peptide), never a blend:
    the 2026 HHS peptide policy and LegitScript's review criteria treat blends as outside single-ingredient compounding.
-   Ballpark pricing from the build brief. A vet decides whether and what to prescribe.
+   Ballpark pricing, by dog weight (doses scale with weight, so cost does too). Placeholders until the pharmacy quotes.
+   A vet decides whether and what to prescribe.
    Form: oral drops (tinctures) given by mouth or on food. No injections. The pharmacy confirms each oral formulation. */
 MD.PLANS = [
   { id: 'core-recovery', name: 'Recovery Protocol', area: 'recovery', img: 'core-recovery', price: { s: 149, m: 179, l: 219 },
     tagline: 'Our foundational plan for recovery and getting back to normal activity.', compounds: ['bpc157'], extras: [] },
-  { id: 'mobility-protocol', name: 'Mobility Protocol', area: 'mobility', img: 'mobility-protocol', price: 269,
+  { id: 'mobility-protocol', name: 'Mobility Protocol', area: 'mobility', img: 'mobility-protocol', price: { s: 239, m: 269, l: 309 },
     tagline: 'Joint, movement and recovery support for dogs who are slowing down.', compounds: ['bpc157', 'tb500'], extras: ['Joint Support soft chews (120)'] },
-  { id: 'gut-reset', name: 'Digestive Protocol', area: 'digestive', img: 'gut-reset', price: 249,
+  { id: 'gut-reset', name: 'Digestive Protocol', area: 'digestive', img: 'gut-reset', price: { s: 219, m: 249, l: 289 },
     tagline: 'Digestive and immune support for sensitive stomachs.', compounds: ['bpc157', 'kpv'], extras: ['Probiotic+ powder'] },
-  { id: 'comprehensive', name: 'Comprehensive Protocol', area: 'mobility', img: 'comprehensive', price: 289, confirm: true,
+  { id: 'comprehensive', name: 'Comprehensive Protocol', area: 'mobility', img: 'comprehensive', price: { s: 259, m: 289, l: 329 }, confirm: true,
     tagline: 'Our most complete plan, for ongoing orthopedic concerns.', compounds: ['bpc157', 'tb500', 'kpv'], extras: [] }
 ];
 MD.SIZES = [['s', 'Under 25 lb'], ['m', '25 to 60 lb'], ['l', 'Over 60 lb']];
