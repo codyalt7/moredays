@@ -215,8 +215,11 @@ f.addEventListener('submit',e=>{
   f.hidden=true;$('#card .lead').hidden=true;done.hidden=false;
   $('#wh1').textContent="Here's to more days together.";
   done.focus();$('#card').scrollIntoView({block:'start',behavior:'smooth'});
+  /* send the "hardest" answer once: wait until they stop changing it (or leave the page), so a change of mind isn't 2 submissions */
+  let hardT=0,hardV=null;const flush=()=>{clearTimeout(hardT);if(hardV==null)return;MD.send('waitlist-update',{ref:entry.ref,email:entry.email,hardest:hardV});hardV=null};
+  addEventListener('pagehide',flush);
   done.addEventListener('change',ev=>{if(ev.target.name!=='hard')return;
-    const all=MD.waitlist.all();const me=all.find(x=>x.ref===entry.ref);if(me){me.hardest=ev.target.value;MD.store.set('md-waitlist',JSON.stringify(all))}MD.send('waitlist-update',{ref:entry.ref,email:entry.email,hardest:ev.target.value});
+    const all=MD.waitlist.all();const me=all.find(x=>x.ref===entry.ref);if(me){me.hardest=ev.target.value;MD.store.set('md-waitlist',JSON.stringify(all))}hardV=ev.target.value;clearTimeout(hardT);hardT=setTimeout(flush,4000);
     $('#saved').textContent='Thanks. That helps us plan care for dogs like '+entry.dog+'.'});
   $('#copy').addEventListener('click',()=>{const u=$('#refurl');
     const fallback=()=>{u.focus();u.select();MD.toast('Link selected. Press Ctrl+C or ⌘C to copy.')};
