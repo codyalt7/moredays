@@ -87,7 +87,9 @@ if(!/^[\w-]{6,64}$/.test(tok)){
 
     if(!d||!d.ready){
       const who=qDog||'your dog';
-      if(d&&d.reason==='no-checkins') return waiting(`${esc(who)}\u2019s report isn\u2019t ready yet`,'It fills in as soon as you send your first check-in. We\u2019ll email you a link at thirty days.');
+      /* 'not-configured' means the backend isn't wired up yet. An owner should never see an
+         error for that, so it reads the same as "no check-ins yet". */
+      if(d&&(d.reason==='no-checkins'||d.reason==='not-configured')) return waiting(`${esc(who)}\u2019s report isn\u2019t ready yet`,'It fills in as soon as you send your first check-in. We\u2019ll email you a link at thirty days.');
       return waiting('We couldn\u2019t load the report','Try the link again in a few minutes. Nothing is lost \u2014 every check-in you\u2019ve sent is saved.');
     }
 
