@@ -74,7 +74,7 @@
 
   <div data-unless="price">
     <div class="split top">
-      <div><h2 style="font-size:32px">What you'll see itemized</h2><ul class="items"><li><b>Veterinary consultation</b><span>One-time, at booking</span></li><li><b>Care plan</b><span>Monthly, only if prescribed</span></li><li><b>Follow-up visits</b><span>$49 each, only when your vet needs one</span></li><li><b>Pharmacy and supplies</b><span>Included in your plan</span></li><li><b>Shipping</b><span>Shown before you pay</span></li></ul></div>
+      <div><h2 style="font-size:32px">What you'll see itemized</h2><ul class="items"><li><b>Veterinary consultation</b><span>One-time, at booking</span></li><li><b>Care plan</b><span>Monthly, only if prescribed</span></li><li><b>Follow-up visits</b><span>$49 each, only when your vet needs one</span></li><li><b>Pharmacy and supplies</b><span>Included in your plan</span></li><li><b>Shipping</b><span>Free on every plan</span></li></ul></div>
       <div class="panel"><h2 style="font-size:30px">Be first to see pricing</h2><p class="lead">Join the waitlist and we'll share plans and pricing before anyone else.</p><a class="btn" data-cta="primary" href="#"></a><p class="fine">No payment required.</p></div>
     </div>
   </div>
@@ -142,7 +142,7 @@ size.innerHTML=MD.SIZES.map(([k,l])=>`<option value="${k}"${k==='m'?' selected':
 const draw=()=>{const p=MD.plan($('input[name=estp]:checked',opts).value);wrap.hidden=!MD.sized(p);
   const m=MD.priceOf(p,size.value),c=MD.CONSULT,sz=MD.sized(p)?' ('+MD.SIZES.find(s=>s[0]===size.value)[1]+')':'';
   rc.innerHTML=`<div><dt>Veterinary consultation</dt><dd>$${c}</dd></div><p class="note">Paid when you book. If your vet doesn't prescribe a plan, this is the only charge.</p>
-<div><dt>${p.name}, first month${sz}</dt><dd>$${m}</dd></div><div><dt>Consultation credit</dt><dd>−$${c}</dd></div><div><dt>Shipping and supplies</dt><dd>Included</dd></div>
+<div><dt>${p.name}, first month${sz}</dt><dd>$${m}</dd></div><div><dt>Consultation credit</dt><dd>−$${c}</dd></div><div><dt>Shipping and supplies</dt><dd>Free on your plan</dd></div>
 <div class="tot"><dt>Due after your vet approves</dt><dd>$${m-c}</dd></div><div class="tot"><dt>Then each month</dt><dd>$${m}</dd></div><p class="note">Follow-up visits are $${MD.FOLLOWUP} each, billed at the visit and only when your vet needs one.</p>`;};
 opts.addEventListener('change',draw);size.addEventListener('change',draw);draw();
 
@@ -155,7 +155,7 @@ ${row('What your vet may prescribe',p=>p.compounds.map(c=>MD.COMPOUNDS[c].name).
 ${row('How it\'s dispensed',p=>p.compounds.length>1?'Separate single-ingredient prescriptions, never blended':'One single-ingredient prescription')}
 ${row('Supplements included',p=>p.extras.length?p.extras.join(', '):'None')}
 ${row('Follow-up visits',()=>`$${MD.FOLLOWUP} each, only when needed`)}
-${row('Pharmacy, supplies and shipping',()=>'Included')}
+${row('Pharmacy, supplies and shipping',()=>'Free on your plan')}
 ${row('Care team messaging',()=>'Included')}</tbody>`;
 MD.fillSlots($('#cmp'));
 }

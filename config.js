@@ -131,7 +131,8 @@ MD.CARE_AREAS = [
    the 2026 HHS peptide policy and LegitScript's review criteria treat blends as outside single-ingredient compounding.
    Ballpark pricing, by dog weight (doses scale with weight, so cost does too). Placeholders until the pharmacy quotes.
    A vet decides whether and what to prescribe.
-   Form: oral drops (tinctures) given by mouth or on food. No injections. The pharmacy confirms each oral formulation. */
+   Form: oral drops (tinctures) given by mouth or on food. Injectable TB-500 is available on request.
+   The pharmacy confirms each formulation. */
 MD.PLANS = [
   { id: 'core-recovery', name: 'Recovery Protocol', area: 'recovery', img: 'core-recovery', price: { s: 149, m: 179, l: 219 },
     tagline: 'Our foundational plan for recovery and getting back to normal activity.', compounds: ['bpc157'], extras: [] },
@@ -142,7 +143,7 @@ MD.PLANS = [
   { id: 'comprehensive', name: 'Comprehensive Protocol', area: 'mobility', img: 'comprehensive', price: { s: 259, m: 289, l: 329 }, confirm: true,
     tagline: 'Our most complete plan, for ongoing orthopedic concerns.', compounds: ['bpc157', 'tb500', 'kpv'], extras: [] }
 ];
-MD.SIZES = [['s', 'Under 25 lb'], ['m', '25 to 60 lb'], ['l', 'Over 60 lb']];
+MD.SIZES = [['s', 'Under 30 lb'], ['m', '30 to 60 lb'], ['l', 'Over 60 lb']];
 MD.LATER = [
   { name: 'Longevity', note: 'A healthy-aging plan' },
   { name: 'More Days Daily', note: 'Vet-formulated daily supplements' },
