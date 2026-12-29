@@ -23,8 +23,8 @@ export function welcomeCopy({ dog, state }) {
   const inLaunch = LAUNCH_STATES.includes(state);
   if (!state) return { where: `We'll email you the day we open near you.`, next: `You'll hear from us the day we open near you.` };
   return inLaunch
-    ? { where: `We open in ${state} on January 1, 2027, and you and ${dog} will be among the first we invite.`, next: `You'll get a link to book ${dog}'s first video visit, at 50% off for waitlist members.` }
-    : { where: `We're not in ${state} yet. We're starting in Arizona and California on January 1, 2027, and every signup from ${state} helps us decide where to go next. We'll email you the day we arrive.`, next: `You'll hear from us the day we reach ${state}, and your first video visit will be 50% off.` };
+    ? { where: `We open in ${state} on January 1, 2027, and you and ${dog} will be among the first we invite.`, next: `You'll get a link to book ${dog}'s first video visit, before we open to everyone.` }
+    : { where: `We're not in ${state} yet. We're starting in Arizona and California on January 1, 2027, and every signup from ${state} helps us decide where to go next. We'll email you the day we arrive.`, next: `You'll hear from us the day we reach ${state}.` };
 }
 
 /* 1. Welcome: sent right after a waitlist signup.
@@ -159,12 +159,13 @@ const INTAKE_REASON = `You're getting this because you sent us your dog's assess
 
 /* Owner confirmation after an assessment. Never repeats health details (email previews show on lock screens).
    first, dog: raw text (escaped here). booking: a booking link or '' (then the care team emails one).
-   offer: true when the person joined the waitlist before launch (50% off the first visit). consult: visit fee in dollars. */
+   offer: true when the person joined the waitlist before launch. Recorded for the team, never shown to the owner.
+   consult: visit fee in dollars. */
 export function intakeReceived({ first, dog, ref, booking = '', offer = false, consult = 0 }) {
   const f = esc(first || 'there'), d = esc(dog || 'your dog'), r = esc(ref);
   const subject = `We've got ${dog || 'your dog'}'s answers`;
   const preheader = booking ? 'Next: choose a time for your video visit.' : 'Next: we email you a link to choose a time.';
-  const fee = consult ? `The visit is $${consult}` + (offer ? `, and as a waitlist member your first visit is 50% off.` : '.') : (offer ? 'As a waitlist member, your first visit is 50% off.' : '');
+  const fee = consult ? `The visit is $${consult}.` : '';
   const nextHtml = booking
     ? p(`Next, choose a time for ${d}'s video visit with a licensed veterinarian.`) + button(esc(booking), 'Choose a time')
     : p(`Our care team will email you within one business day with a link to choose a time for ${d}'s video visit with a licensed veterinarian.`);
@@ -204,7 +205,7 @@ export function intakeReceived({ first, dog, ref, booking = '', offer = false, c
 export function intakeTeamNotice({ ref, state, dog, areas, owner, email, phone, offer, booking }) {
   const subject = `New assessment ${ref}: ${dog || 'dog'} in ${state || '?'}`;
   const rows = [['Reference', ref], ['State', state], ['Dog', dog], ['Help with', areas], ['Owner', owner], ['Email', email], ['Phone', phone],
-    ['Waitlist 50% off', offer ? 'Yes, joined the waitlist before launch' : 'No'],
+    ['Waitlist member', offer ? 'Yes, joined before launch' : 'No'],
     ['Next step', booking ? 'Owner was sent the booking link' : 'Email the owner a booking link within one business day']];
   const table = `<table role="presentation" cellpadding="0" cellspacing="0">${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;font-family:Arial,sans-serif;font-size:14px;color:#525A55;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-family:Arial,sans-serif;font-size:14px;color:#242826">${esc(v) || '—'}</td></tr>`).join('')}</table>`;
   const html = layout({ subject, signoff: false, body: h1('New assessment') + table + small('Health answers, consent and any vet records: Netlify → Forms → intake.') });

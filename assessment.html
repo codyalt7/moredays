@@ -340,7 +340,7 @@ const plug=(u,ref)=>/^https:\/\/\S+$/.test(u||'')?u.replace(/\{ref\}/g,encodeURI
 function finish(ref){
  const pet=E('petName').value.trim()||'Your dog',book=plug((MD.BOOKING||{}).url,ref),pay=plug((MD.CHECKOUT||{}).url,ref);
  $('#doneH').textContent=`We've got ${pet}'s answers`;
- const fee=`<p class="fine" style="font-size:15px">The video visit is $${esc(MD.CONSULT)}. Joined our waitlist before launch? Your first visit is 50% off.</p>`;
+ const fee=`<p class="fine" style="font-size:15px">The video visit is $${esc(MD.CONSULT)}.</p>`;
  $('#nextBody').innerHTML=(book||pay
   ?`<p>Choose a time for ${esc(pet)}'s video visit with a licensed veterinarian.</p><div style="display:flex;flex-wrap:wrap;gap:12px">${book?`<a class="btn arrow" href="${esc(book)}">Choose a time</a>`:''}${pay?`<a class="btn ghost" href="${esc(pay)}">Pay the visit fee</a>`:''}</div>`
   :`<p>Our care team will email you at <b>${esc(E('email').value.trim())}</b> within one business day with a link to choose a time for ${esc(pet)}'s video visit with a licensed veterinarian.</p>`)+fee;

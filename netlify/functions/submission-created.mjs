@@ -8,7 +8,7 @@
    waitlist-update  → save the "what's been hardest" answer on the contact.
    vet-application  → confirmation to the applicant + notice to TEAM_EMAIL (needs EMAIL_FROM).
    intake           → the assessment: confirmation to the owner (no health details) + notice to TEAM_EMAIL.
-                      Looks the owner up in Resend: waitlist members who joined before launch get 50% off.
+                      Looks the owner up in Resend to record whether they joined the waitlist before launch.
    side-effect      → acknowledgment to the owner + urgent notice to TEAM_EMAIL.
    checkin          → the 30/60/90 day score. The link's token IS the Resend contact id, so the owner's
                       email is looked up rather than carried in the URL. Confirmation to the owner (with
@@ -188,7 +188,7 @@ async function mail(id, what, body, idem) {
 }
 
 /* ---------- assessment (intake) ---------- */
-const OFFER_DEADLINE = '2026-12-31'; // waitlist members who joined by this date get 50% off their first visit
+const OFFER_DEADLINE = '2026-12-31'; // joined by this date counts as a pre-launch waitlist member on the team notice
 
 async function intake(data, id) {
   const from = process.env.EMAIL_FROM;
@@ -203,7 +203,7 @@ async function intake(data, id) {
   const tpl = String(process.env.BOOKING_URL || '');
   const booking = /^https:\/\/\S+$/.test(tpl) ? tpl.replace(/\{ref\}/g, encodeURIComponent(ref)).replace(/\{state\}/g, encodeURIComponent(state)) : '';
 
-  // Waitlist members who joined before launch get 50% off their first visit.
+  // Flag pre-launch waitlist members on the team notice. No customer-facing offer attaches to this.
   let offer = false;
   if (okEmail(email)) {
     const got = await resend('GET', `/contacts/${encodeURIComponent(email)}`);
