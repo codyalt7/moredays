@@ -139,6 +139,7 @@
         <div class="cond" id="allergyWrap" hidden><label for="allergyList">Tell us about them</label><textarea id="allergyList" name="allergyList"></textarea></div>
         <fieldset aria-describedby="e-cancer"><legend class="lbl">Has your dog ever had cancer, or is your vet watching a lump or mass?</legend><div class="checks wrap"><label class="check inline"><input type="radio" name="cancer" value="Yes"><span>Yes</span></label><label class="check inline"><input type="radio" name="cancer" value="No"><span>No</span></label><label class="check inline"><input type="radio" name="cancer" value="Not sure"><span>I'm not sure</span></label></div><p class="err" id="e-cancer" hidden></p></fieldset>
         <div class="cond" id="cancerWrap" hidden><label for="cancerNote">Tell us what you know <span class="opt">(type, where, when)</span></label><textarea id="cancerNote" name="cancerNote"></textarea></div>
+        <fieldset aria-describedby="e-pregnant"><legend class="lbl" id="pregQ">Is your dog pregnant or nursing?</legend><div class="checks wrap"><label class="check inline"><input type="radio" name="pregnant" value="Yes"><span>Yes</span></label><label class="check inline"><input type="radio" name="pregnant" value="No"><span>No</span></label><label class="check inline"><input type="radio" name="pregnant" value="Not sure"><span>I’m not sure</span></label></div><p class="err" id="e-pregnant" hidden></p></fieldset>
         <div><label for="lastExam">When did your dog last see a vet in person?</label><select id="lastExam" name="last_exam" aria-describedby="e-lastExam"><option value="">Select one</option><option>In the last 3 months</option><option>3 to 6 months ago</option><option>6 to 12 months ago</option><option>Over a year ago</option><option>Never, or I'm not sure</option></select><p class="hint" style="margin:6px 0 0">Your vet needs to know when your dog was last examined.</p><p class="err" id="e-lastExam" hidden></p></div>
         <div><label for="bloodwork">When was your dog's last bloodwork? <span class="opt">(optional)</span></label><select id="bloodwork" name="bloodwork"><option value="">Select one</option><option>In the last 6 months</option><option>6 to 12 months ago</option><option>Over a year ago</option><option>Never, or I'm not sure</option></select></div>
         <div><label for="conditions">Past diagnoses, surgeries or conditions <span class="opt">(optional)</span></label><textarea id="conditions" name="conditions" placeholder="Anything your vet should know"></textarea></div>
@@ -209,13 +210,21 @@
         <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><a class="btn" href="index.html">Return home</a><button class="linkbtn" type="button" data-go="7">I checked a sign by mistake</button></div>
       </section>
 
+      <section class="step" data-screen="notfit" hidden>
+        <h2 id="nfH">We’re not the right care right now</h2>
+        <p class="lead" id="nfLead"></p>
+        <div class="box"><h3>What we’d do next</h3><p id="nfNext"></p></div>
+        <p id="nfPriv"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center"><a class="btn" href="index.html">Return home</a><button class="linkbtn" type="button" data-go="5">Go back and change an answer</button></div>
+      </section>
+
       <div class="nav2"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="submit" id="next">Start</button></div>
     </form>
     <p class="fine" style="margin-top:28px">Your answers go to More Days and your veterinarian, and are kept private. <a href="privacy-launch.html">Privacy policy</a>.</p>
   </div>
 </main>
 <!-- Form definition for Netlify Forms (read when the site is deployed; never shown). Field names must match the script below. -->
-<form name="intake" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="ref"><input name="state"><input name="pet_name"><input name="species"><input name="age"><input name="weight"><input name="breed"><input name="clinic"><input name="areas"><input name="concern"><input name="duration"><input name="meds"><input name="meds_list"><input name="allergies"><input name="allergy_list"><input name="cancer"><input name="cancer_note"><input name="last_exam"><input name="bloodwork"><input name="conditions"><input type="file" name="records1"><input type="file" name="records2"><input type="file" name="records3"><input name="owner_first"><input name="owner_last"><input name="email"><input name="phone"><input name="agree_age"><input name="agree_state"><input name="consent_telehealth"><input name="agree_compounded"><input name="agree_terms"><input name="signature"><input name="marketing_ok"><input name="consent_version"><input name="consent_at"><input name="fee"><input name="src"><input name="bot-field"></form>
+<form name="intake" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="ref"><input name="state"><input name="pet_name"><input name="species"><input name="age"><input name="weight"><input name="breed"><input name="clinic"><input name="areas"><input name="concern"><input name="duration"><input name="meds"><input name="meds_list"><input name="allergies"><input name="allergy_list"><input name="cancer"><input name="cancer_note"><input name="pregnant"><input name="last_exam"><input name="bloodwork"><input name="conditions"><input type="file" name="records1"><input type="file" name="records2"><input type="file" name="records3"><input name="owner_first"><input name="owner_last"><input name="email"><input name="phone"><input name="agree_age"><input name="agree_state"><input name="consent_telehealth"><input name="agree_compounded"><input name="agree_terms"><input name="signature"><input name="marketing_ok"><input name="consent_version"><input name="consent_at"><input name="fee"><input name="src"><input name="bot-field"></form>
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script>
@@ -230,6 +239,7 @@ let cur=1,screen=null,tried={},busy=false,test=false;
 
 $('#state').innerHTML='<option value="">Select a state</option>'+MD.STATES.map(s=>`<option>${esc(s)}</option>`).join('');
 $('#areas').innerHTML=MD.CARE_AREAS.map(a=>`<label class="check"><input type="checkbox" name="areas" value="${esc(a.id)}"><span>${esc(a.name)}</span></label>`).join('');
+if(MD.SCREENING&&MD.SCREENING.question)$('#pregQ').textContent=MD.SCREENING.question;
 $('#syms').innerHTML=SYMS.map(s=>`<label class="check"><input type="checkbox" name="sym" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('');
 
 const val=n=>{const r=f.querySelector(`input[name="${n}"]:checked`);return r?r.value:''};
@@ -249,6 +259,7 @@ const V={
  4:()=>[['areas',first('areas'),(checked('areas').length||E('concernText').value.trim())?'':`Choose at least one, or describe what you've noticed.`],
   ['duration',E('duration'),E('duration').value?'':'Choose how long this has been going on.']],
  5:()=>[['meds',first('meds'),val('meds')?'':`Choose one. "I'm not sure" is fine.`],['allergies',first('allergies'),val('allergies')?'':`Choose one. "I'm not sure" is fine.`],['cancer',first('cancer'),val('cancer')?'':`Choose one. "I'm not sure" is fine.`],
+  ['pregnant',first('pregnant'),val('pregnant')?'':'Choose one.'],
   ['records',E('records'),files().length>MAXF?`Choose up to ${MAXF} files.`:files().reduce((t,x)=>t+x.size,0)>MAXB?'Those files are over 8 MB together. Choose fewer or smaller files, or skip them: your vet can ask for records later.':files().some(x=>!/\.(pdf|jpe?g|png)$/i.test(x.name))?'Choose PDF, JPG or PNG files.':'']],
  6:()=>[['ownerFirst',E('ownerFirst'),E('ownerFirst').value.trim()?'':'Enter your first name.'],
   ['ownerLast',E('ownerLast'),E('ownerLast').value.trim()?'':'Enter your last name.'],
@@ -275,11 +286,34 @@ const show=(n,scr=null,focus=true)=>{
  if(focus){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});window.scrollTo(0,0);$('#live').textContent=scr?h.textContent:`Step ${n} of 8: ${TITLES[n-1]}`}
  save();
 };
+/* Screening set by our veterinarians. Ends the assessment before a visit is booked.
+   Nothing is sent: the owner has not reached the consent step. */
+const screenOut=()=>{
+ const S=MD.SCREENING;if(!S||!S.rules)return null;
+ for(const r of S.rules){
+  if(r.id==='cancer'&&val('cancer')==='Yes')return r;
+  if(r.id==='pregnant'&&val('pregnant')==='Yes')return r;
+  if(r.id==='age'){const a=parseFloat(E('age').value);if(!isNaN(a)&&a<(r.maxAgeYears||1))return r;}
+ }
+ return null;
+};
+const showNotFit=rule=>{
+ const S=MD.SCREENING,dog=E('petName').value.trim()||'your dog';
+ const fill=t=>esc(String(t||'').replace(/__DOG__/g,dog).replace(/__REASON__/g,rule.reason||'our screening criteria'));
+ $('#nfH').textContent=String(S.heading||'').replace(/__DOG__/g,dog)||'We\u2019re not the right care right now';
+ $('#nfLead').textContent=String(S.lead||'').replace(/__DOG__/g,dog).replace(/__REASON__/g,rule.reason||'our screening criteria');
+ $('#nfNext').textContent=String(S.next||'').replace(/__DOG__/g,dog);
+ $('#nfPriv').textContent=S.privacy||'';
+ try{localStorage.removeItem(KEY)}catch(e){}
+ show(5,'notfit');
+};
+
 f.addEventListener('submit',async e=>{e.preventDefault();
  if(busy)return;
  tried[cur]=true;const bad=validate(cur);if(bad){bad.focus();return}
  if(cur===2&&!MD.LAUNCH_STATES.includes(E('state').value)){$$('.stName').forEach(x=>x.textContent=E('state').value);return show(2,'unsupported')}
  if(cur===3&&val('species')!=='Dog')return show(3,'species');
+ if(cur===5){const x=screenOut();if(x)return showNotFit(x);}
  if(cur===7&&checked('sym').length)return show(7,'urgent');
  if(cur===7)return submit();
  show(cur+1);
@@ -325,7 +359,7 @@ async function send(ref){
  add('state',E('state').value);add('pet_name',E('petName').value.trim());add('species',val('species'));
  add('age',E('age').value);add('weight',E('weight').value);add('breed',E('breed').value.trim());add('clinic',E('clinic').value.trim());
  add('areas',checked('areas').map(id=>(MD.area(id)||{}).name||id).join(', '));add('concern',E('concernText').value.trim());add('duration',E('duration').value);
- add('meds',val('meds'));add('meds_list',E('medsList').value.trim());add('allergies',val('allergies'));add('allergy_list',E('allergyList').value.trim());add('cancer',val('cancer'));add('cancer_note',E('cancerNote').value.trim());add('last_exam',E('lastExam').value);add('bloodwork',E('bloodwork').value);add('conditions',E('conditions').value.trim());
+ add('meds',val('meds'));add('meds_list',E('medsList').value.trim());add('allergies',val('allergies'));add('allergy_list',E('allergyList').value.trim());add('cancer',val('cancer'));add('pregnant',val('pregnant'));add('cancer_note',E('cancerNote').value.trim());add('last_exam',E('lastExam').value);add('bloodwork',E('bloodwork').value);add('conditions',E('conditions').value.trim());
  files().slice(0,MAXF).forEach((fl,i)=>fd.append('records'+(i+1),fl,fl.name));
  add('owner_first',E('ownerFirst').value.trim());add('owner_last',E('ownerLast').value.trim());add('email',E('email').value.trim());add('phone',E('phone').value.trim());
  add('agree_age',yes('agreeAge'));add('agree_state',yes('agreeState'));add('consent_telehealth',yes('consentTele'));add('agree_compounded',yes('agreeCompounded'));add('agree_terms',yes('agreeTerms'));

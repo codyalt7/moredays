@@ -133,6 +133,28 @@ MD.CARE_AREAS = [
    A vet decides whether and what to prescribe.
    Form: oral drops (tinctures) given by mouth or on food. Injectable TB-500 is available on request.
    The pharmacy confirms each formulation. */
+/* Screening that ends an assessment before a visit is booked, so no one pays for a
+   consultation their dog cannot be treated at, and no veterinarian is paid for a visit
+   that could not go anywhere.
+
+   THESE ARE SET BY OUR VETERINARIANS, NOT BY MORE DAYS. The list below is a placeholder
+   drafted from the cautions already on our science page; it is not clinical policy and
+   must not be described as such to owners or veterinarians until a licensed veterinarian
+   has reviewed and signed off on it, at which point set MD.SCREENING.reviewed to true. */
+MD.SCREENING = {
+  reviewed: false,
+  rules: [
+    { id: 'cancer',   reason: 'a current or suspected cancer, or a mass a veterinarian is watching' },
+    { id: 'pregnant', reason: 'pregnancy or nursing' },
+    { id: 'age',      reason: 'being under a year old and still growing', maxAgeYears: 1 }
+  ],
+  question: 'Is your dog pregnant or nursing?',
+  heading: 'We’re not the right care for __DOG__ right now',
+  lead: 'Our veterinarians set limits on who this care suits, and __DOG__ falls outside them because of __REASON__. That is a safety standard, not a judgement about how __DOG__ is doing.',
+  next: 'The best next step is an in-person visit with a veterinarian who can examine __DOG__ and look at the whole picture.',
+  privacy: 'Nothing has been sent and you have not been charged.'
+};
+
 MD.PLANS = [
   { id: 'core-recovery', name: 'Recovery Protocol', area: 'recovery', img: 'core-recovery', price: { s: 149, m: 179, l: 219 },
     tagline: 'Our foundational plan for recovery and getting back to normal activity.', compounds: ['bpc157'], extras: [] },
