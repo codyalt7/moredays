@@ -263,7 +263,7 @@ $('#msgForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#msgTe
 /* orders */
 $('#rxGate').hidden=MD.flags.rx;
 $('#phName').innerHTML='Prepared by '+esc(pharm)+(MD.samples?'<span class="smp">Sample</span>':'');
-const STEPS=[['Clinician signed','Nov 28 · Dr. Daniel Reyes','done'],['Compliance review','Nov 28 · license, exam and consent checks passed','done'],['Pharmacy accepted','Nov 29 · independent pharmacist review','done'],['Prepared','Dec 1','done'],['Shipped','Dec 4 · insulated cold pack','current'],['Delivered','Expected Sat, Dec 6','todo']];
+const STEPS=[['Clinician signed','Nov 28 · Dr. Daniel Reyes','done'],['Compliance review','Nov 28 · license, exam and consent checks passed','done'],['Pharmacy accepted','Nov 29 · independent pharmacist review','done'],['Prepared','Dec 1','done'],['Shipped','Dec 4 · tracking emailed','current'],['Delivered','Expected Sat, Dec 6','todo']];
 $('#orderTl').innerHTML=STEPS.map(([t,s,c])=>`<li class="${c}"${c==='current'?' aria-current="step"':''}><i aria-hidden="true"></i><span><b>${t}</b><small>${s}</small></span></li>`).join('');
 
 /* billing */
