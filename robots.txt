@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Personal pages, opened from a one-off link we email. Never indexed.
+Disallow: /checkin.html
+Disallow: /progress.html
+
 Sitemap: https://joinmoredays.com/sitemap.xml

@@ -10,6 +10,9 @@
    intake           → the assessment: confirmation to the owner (no health details) + notice to TEAM_EMAIL.
                       Looks the owner up in Resend: waitlist members who joined before launch get 50% off.
    side-effect      → acknowledgment to the owner + urgent notice to TEAM_EMAIL.
+   checkin          → the 30/60/90 day score. The link's token IS the Resend contact id, so the owner's
+                      email is looked up rather than carried in the URL. Confirmation to the owner (with
+                      the progress link) + notice to TEAM_EMAIL, flagged when the score has gone down.
 
    Env: RESEND_API_KEY (secret), EMAIL_FROM ("More Days <hello@mail.joinmoredays.com>"),
         EMAIL_REPLY_TO (default hello@joinmoredays.com), TEAM_EMAIL (where applications, assessments and
@@ -18,7 +21,7 @@
    Logs carry submission IDs and Resend errors only, never names or email addresses. */
 
 import { resend, why, segmentsByName, clean, WAITLIST } from '../lib/resend.mjs';
-import { welcomeCopy, vetApplicant, vetTeamNotice, intakeReceived, intakeTeamNotice, sideEffectReceived, sideEffectTeamNotice } from '../lib/emails.mjs';
+import { welcomeCopy, vetApplicant, vetTeamNotice, intakeReceived, intakeTeamNotice, sideEffectReceived, sideEffectTeamNotice, checkinReceived, checkinTeamNotice } from '../lib/emails.mjs';
 
 const SITE = 'https://joinmoredays.com';
 const EMAIL_RE = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[a-z]{2,}$/i;
@@ -49,6 +52,7 @@ export default async req => {
     else if (form === 'vet-application') await vetApplication(data, id);
     else if (form === 'intake') await intake(data, id);
     else if (form === 'side-effect') await sideEffect(data, id);
+    else if (form === 'checkin') await checkin(data, id);
   } catch (e) {
     console.error(`[resend] ${form} ${id}: ${e?.message || e}`);
   }
@@ -244,4 +248,82 @@ async function sideEffect(data, id) {
       ...(okEmail(email) ? { reply_to: email } : {}), tags: [{ name: 'flow', value: 'side_effect_team' }] }, `side-team/${id}`);
   } else console.error(`[resend] side-effect ${id}: TEAM_EMAIL not set, nobody was told`);
   console.log(`[resend] side-effect ${id}: done`);
+}
+
+/* ---------- the 30 / 60 / 90 day check-in ---------- */
+/* Score labels for the team email, per question set. Keep in step with MD.CHECKIN in config.js. */
+const CHECKIN_SETS = {
+  mobility: [['rise', 'Getting up'], ['stairs', 'Stairs or car'], ['walk', 'Walk length'], ['stiff', 'Stiffness'], ['greet', 'Play and greeting']],
+  digestive: [['stool', 'Stool'], ['regular', 'Regular days'], ['vomit', 'Vomiting'], ['appetite', 'Appetite'], ['comfort', 'Comfort']],
+};
+
+/* The score at the milestone before this one, so a decline can be flagged for a human.
+   Best effort: needs NETLIFY_API_TOKEN, and returns null if the history isn't readable. */
+async function priorTotal(token, day, id) {
+  const base = process.env.URL || process.env.DEPLOY_PRIME_URL;
+  if (!base || !process.env.NETLIFY_API_TOKEN) return null;
+  try {
+    const r = await fetch(`${base}/.netlify/functions/progress?t=${encodeURIComponent(token)}`);
+    if (!r.ok) return null;
+    const d = await r.json();
+    if (!d?.ready) return null;
+    const before = (d.points || []).filter(p => p.day > 0 && p.day < day).sort((x, y) => y.day - x.day)[0];
+    return before ? before.total : null;
+  } catch (e) {
+    console.warn(`[resend] checkin ${id}: prior score unavailable (${e?.message || e})`);
+    return null;
+  }
+}
+
+async function checkin(data, id) {
+  const from = process.env.EMAIL_FROM;
+  if (!from) return console.warn(`[resend] checkin ${id}: EMAIL_FROM not set, no emails sent`);
+  const replyTo = process.env.EMAIL_REPLY_TO || 'hello@joinmoredays.com';
+  const token = String(data.token || '').trim();
+  if (!/^[\w-]{6,64}$/.test(token)) return console.warn(`[resend] checkin ${id}: no usable token`);
+  const day = Math.max(0, Math.min(999, parseInt(data.day, 10) || 0));
+  const setKey = data.set === 'digestive' ? 'digestive' : 'mobility';
+  const ids = CHECKIN_SETS[setKey];
+  const total = ids.reduce((t, [k]) => t + (parseInt(data[k], 10) || 0), 0);
+  const scored = ids.some(([k]) => data[k] !== undefined && data[k] !== '');
+
+  /* The token is the Resend contact id: that is where the email address lives. */
+  let email = '', first = '', dog = clean(data.dog, 40);
+  const got = await resend('GET', `/contacts/${token}`);
+  if (got.ok) {
+    email = String(got.data?.email || '').trim().toLowerCase();
+    first = clean(got.data?.first_name, 40);
+    dog = clean(got.data?.properties?.dog_name, 40) || dog;
+  } else if (got.status !== 404) {
+    console.error(`[resend] checkin ${id}: contact lookup failed: ${why(got)}`);
+  }
+  dog = dog || 'your dog';
+
+  if (okEmail(email)) {
+    const site = process.env.URL || SITE;
+    const url = `${site}/progress.html?t=${encodeURIComponent(token)}`;
+    const m = checkinReceived({ first, dog, day, url });
+    await mail(id, 'checkin owner email', { from, to: [email], reply_to: replyTo, subject: m.subject, html: m.html, text: m.text,
+      tags: [{ name: 'flow', value: 'checkin' }, { name: 'day', value: String(day) }] }, `checkin-owner/${id}`);
+  } else console.warn(`[resend] checkin ${id}: no contact email, owner not told`);
+
+  const to = team();
+  if (to.length) {
+    const prior = scored ? await priorTotal(token, day, id) : null;
+    const fields = [
+      ['Day', String(day)],
+      ['Dog', dog],
+      ['Questions', setKey],
+      ...(scored ? [['Total', `${total} / 20`]] : []),
+      ...(prior != null ? [['Previous total', `${prior} / 20`]] : []),
+      ...ids.map(([k, label]) => [label, data[k] === undefined || data[k] === '' ? '' : `${data[k]} / 4`]),
+      ...(data.one_thing ? [['The one thing', String(data.one_thing).slice(0, 600)]] : []),
+      ...(data.one_again ? [['Done it since', String(data.one_again).slice(0, 40)]] : []),
+      ...(data.note ? [['What they told us', String(data.note).slice(0, 2000)]] : []),
+    ];
+    const m = checkinTeamNotice({ dog, day, total: scored ? total : null, prior, fields });
+    await mail(id, 'checkin team email', { from, to, subject: m.subject, html: m.html, text: m.text,
+      ...(okEmail(email) ? { reply_to: email } : {}), tags: [{ name: 'flow', value: 'checkin_team' }] }, `checkin-team/${id}`);
+  } else console.error(`[resend] checkin ${id}: TEAM_EMAIL not set, nobody was told`);
+  console.log(`[resend] checkin ${id}: day ${day}${scored ? `, ${total}/20` : ', baseline'}, done`);
 }

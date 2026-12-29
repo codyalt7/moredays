@@ -248,3 +248,114 @@ export function sideEffectTeamNotice({ dog, fields }) {
   const text = [subject, '', 'Steps: log it, triage, vet review the same day, hold shipments if paused, tell the pharmacy the lot within 1 business day.', '', ...fields.map(([k, v]) => `${k}: ${v || '—'}`), '', 'Full entry: Netlify → Forms → side-effect.'].join('\n');
   return { subject, preheader: '', html, text };
 }
+
+/* ---------- the 30 / 60 / 90 day check-in ---------- */
+const CARE_REASON = `You're getting this because you have a care plan with More Days.`;
+
+/* The ask. Resend's "Check-in series" automation sends these on a schedule; the copy lives here so
+   it stays in one place. url: the tokenized checkin.html link for this owner and this milestone. */
+export function checkinPrompt({ first, dog, day, url }) {
+  const f = esc(first || 'there'), d = esc(dog || 'your dog'), D = dog || 'your dog';
+  const subject = day === 30 ? `${D}'s first thirty days` : `${day} days in. How is ${D} doing?`;
+  const preheader = 'Five questions, about ninety seconds.';
+  const html = layout({
+    subject, preheader, reason: CARE_REASON,
+    body: [
+      h1(`It's been ${em(day + ' days.')}`),
+      p(`Would you take ninety seconds to tell us how ${d} is doing?`),
+      p(`Five questions &mdash; the same ones you answered at the start. We ask them the same way every time so we can show you what's actually changed, rather than relying on anyone's memory, including ours.`),
+      button(url, `Score ${d}'s month`),
+      p(`Your answers go to ${d}'s veterinarian before your next visit.`),
+      small(`Anything you'd rather just tell us? Reply to this email. A real person reads these.`),
+    ].join(''),
+  });
+  const text = [
+    `It's been ${day} days.`, '',
+    `Would you take ninety seconds to tell us how ${D} is doing?`, '',
+    `Five questions - the same ones you answered at the start. We ask them the same way every time so we can show you what's actually changed.`, '',
+    `Score ${D}'s month: ${url}`, '',
+    `Your answers go to ${D}'s veterinarian before your next visit.`, '',
+    `Anything you'd rather just tell us? Reply to this email.`, '', 'The More Days team',
+    textFooter({ reason: CARE_REASON }),
+  ].join('\n');
+  return { subject, preheader, html, text };
+}
+
+/* The day-45 nudge: the in-person exam. The single most important email in the sequence -
+   a dog examined before day 60 stays on the plan, one that isn't becomes a refund. */
+export function examPrep({ first, dog, url }) {
+  const f = esc(first || 'there'), d = esc(dog || 'your dog'), D = dog || 'your dog';
+  const subject = `One thing to arrange before day 60`;
+  const preheader = `The least exciting email we'll send you, and the most important.`;
+  const html = layout({
+    subject, preheader, reason: CARE_REASON,
+    body: [
+      h1(`One thing to ${em('arrange.')}`),
+      p(`This is the least exciting email we'll send you, and the most important one.`),
+      p(`Arizona asks that after sixty days on a prescription started by video, ${d} is seen in person by a veterinarian. Not by us &mdash; by any licensed vet, including the one you already use. Once that's done, ${d} can stay on the plan without the sixty-day limit coming up again.`),
+      h2(`We've made it as easy as we can`),
+      ticks([
+        `<b>If ${d} already has a vet,</b> book a regular appointment in the next two weeks. Tell us which clinic and we'll send them ${d}'s records and everything they need.`,
+        `<b>If you don't have one,</b> we work with clinics nearby and can get you an appointment.`,
+      ]),
+      button(url, 'Tell us which'),
+      p(`We'd rather nudge you early than have your refill stop because of a date on a calendar.`),
+    ].join(''),
+  });
+  const text = [
+    `One thing to arrange.`, '',
+    `This is the least exciting email we'll send you, and the most important one.`, '',
+    `Arizona asks that after sixty days on a prescription started by video, ${D} is seen in person by a veterinarian. Not by us - by any licensed vet, including the one you already use. Once that's done, ${D} can stay on the plan without the sixty-day limit coming up again.`, '',
+    `If ${D} already has a vet, book a regular appointment in the next two weeks. Tell us which clinic and we'll send them ${D}'s records and everything they need.`,
+    `If you don't have one, we work with clinics nearby and can get you an appointment.`, '',
+    `Tell us which: ${url}`, '',
+    `We'd rather nudge you early than have your refill stop because of a date on a calendar.`, '', 'The More Days team',
+    textFooter({ reason: CARE_REASON }),
+  ].join('\n');
+  return { subject, preheader, html, text };
+}
+
+/* Sent back as soon as a check-in lands. */
+export function checkinReceived({ first, dog, day, url }) {
+  const f = esc(first || 'there'), d = esc(dog || 'your dog'), D = dog || 'your dog';
+  const base = !day;
+  const subject = base ? `${D}'s starting point is saved` : `Thank you. Here's ${D}'s progress`;
+  const preheader = base ? `That's what everything else gets measured against.` : `Your answers, side by side.`;
+  const html = layout({
+    subject, preheader, reason: CARE_REASON,
+    body: [
+      h1(`Thank you, ${em(f + '.')}`),
+      base
+        ? p(`That's ${d}'s starting point saved &mdash; it's what every check-in from here gets measured against. We'll be in touch in a few days to see how the first doses went, and again at thirty days.`)
+        : p(`${d}'s veterinarian will see this before your next visit. You can look at the months side by side here:`),
+      base ? '' : button(url, `See ${d}'s progress`),
+      base ? '' : p(`Some dogs change a lot in a month. Some don't change much, and some get worse for reasons that have nothing to do with the plan. We show you what the answers say, not a version of it that makes us look good.`),
+      small(`If something doesn't look right, reply to this email.`),
+    ].filter(Boolean).join(''),
+  });
+  const text = [
+    `Thank you, ${first || 'there'}.`, '',
+    base
+      ? `That's ${D}'s starting point saved - it's what every check-in from here gets measured against. We'll be in touch in a few days to see how the first doses went, and again at thirty days.`
+      : `${D}'s veterinarian will see this before your next visit. You can look at the months side by side here:\n\n${url}\n\nSome dogs change a lot in a month. Some don't change much, and some get worse for reasons that have nothing to do with the plan. We show you what the answers say, not a version of it that makes us look good.`,
+    '', `If something doesn't look right, reply to this email.`, '', 'The More Days team',
+    textFooter({ reason: CARE_REASON }),
+  ].join('\n');
+  return { subject, preheader, html, text };
+}
+
+/* Internal. Flags a drop so a human looks before the automation sends anything cheerful. */
+export function checkinTeamNotice({ dog, day, total, prior, fields }) {
+  const drop = prior != null && total != null && total < prior;
+  const subject = `${drop ? 'CHECK-IN, SCORE DOWN' : 'Check-in'}: ${dog || 'dog'}, day ${day}${total != null ? ` (${total}/20)` : ''}`;
+  const rows = fields.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;font-family:Arial,sans-serif;font-size:14px;color:#525A55;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-family:Arial,sans-serif;font-size:14px;color:#242826">${esc(v) || '—'}</td></tr>`).join('');
+  const html = layout({
+    subject, signoff: false,
+    body: h1('Check-in')
+      + (drop ? note(`<b>Score went down</b> (${prior}/20 to ${total}/20). Someone reads this before the next automated email goes out, and the treating vet sees it before the next visit.`) : '')
+      + `<table role="presentation" cellpadding="0" cellspacing="0">${rows}</table>`
+      + small('Full entry: Netlify → Forms → checkin.'),
+  });
+  const text = [subject, '', drop ? `Score went down (${prior}/20 to ${total}/20). Read before the next automated email goes out.` : '', ...fields.map(([k, v]) => `${k}: ${v || '—'}`), '', 'Full entry: Netlify → Forms → checkin.'].filter(Boolean).join('\n');
+  return { subject, preheader: '', html, text };
+}

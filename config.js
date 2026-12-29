@@ -149,6 +149,47 @@ MD.LATER = [
   { name: 'Diagnostics', note: 'At-home tests and lab work' }
 ];
 
+/* The 30 / 60 / 90 day check-in. Owner-reported, five questions scored 0 to 4, asked at
+   baseline and again at each milestone, so the progress report compares like with like.
+   Our own plain-language scale, written to be fast on a phone. If we ever want data a
+   journal or a board will take seriously, license a validated instrument instead
+   (Canine Brief Pain Inventory, or LOAD) - both need a commercial licence. */
+MD.CHECKIN = {
+  days: [0, 30, 60, 90],
+  /* The question asked at intake and never changed. The whole company in one line. */
+  oneThing: {
+    ask: "What's one thing your dog used to do that they've stopped doing?",
+    hint: 'In your own words. Greeting you at the door, getting on the couch, the long walk on Sundays.',
+    again: 'Have they done it since?',
+    options: ['Yes', 'A little', 'Not yet']
+  },
+  scale: ['0', '1', '2', '3', '4'],
+  sets: {
+    mobility: {
+      label: 'movement',
+      q: [
+        { id: 'rise', ask: 'Getting up from lying down', low: 'Needs help', high: 'No hesitation' },
+        { id: 'stairs', ask: 'Stairs, or jumping into the car', low: "Won't attempt", high: 'Does it easily' },
+        { id: 'walk', ask: "How far they'll walk before wanting to stop", low: 'Much shorter than before', high: 'As far as ever' },
+        { id: 'stiff', ask: 'Stiffness after rest', low: 'Severe', high: 'None' },
+        { id: 'greet', ask: 'Willingness to play, or to greet you at the door', low: 'Not interested', high: 'Like they used to' }
+      ]
+    },
+    digestive: {
+      label: 'digestion',
+      q: [
+        { id: 'stool', ask: 'Stool consistency', low: 'Liquid, or very hard', high: 'Firm and formed' },
+        { id: 'regular', ask: 'Days this week with a normal bowel movement', low: 'None, or one', high: 'Six or seven' },
+        { id: 'vomit', ask: 'Vomiting or regurgitation this week', low: 'Four times or more', high: 'None' },
+        { id: 'appetite', ask: 'Appetite', low: 'Refusing food', high: 'Eats eagerly' },
+        { id: 'comfort', ask: 'Visible discomfort, gas or straining', low: 'Every day', high: 'None' }
+      ]
+    }
+  },
+  /* Which set each plan uses. Comprehensive asks the movement questions: that's what it's bought for. */
+  setFor: { 'core-recovery': 'mobility', 'mobility-protocol': 'mobility', 'gut-reset': 'digestive', comprehensive: 'mobility' }
+};
+
 /* Plain-language evidence summaries. Drafts: the medical director must review before publishing. */
 MD.COMPOUNDS = {
   bpc157: { name: 'BPC-157', img: 'bpc157',

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your dog's progress · More Days</title>
+<meta name="description" content="What your check-in answers say, month by month.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#17382F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://joinmoredays.com/progress.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="More Days">
+<meta property="og:title" content="Your dog's progress · More Days">
+<meta property="og:url" content="https://joinmoredays.com/progress.html">
+<meta property="og:image" content="https://joinmoredays.com/og/og-home.jpg">
+<link rel="stylesheet" href="site.css">
+<style>
+.doc{max-width:760px}
+.doc h1{font-size:clamp(34px,4.4vw,54px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 14px}
+.doc h2{font-size:clamp(22px,2.2vw,27px);margin:40px 0 12px}
+.doc p,.doc li{font-size:17px;line-height:1.65}
+.lede{font-size:19px;color:var(--muted)}
+.prog{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+
+/* the one thing: the biggest element on the page */
+.hero{background:var(--forest);color:var(--ivory);border-radius:18px;padding:30px 28px;margin:22px 0 10px}
+.hero .k{font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.72;font-weight:600;margin:0 0 12px}
+.hero blockquote{font-family:Newsreader,Georgia,serif;font-size:clamp(23px,3vw,31px);line-height:1.26;margin:0 0 18px;font-weight:400}
+.hero .ans{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:19px;background:rgba(244,242,232,.13);border-radius:999px;padding:10px 20px}
+.hero .ans.yes{background:var(--sage);color:var(--forest)}
+
+/* scores */
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:16px}
+.tbl th,.tbl td{text-align:center;padding:12px 6px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0;font-weight:500}
+.tbl thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+.tbl tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--forest);font-size:18px}
+.d{font-weight:600;font-size:15px;white-space:nowrap}
+.d.up{color:#1d6b4a}.d.dn{color:#9a3a2a}.d.fl{color:var(--muted)}
+.na{color:var(--muted)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0}
+.card p:first-child{margin-top:0}.card p:last-child{margin-bottom:0}
+.next{display:grid;gap:10px;margin:14px 0}
+.next div{display:flex;gap:12px;align-items:baseline}
+.next b{min-width:112px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.share{margin:26px 0}
+.note{font-size:16px;color:var(--muted);font-style:italic}
+@media(max-width:560px){.tbl{font-size:15px}.tbl th,.tbl td{padding:10px 3px}.hero{padding:24px 20px}.next div{display:block}.next b{display:block;margin-bottom:2px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="hdr"></header>
+<main id="main">
+<section class="sec"><div class="wrap"><article class="doc" id="out">
+  <p class="lede">Loading&hellip;</p>
+</article></div></section>
+</main>
+<footer id="ftr"></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,esc}=MD, Q=new URLSearchParams(location.search);
+const tok=(Q.get('t')||'').trim().slice(0,64), out=$('#out');
+const qDog=(Q.get('dog')||'').trim().slice(0,40);
+
+const waiting=(h,p)=>{out.innerHTML=`<h1>${h}</h1><p class="lede">${p}</p><div class="card"><p>Questions? Email <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a> &mdash; a real person reads these.</p></div>`};
+
+if(!/^[\w-]{6,64}$/.test(tok)){
+  waiting('Use the link from your email','Progress reports open from the link we email you, so your report lands on the right dog.');
+}else{
+  (async()=>{
+    let d;
+    try{
+      const r=await fetch(`/.netlify/functions/progress?t=${encodeURIComponent(tok)}`,{headers:{accept:'application/json'}});
+      d=await r.json();
+    }catch(e){ d={ready:false,reason:'unavailable'} }
+
+    if(!d||!d.ready){
+      const who=qDog||'your dog';
+      if(d&&d.reason==='no-checkins') return waiting(`${esc(who)}\u2019s report isn\u2019t ready yet`,'It fills in as soon as you send your first check-in. We\u2019ll email you a link at thirty days.');
+      return waiting('We couldn\u2019t load the report','Try the link again in a few minutes. Nothing is lost \u2014 every check-in you\u2019ve sent is saved.');
+    }
+
+    const C=MD.CHECKIN, set=C.sets[d.set]||C.sets.mobility;
+    const dog=d.dog||qDog||'Your dog', pts=d.points||[];
+    const first=pts[0], last=pts[pts.length-1];
+    const scored=pts.filter(p=>p.day>0);
+    const label=p=>p.day===0?'Start':`Day ${p.day}`;
+
+    /* delta between the first scored milestone (or baseline) and the latest */
+    const span=(a,b)=>{ if(a==null||b==null) return ''; const n=b-a;
+      const cls=n>0?'up':n<0?'dn':'fl', sign=n>0?'+':n<0?'\u2212':'\u00b1';
+      return `<span class="d ${cls}">${sign}${Math.abs(n)||0}</span>` };
+
+    const one=d.oneThing
+      ? `<div class="hero">
+           <p class="k">The one thing you told us</p>
+           <blockquote>\u201c${esc(d.oneThing)}\u201d</blockquote>
+           ${last&&last.again?`<span class="ans${/^yes$/i.test(last.again)?' yes':''}">${esc(last.again)}${/^yes$/i.test(last.again)?', as of day '+last.day:''}</span>`:'<span class="ans">We\u2019ll ask at your next check-in</span>'}
+         </div>` : '';
+
+    const rows=set.q.map(q=>{
+      const vals=pts.map(p=>p.scores?p.scores[q.id]:null);
+      const a=vals.find(v=>v!=null), b=[...vals].reverse().find(v=>v!=null);
+      return `<tr><th scope="row">${esc(q.ask)}</th>${vals.map(v=>`<td>${v==null?'<span class="na">&mdash;</span>':v}</td>`).join('')}<td>${pts.length>1?span(a,b):''}</td></tr>`;
+    }).join('');
+
+    const totals=pts.map(p=>p.total);
+    const foot=`<tr><td>Total out of 20</td>${totals.map(t=>`<td>${t}</td>`).join('')}<td>${pts.length>1?span(totals[0],totals[totals.length-1]):''}</td></tr>`;
+
+    const notes=pts.filter(p=>p.note).map(p=>`<p class="note"><b>${label(p)}:</b> \u201c${esc(p.note)}\u201d</p>`).join('');
+
+    out.innerHTML=`
+      <p class="prog">${esc(dog)}</p>
+      <h1>${scored.length?`${esc(dog)}\u2019s first ${last.day} days`:`${esc(dog)}\u2019s starting point`}</h1>
+      <p class="lede">${scored.length
+        ? 'Here is what your answers say, side by side. We show them as they came in &mdash; we don\u2019t round them in our favour.'
+        : 'This is where you\u2019re starting from. The comparison fills in at your first check-in.'}</p>
+      ${one}
+      <h2>The five questions</h2>
+      <table class="tbl"><thead><tr><th scope="col">Question</th>${pts.map(p=>`<th scope="col">${label(p)}</th>`).join('')}<th scope="col">Change</th></tr></thead>
+      <tbody>${rows}</tbody><tfoot>${foot}</tfoot></table>
+      <p class="fine">Higher is better on every question. A dog can score lower one month and higher the next for all sorts of reasons &mdash; a bad week, the weather, something unrelated. One month is a data point, not a verdict.</p>
+      ${notes?`<h2>What you told us</h2>${notes}`:''}
+      <div class="card">
+        <p><b>If this isn\u2019t working for ${esc(dog)}, we want to know.</b> Your vet sees these answers before every visit, and staying on something that isn\u2019t helping isn\u2019t what we\u2019re here for. Reply to any of our emails, or write to <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a>.</p>
+      </div>
+      <h2>What happens next</h2>
+      <div class="next">
+        <div><b>Next check-in</b><span>${scored.length&&last.day<90?`Day ${C.days[C.days.indexOf(last.day)+1]||90} \u2014 we\u2019ll email you the link`:'We\u2019ll email you the link'}</span></div>
+        <div><b>Your vet</b><span>Sees this before your next visit</span></div>
+        <div><b>Questions</b><span><a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a></span></div>
+      </div>
+      ${last&&/^yes$/i.test(last.again||'')?`<div class="share"><p>If you\u2019d be willing to let other people hear about this, we\u2019d be glad to share it &mdash; only with your say-so, and only ever under the name you choose.</p><p><a class="btn arrow" href="mailto:hello@joinmoredays.com?subject=${encodeURIComponent('Our story')}">Tell us in your words</a></p></div>`:''}
+      <p class="fine">This page is for you and ${esc(dog)}\u2019s veterinarian. It isn\u2019t a diagnosis, and it doesn\u2019t replace an exam.</p>`;
+  })();
+}
+}
+</script>
+</body>
+</html>
