@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* hidden on the public site unless previewing, until launch: see MD.DEFAULT_MODE in config.js */try{if(localStorage.getItem("md-preview")!=="1"&&!/[?&]preview=/.test(location.search))document.documentElement.style.visibility="hidden"}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send us a prescription · More Days</title>
+<meta name="description" content="For veterinarians who have examined a patient and want More Days to handle the pharmacy, fulfillment and billing.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#17382F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://joinmoredays.com/referral.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="More Days">
+<meta property="og:title" content="Send us a prescription · More Days">
+<meta property="og:description" content="For veterinarians who have examined a patient and want More Days to handle the pharmacy, fulfillment and billing.">
+<meta property="og:url" content="https://joinmoredays.com/referral.html">
+<meta property="og:image" content="https://joinmoredays.com/og/og-home.jpg">
+<link rel="stylesheet" href="site.css">
+<style>
+.doc{max-width:860px}
+.doc h1{font-size:clamp(36px,4.4vw,56px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 18px}
+.doc h2{font-size:clamp(22px,2.2vw,28px);margin:40px 0 12px}
+.doc p,.doc li{font-size:17px;line-height:1.65}
+.lede{font-size:19px;color:var(--ink-2)}
+.cols{display:grid;gap:18px;grid-template-columns:1fr 1fr;margin:18px 0 0}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+.cols .panel{margin:0}
+.cols h3{font:600 15px/1.3 Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.cols .ticks li{font-size:15.5px;line-height:1.5}
+.attest{background:var(--surface-2);border-radius:14px;padding:18px 20px;margin:18px 0 0}
+.attest .check{align-items:flex-start}
+.attest .check span{font-size:15.5px;line-height:1.5}
+fieldset{border:0;padding:0;margin:0 0 18px}
+</style>
+</head>
+<body data-nav="vets">
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav"></header>
+<main id="main" class="wrap doc">
+
+<p class="eyebrow">For veterinarians</p>
+<h1>You examined the dog. We'll handle the rest.</h1>
+<p class="lede">If you've seen a patient and decided a compounded peptide is worth trying, this form hands the
+logistics to us: the pharmacy, the monthly refills, the owner's billing and the follow-up. You keep the
+patient, the relationship and the clinical call.</p>
+
+<div class="cols">
+  <div class="panel">
+    <h3>What we do</h3>
+    <ul class="ticks">
+      <li><span>Route your prescription to a pharmacy licensed in your patient's state</span></li>
+      <li><span>Set up the owner's monthly membership and bill them directly</span></li>
+      <li><span>Ship from the pharmacy to the owner's door, every month</span></li>
+      <li><span>Send you the 30, 60 and 90 day owner check-ins</span></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>What we never do</h3>
+    <ul class="ticks">
+      <li><span>We never pay you &mdash; not per prescription, not per patient, not at all</span></li>
+      <li><span>We take no part of your examination fee</span></li>
+      <li><span>We never take possession of the medication</span></li>
+      <li><span>We contact your client about nothing else</span></li>
+    </ul>
+  </div>
+</div>
+
+<h2>Before you send this</h2>
+<p>Two things are worth knowing, because both are ours to get right and yours to confirm.</p>
+<p><strong>Your client chooses the pharmacy.</strong> In every state we operate in, you have to tell a client
+that a prescription can be filled wherever they like. We want to be the convenient option, never the only one.
+If your client would rather use their own pharmacy, send them there and we'll have no complaint.</p>
+<p><strong>These are compounded preparations, not approved drugs.</strong> There is no FDA-approved product
+containing BPC-157, TB-500 or KPV for any species. Almost all of the published work on all three used
+injection rather than oral dosing. Our <a href="science.html">evidence brief</a> sets out what exists and what
+doesn't, including where our own pharmacist's view runs ahead of the literature.</p>
+
+<h2>The prescription</h2>
+
+<form class="panel" id="rx" novalidate>
+
+  <h3 class="lbl">You</h3>
+  <div class="row2">
+    <div><label for="vet_first">First name</label><input id="vet_first" name="vet_first" type="text" autocomplete="given-name" aria-describedby="vet_first-e"><p class="err" id="vet_first-e" hidden></p></div>
+    <div><label for="vet_last">Last name</label><input id="vet_last" name="vet_last" type="text" autocomplete="family-name" aria-describedby="vet_last-e"><p class="err" id="vet_last-e" hidden></p></div>
+  </div>
+  <div class="row2">
+    <div><label for="vet_email">Email</label><input id="vet_email" name="vet_email" type="email" autocomplete="email" inputmode="email" aria-describedby="vet_email-e"><p class="err" id="vet_email-e" hidden></p></div>
+    <div><label for="vet_phone">Phone <span class="opt">(optional)</span></label><input id="vet_phone" name="vet_phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+  </div>
+  <div class="row2">
+    <div><label for="clinic">Practice name</label><input id="clinic" name="clinic" type="text" aria-describedby="clinic-e"><p class="err" id="clinic-e" hidden></p></div>
+    <div><label for="license">License number</label><input id="license" name="license" type="text" autocomplete="off" aria-describedby="license-e"><p class="err" id="license-e" hidden></p></div>
+  </div>
+  <div><label for="vet_state">State you're licensed in</label><select id="vet_state" name="vet_state" aria-describedby="vet_state-e"><option value="">Choose a state</option></select><p class="err" id="vet_state-e" hidden></p></div>
+
+  <h3 class="lbl">The patient</h3>
+  <div class="row2">
+    <div><label for="pet_name">Patient name</label><input id="pet_name" name="pet_name" type="text" aria-describedby="pet_name-e"><p class="err" id="pet_name-e" hidden></p></div>
+    <div><label for="pet_age">Age <span class="opt">(optional)</span></label><input id="pet_age" name="pet_age" type="text" placeholder="For example: 11"></div>
+  </div>
+  <fieldset aria-describedby="weight-e"><legend class="lbl">Weight</legend><div class="checks wrap" id="weightq"></div><p class="err" id="weight-e" hidden></p></fieldset>
+  <div class="row2">
+    <div><label for="exam_date">Date you examined this patient</label><input id="exam_date" name="exam_date" type="date" aria-describedby="exam_date-e"><p class="err" id="exam_date-e" hidden></p></div>
+    <div><label for="duration">Prescription length</label><select id="duration" name="duration"><option>30 days, renewable monthly</option><option>60 days</option><option>90 days</option></select></div>
+  </div>
+  <fieldset aria-describedby="exam_type-e"><legend class="lbl">Was that examination in person?</legend><div class="checks wrap"><label class="check inline"><input type="radio" name="exam_type" value="In person"><span>In person</span></label><label class="check inline"><input type="radio" name="exam_type" value="Telehealth"><span>By telehealth</span></label></div><p class="err" id="exam_type-e" hidden></p></fieldset>
+
+  <fieldset aria-describedby="compounds-e"><legend class="lbl">What are you prescribing?</legend><div class="checks wrap" id="compoundq"></div><p class="err" id="compounds-e" hidden></p></fieldset>
+  <div><label for="notes">Anything the pharmacist should know <span class="opt">(optional)</span></label><textarea id="notes" name="notes" placeholder="Concurrent medications, known sensitivities, a concentration or dose you want, or your reasoning for the record"></textarea></div>
+
+  <h3 class="lbl">The owner</h3>
+  <p class="fine">We email them a link to set up their membership. We don't contact them about anything else, and we don't add them to any marketing list.</p>
+  <div class="row2">
+    <div><label for="owner_first">First name</label><input id="owner_first" name="owner_first" type="text" aria-describedby="owner_first-e"><p class="err" id="owner_first-e" hidden></p></div>
+    <div><label for="owner_last">Last name</label><input id="owner_last" name="owner_last" type="text"></div>
+  </div>
+  <div class="row2">
+    <div><label for="owner_email">Email</label><input id="owner_email" name="owner_email" type="email" inputmode="email" aria-describedby="owner_email-e"><p class="err" id="owner_email-e" hidden></p></div>
+    <div><label for="owner_phone">Phone <span class="opt">(optional)</span></label><input id="owner_phone" name="owner_phone" type="tel" inputmode="tel"></div>
+  </div>
+  <div><label for="owner_state">State the patient lives in</label><select id="owner_state" name="owner_state" aria-describedby="owner_state-e"><option value="">Choose a state</option></select><p class="err" id="owner_state-e" hidden></p></div>
+
+  <div class="attest">
+    <h3 class="lbl">Please confirm</h3>
+    <label class="check"><input type="checkbox" id="a_exam" name="attest_exam" value="yes"><span>I examined this patient myself on the date above, and I have sufficient knowledge of the animal to make this judgment.</span></label>
+    <label class="check"><input type="checkbox" id="a_lic" name="attest_licensed" value="yes"><span>I am licensed to practice veterinary medicine in the state where this patient lives.</span></label>
+    <label class="check"><input type="checkbox" id="a_choice" name="attest_choice" value="yes"><span>I have told this client that they may have this prescription filled at a pharmacy of their choosing.</span></label>
+    <label class="check"><input type="checkbox" id="a_comp" name="attest_compounded" value="yes"><span>I have discussed with this client that these are compounded preparations, that no FDA-approved product contains these ingredients, and that the evidence in dogs is limited.</span></label>
+    <label class="check"><input type="checkbox" id="a_own" name="attest_judgment" value="yes"><span>This prescription is my own clinical decision for this patient. Nobody at More Days asked me to write it.</span></label>
+    <label class="check"><input type="checkbox" id="a_tell" name="attest_told_owner" value="yes"><span>I have told this client to expect an email from More Days about setting up delivery.</span></label>
+    <p class="err" id="attest-e" hidden></p>
+  </div>
+
+  <p class="err" id="sendFail" role="alert" hidden>We couldn't send this. Check your connection and try again, or email <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a> with "Prescription" in the subject.</p>
+  <div><button class="btn arrow" type="submit">Send prescription</button></div>
+</form>
+
+<div class="panel" id="done" hidden>
+  <h2 style="margin-top:0">Sent.</h2>
+  <p>We've emailed you a copy and we'll email the owner a link to set up delivery. If the pharmacy needs
+  anything from you, we'll reply to the address you gave us rather than go to your client.</p>
+  <p class="fine">Nothing ships until the owner completes their side. If they don't, nothing happens and
+  nobody is charged.</p>
+</div>
+
+<h2>Questions veterinarians ask</h2>
+<p><strong>Do you pay me?</strong> No, and we won't offer to. A payment from us for a prescription or a
+patient would be a referral fee, and it would put your license at risk for our convenience. You charge your
+client your own examination fee, exactly as you would for any appointment.</p>
+<p><strong>What if I decide against prescribing?</strong> Then don't send the form. There is no obligation in
+either direction and nothing about this arrangement depends on volume.</p>
+<p><strong>Who does the owner call if something goes wrong?</strong> You, for anything clinical &mdash; and we
+tell them so. We handle shipping, billing and the check-in schedule, and we forward anything clinical
+straight to you. Side effects also come to us and we pass them on the same day.</p>
+<p><strong>Can I see what you'd send my client?</strong> Yes. Ask and we'll forward the whole sequence before
+you send a single prescription.</p>
+
+</main>
+<footer id="ftr"></footer>
+<form name="vet-referral" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="vet_first"><input name="vet_last"><input name="vet_email"><input name="vet_phone"><input name="clinic"><input name="license"><input name="vet_state"><input name="pet_name"><input name="pet_age"><input name="weight"><input name="exam_date"><input name="exam_type"><input name="duration"><input name="compounds"><input name="notes"><input name="owner_first"><input name="owner_last"><input name="owner_email"><input name="owner_phone"><input name="owner_state"><input name="attest_exam"><input name="attest_licensed"><input name="attest_choice"><input name="attest_compounded"><input name="attest_judgment"><input name="attest_told_owner"><input name="ts"><input name="src"><input name="bot-field"></form>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {$,$$}=MD,f=$('#rx'),done=$('#done');
+/* State menus and the weight and compound choices all come from config.js, so they can't drift from the rest of the site. */
+MD.STATES.forEach(s=>{['vet_state','owner_state'].forEach(id=>$('#'+id).append(new Option(s,s)))});
+$('#weightq').innerHTML=MD.SIZES.map(([v,l])=>`<label class="check inline"><input type="radio" name="weight" value="${l}"><span>${l}</span></label>`).join('');
+$('#compoundq').innerHTML=Object.entries(MD.COMPOUNDS).map(([k,c])=>`<label class="check inline"><input type="checkbox" name="compounds" value="${c.name}"><span>${c.name}</span></label>`).join('');
+
+const show=(id,msg,el)=>{const e=$('#'+id+'-e');if(!e)return !msg;e.textContent=msg||'';e.hidden=!msg;const i=el||$('#'+id);if(i&&i.tagName==='INPUT')i.setAttribute('aria-invalid',msg?'true':'false');return !msg};
+const picked=n=>$$(`[name=${n}]:checked`,f).map(i=>i.value);
+const one=n=>(f.querySelector(`[name=${n}]:checked`)||{}).value||'';
+const ATTEST=['a_exam','a_lic','a_choice','a_comp','a_own','a_tell'];
+const mail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const checks={
+ vet_first:()=>show('vet_first',f.vet_first.value.trim()?'':'Enter your first name.'),
+ vet_last:()=>show('vet_last',f.vet_last.value.trim()?'':'Enter your last name.'),
+ vet_email:()=>{const v=f.vet_email.value.trim();return show('vet_email',!v?'Enter your email address.':mail(v)?'':'Enter an email address like name@example.com.')},
+ clinic:()=>show('clinic',f.clinic.value.trim()?'':'Enter your practice name.'),
+ license:()=>show('license',f.license.value.trim()?'':'Enter your license number.'),
+ vet_state:()=>show('vet_state',f.vet_state.value?'':'Choose the state you are licensed in.'),
+ pet_name:()=>show('pet_name',f.pet_name.value.trim()?'':"Enter the patient's name."),
+ weight:()=>show('weight',one('weight')?'':'Choose a weight band.',null),
+ exam_date:()=>show('exam_date',f.exam_date.value?'':'Enter the date you examined this patient.'),
+ exam_type:()=>show('exam_type',one('exam_type')?'':'Choose one.',null),
+ compounds:()=>show('compounds',picked('compounds').length?'':'Choose at least one.',null),
+ owner_first:()=>show('owner_first',f.owner_first.value.trim()?'':"Enter the owner's first name."),
+ owner_email:()=>{const v=f.owner_email.value.trim();return show('owner_email',!v?"Enter the owner's email address.":mail(v)?'':'Enter an email address like name@example.com.')},
+ owner_state:()=>show('owner_state',f.owner_state.value?'':'Choose the state the patient lives in.'),
+ attest:()=>show('attest',ATTEST.every(id=>$('#'+id).checked)?'':'Please confirm every line above.',null)
+};
+['vet_first','vet_last','vet_email','clinic','license','pet_name','owner_first','owner_email'].forEach(k=>{
+ f[k].addEventListener('blur',()=>{if(f[k].value)checks[k]()});
+ f[k].addEventListener('input',()=>{const e=$('#'+k+'-e');if(e&&!e.hidden)checks[k]()})});
+['vet_state','owner_state','exam_date'].forEach(k=>f[k].addEventListener('change',()=>{const e=$('#'+k+'-e');if(e&&!e.hidden)checks[k]()}));
+ATTEST.forEach(id=>$('#'+id).addEventListener('change',()=>{if(!$('#attest-e').hidden)checks.attest()}));
+
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const ok=Object.keys(checks).map(k=>checks[k]()).every(Boolean);
+ if(!ok){const bad=f.querySelector('[aria-invalid=true], .err:not([hidden])');if(bad)bad.scrollIntoView({block:'center',behavior:'smooth'});return}
+ const data={
+  vet_first:f.vet_first.value.trim(),vet_last:f.vet_last.value.trim(),vet_email:f.vet_email.value.trim().toLowerCase(),
+  vet_phone:f.vet_phone.value.trim(),clinic:f.clinic.value.trim(),license:f.license.value.trim(),vet_state:f.vet_state.value,
+  pet_name:f.pet_name.value.trim(),pet_age:f.pet_age.value.trim(),weight:one('weight'),
+  exam_date:f.exam_date.value,exam_type:one('exam_type'),duration:f.duration.value,
+  compounds:picked('compounds').join(', '),notes:f.notes.value.trim(),
+  owner_first:f.owner_first.value.trim(),owner_last:f.owner_last.value.trim(),
+  owner_email:f.owner_email.value.trim().toLowerCase(),owner_phone:f.owner_phone.value.trim(),owner_state:f.owner_state.value,
+  attest_exam:'yes',attest_licensed:'yes',attest_choice:'yes',attest_compounded:'yes',attest_judgment:'yes',attest_told_owner:'yes',
+  ts:new Date().toISOString(),src:MD.src?MD.src():''
+ };
+ MD.send('vet-referral',data);
+ f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
+});
+}
+</script>
+</body>
+</html>

@@ -360,3 +360,87 @@ export function checkinTeamNotice({ dog, day, total, prior, fields }) {
   const text = [subject, '', drop ? `Score went down (${prior}/20 to ${total}/20). Read before the next automated email goes out.` : '', ...fields.map(([k, v]) => `${k}: ${v || '—'}`), '', 'Full entry: Netlify → Forms → checkin.'].filter(Boolean).join('\n');
   return { subject, preheader: '', html, text };
 }
+
+/* ---------- Prescription sent in by an outside veterinarian (clinic channel) ---------- */
+const RX_VET_REASON = `You're getting this because you sent a prescription to More Days at joinmoredays.com.`;
+const RX_OWNER_REASON = `You're getting this because your veterinarian asked us to arrange your dog's prescription delivery.`;
+
+/* Confirmation to the prescribing veterinarian. A professional audience, so the compounds are named.
+   name, pet, clinic, compounds: raw text (escaped here). */
+export function rxVet({ name, pet, compounds }) {
+  const safe = esc(name), dog = esc(pet), rx = esc(compounds);
+  const subject = `We received your prescription for ${pet}`;
+  const preheader = `Nothing ships until the owner sets up delivery.`;
+  const html = layout({
+    subject, preheader, reason: RX_VET_REASON, signoff: true,
+    body: [
+      h1(`Thank you, ${em('Dr. ' + safe + '.')}`),
+      p(`We have your prescription for ${em(dog)}${rx ? `: ${rx}` : ''}. Here's what happens next.`),
+      steps([
+        `We route it to a pharmacy licensed in your patient's state.`,
+        `We email the owner a link to set up delivery and billing. Nothing ships and nobody is charged until they complete it.`,
+        `Refills go out monthly. You get the 30, 60 and 90 day owner check-ins.`,
+      ]),
+      p(`If the pharmacist needs anything, we'll reply to this address rather than contact your client.`),
+      note(`Your client can fill this anywhere. If they'd rather use their own pharmacy, tell us and we'll step aside.`),
+      p(`We don't pay you for this and we never will &mdash; your examination fee is yours, and this prescription is your clinical decision. Reply to this email with anything at all.`),
+    ].join(''),
+  });
+  const text = [
+    `Thank you, Dr. ${name}.`, '',
+    `We have your prescription for ${pet}${compounds ? `: ${compounds}` : ''}. Here's what happens next.`, '',
+    `1. We route it to a pharmacy licensed in your patient's state.`,
+    `2. We email the owner a link to set up delivery and billing. Nothing ships and nobody is charged until they complete it.`,
+    `3. Refills go out monthly. You get the 30, 60 and 90 day owner check-ins.`, '',
+    `If the pharmacist needs anything, we'll reply to this address rather than contact your client.`, '',
+    `Your client can fill this anywhere. If they'd rather use their own pharmacy, tell us and we'll step aside.`, '',
+    `We don't pay you for this and we never will - your examination fee is yours, and this prescription is your clinical decision.`,
+    '', 'The More Days team',
+    textFooter({ reason: RX_VET_REASON }),
+  ].join('\n');
+  return { subject, preheader, html, text };
+}
+
+/* Owner invite. Never names a drug, an ingredient or a condition: previews show on lock screens.
+   first, pet, vet, clinic: raw text (escaped here). url: the setup link, or '' to promise one. */
+export function rxOwnerInvite({ first, pet, vet, clinic, url = '' }) {
+  const safe = esc(first) || 'there', dog = esc(pet) || 'your dog';
+  const who = esc(vet ? `Dr. ${vet}` : 'Your veterinarian') + (clinic ? ` at ${esc(clinic)}` : '');
+  const subject = `${pet ? pet + "'s" : 'Your dog\u2019s'} vet asked us to set up delivery`;
+  const preheader = `Nothing is charged until you set it up.`;
+  const html = layout({
+    subject, preheader, reason: RX_OWNER_REASON, signoff: true,
+    body: [
+      h1(`Hello ${em(safe + '.')}`),
+      p(`${who} asked us to arrange monthly delivery for ${em(dog)}. We handle the pharmacy, the shipping and the billing. Your vet stays in charge of the care.`),
+      url ? button('Set up delivery', url) : p(`We'll send you a secure link to set up delivery and billing shortly. Nothing is charged before then.`),
+      p(`A licensed pharmacy prepares it for ${dog} specifically and ships it to your door. You can cancel at any time, and you're free to have the prescription filled at any pharmacy you like &mdash; we'd just be the convenient option.`),
+      p(`Anything about ${dog}'s health goes to your own vet, who knows ${dog}. Anything about delivery or billing, reply here and a person will answer.`),
+    ].join(''),
+  });
+  const text = [
+    `Hello ${first || 'there'}.`, '',
+    `${vet ? `Dr. ${vet}` : 'Your veterinarian'}${clinic ? ` at ${clinic}` : ''} asked us to arrange monthly delivery for ${pet || 'your dog'}. We handle the pharmacy, the shipping and the billing. Your vet stays in charge of the care.`, '',
+    url ? `Set up delivery: ${url}` : `We'll send you a secure link to set up delivery and billing shortly. Nothing is charged before then.`, '',
+    `A licensed pharmacy prepares it for ${pet || 'your dog'} specifically and ships it to your door. You can cancel at any time, and you're free to have the prescription filled at any pharmacy you like.`, '',
+    `Anything about your dog's health goes to your own vet. Anything about delivery or billing, reply here.`,
+    '', 'The More Days team',
+    textFooter({ reason: RX_OWNER_REASON }),
+  ].join('\n');
+  return { subject, preheader, html, text };
+}
+
+/* Team notification for an incoming prescription (internal). All values raw (unescaped). */
+export function rxTeamNotice({ pet, vet, state, fields, flag }) {
+  const subject = `${flag ? 'CHECK: ' : ''}Rx from Dr. ${vet}: ${pet} (${state})`;
+  const rows = fields.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;font-family:Arial,sans-serif;font-size:14px;color:#525A55;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-family:Arial,sans-serif;font-size:14px;color:#242826">${esc(v) || '—'}</td></tr>`).join('');
+  const html = layout({
+    subject, signoff: false,
+    body: h1(`Prescription from an outside veterinarian`)
+      + (flag ? note(`<strong>${esc(flag)}</strong>`) : '')
+      + `<table role="presentation" cellpadding="0" cellspacing="0">${rows}</table>`
+      + small('Full entry: Netlify → Forms → vet-referral.'),
+  });
+  const text = [subject, '', flag ? `** ${flag} **` : '', ...fields.map(([k, v]) => `${k}: ${v || '—'}`), '', 'Full entry: Netlify → Forms → vet-referral.'].filter(Boolean).join('\n');
+  return { subject, preheader: '', html, text };
+}

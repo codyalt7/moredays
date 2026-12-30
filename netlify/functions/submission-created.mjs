@@ -10,6 +10,9 @@
    intake           → the assessment: confirmation to the owner (no health details) + notice to TEAM_EMAIL.
                       Looks the owner up in Resend to record whether they joined the waitlist before launch.
    side-effect      → acknowledgment to the owner + urgent notice to TEAM_EMAIL.
+   vet-referral     → a prescription from an outside veterinarian who examined the patient themselves:
+                      confirmation to that veterinarian, an invite to the owner (which names no drug), and a
+                      notice to TEAM_EMAIL, flagged when the exam was telehealth rather than in person.
    checkin          → the 30/60/90 day score. The link's token IS the Resend contact id, so the owner's
                       email is looked up rather than carried in the URL. Confirmation to the owner (with
                       the progress link) + notice to TEAM_EMAIL, flagged when the score has gone down.
@@ -21,7 +24,7 @@
    Logs carry submission IDs and Resend errors only, never names or email addresses. */
 
 import { resend, why, segmentsByName, clean, WAITLIST } from '../lib/resend.mjs';
-import { welcomeCopy, vetApplicant, vetTeamNotice, intakeReceived, intakeTeamNotice, sideEffectReceived, sideEffectTeamNotice, checkinReceived, checkinTeamNotice } from '../lib/emails.mjs';
+import { welcomeCopy, vetApplicant, vetTeamNotice, intakeReceived, intakeTeamNotice, sideEffectReceived, sideEffectTeamNotice, checkinReceived, checkinTeamNotice, rxVet, rxOwnerInvite, rxTeamNotice } from '../lib/emails.mjs';
 
 const SITE = 'https://joinmoredays.com';
 const EMAIL_RE = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[a-z]{2,}$/i;
@@ -53,6 +56,7 @@ export default async req => {
     else if (form === 'intake') await intake(data, id);
     else if (form === 'side-effect') await sideEffect(data, id);
     else if (form === 'checkin') await checkin(data, id);
+    else if (form === 'vet-referral') await vetReferral(data, id);
   } catch (e) {
     console.error(`[resend] ${form} ${id}: ${e?.message || e}`);
   }
@@ -185,6 +189,62 @@ async function mail(id, what, body, idem) {
   const r = await resend('POST', '/emails', body, { idem });
   if (!r.ok) console.error(`[resend] ${what} ${id}: ${why(r)}`);
   return r.ok;
+}
+
+/* ---------- a prescription from an outside veterinarian ---------- */
+const RX_FIELDS = [['vet_first', 'Vet first name'], ['vet_last', 'Vet last name'], ['vet_email', 'Vet email'], ['vet_phone', 'Vet phone'], ['clinic', 'Practice'], ['license', 'License number'], ['vet_state', 'Vet licensed in'], ['pet_name', 'Patient'], ['pet_age', 'Age'], ['weight', 'Weight'], ['exam_date', 'Examined on'], ['exam_type', 'Exam type'], ['duration', 'Length'], ['compounds', 'Prescribed'], ['notes', 'Notes for the pharmacist'], ['owner_first', 'Owner first name'], ['owner_last', 'Owner last name'], ['owner_email', 'Owner email'], ['owner_phone', 'Owner phone'], ['owner_state', 'Patient lives in'], ['attest_exam', 'Attests: examined'], ['attest_licensed', 'Attests: licensed in state'], ['attest_choice', 'Attests: told client of pharmacy choice'], ['attest_compounded', 'Attests: discussed compounded status'], ['attest_judgment', 'Attests: own clinical decision'], ['attest_told_owner', 'Attests: told client to expect us'], ['src', 'Source'], ['ts', 'Submitted']];
+const ATTESTS = ['attest_exam', 'attest_licensed', 'attest_choice', 'attest_compounded', 'attest_judgment', 'attest_told_owner'];
+
+/* The veterinarian examined the patient and is handing us the logistics, so three emails go out: their
+   own copy, the owner's setup invite, and the team notice. The owner's email never names a drug or an
+   ingredient. CHECKOUT_URL, when set, becomes the owner's setup link; without it the email promises one.
+   A missing confirmation holds the owner's email back: nothing is sent to a client until the handoff is sound. */
+async function vetReferral(data, id) {
+  const from = process.env.EMAIL_FROM;
+  if (!from) return console.warn(`[resend] vet-referral ${id}: EMAIL_FROM not set, no emails sent`);
+  const replyTo = process.env.EMAIL_REPLY_TO || 'hello@joinmoredays.com';
+  const vetEmail = String(data.vet_email || '').trim().toLowerCase();
+  const ownerEmail = String(data.owner_email || '').trim().toLowerCase();
+  const vetLast = clean(data.vet_last, 40) || clean(data.vet_first, 40) || 'there';
+  const pet = clean(data.pet_name, 40);
+  const clinic = clean(data.clinic, 80);
+  const compounds = clean(data.compounds, 120);
+  const state = clean(data.owner_state, 30) || clean(data.vet_state, 30) || 'state not given';
+
+  /* The in-person examination is what satisfies the federal VCPR for a compounded drug (21 CFR 530.3(i)),
+     so a telehealth exam from an outside clinic waits for a person to look rather than passing through. */
+  const telehealth = /telehealth/i.test(String(data.exam_type || ''));
+  const missing = ATTESTS.filter(k => !String(data[k] || '').trim()).length;
+  const flag = missing ? `${missing} of 6 confirmations missing. Do not fill until this is checked.`
+    : telehealth ? 'Examined by telehealth, not in person. Check the state rule before this is filled.' : '';
+
+  if (okEmail(vetEmail)) {
+    const m = rxVet({ name: vetLast, pet: pet || 'your patient', compounds });
+    await mail(id, 'vet-referral vet', {
+      from, to: [vetEmail], reply_to: replyTo, subject: m.subject, html: m.html, text: m.text,
+      tags: [{ name: 'flow', value: 'rx_vet' }],
+    }, `rx-vet/${id}`);
+  }
+
+  if (okEmail(ownerEmail) && !missing) {
+    const m = rxOwnerInvite({ first: clean(data.owner_first, 40), pet, vet: vetLast, clinic, url: process.env.CHECKOUT_URL || '' });
+    await mail(id, 'vet-referral owner', {
+      from, to: [ownerEmail], reply_to: replyTo, subject: m.subject, html: m.html, text: m.text,
+      tags: [{ name: 'flow', value: 'rx_owner' }],
+    }, `rx-owner/${id}`);
+  }
+
+  const to = team();
+  if (to.length) {
+    const fields = RX_FIELDS.map(([k, label]) => [label, String(data[k] ?? '').slice(0, 2000)]);
+    const m = rxTeamNotice({ pet: pet || 'patient', vet: vetLast, state, fields, flag });
+    await mail(id, 'vet-referral team', {
+      from, to, subject: m.subject, html: m.html, text: m.text,
+      ...(okEmail(vetEmail) ? { reply_to: vetEmail } : {}),
+      tags: [{ name: 'flow', value: 'rx_team' }],
+    }, `rx-team/${id}`);
+  }
+  console.log(`[resend] vet-referral ${id}: done${flag ? ' (flagged)' : ''}`);
 }
 
 /* ---------- assessment (intake) ---------- */
