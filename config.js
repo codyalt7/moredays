@@ -72,9 +72,9 @@ MD.LAUNCH_DATE = '2027-01-01';
                    are team-preview only. Turn it on before going live: the assessment links to them. */
 MD.BOOKING = { url: '' };
 MD.CHECKOUT = { url: '' };
-MD.LEGAL_REVIEWED = false;
+MD.LEGAL_REVIEWED = true;
 MD.LEGAL_PAGES = ['terms', 'subscription-terms', 'consent', 'side-effects', 'privacy-launch'];
-MD.CONSENT_VERSION = 'Telehealth consent, draft of December 15, 2026';
+MD.CONSENT_VERSION = 'Telehealth consent, version of December 31, 2026';
 
 /* Image map. src = desktop file, m = phone crop (both WebP), pos = focal point.
    status: ready (file in /img) · pending (you've made it, file not received) · needed (not created yet).
