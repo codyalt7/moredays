@@ -136,11 +136,15 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 .split.top{align-items:start}
 .split .slot{border-radius:24px;min-height:520px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+/* The picture is the card. It used to sit inset with a white gutter on every side, which is
+   the surest sign of a template; Ro, Hims and Ease all run the image to the card's edge. */
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 0 22px;overflow:hidden;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .25s,box-shadow .25s}
 a.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(23,56,47,.5)}
-.tile .pic{height:132px;border-radius:14px;display:grid;place-items:center;color:var(--btn)}
+.tile .pic{height:168px;border-radius:0;display:grid;place-items:center;color:var(--btn);margin-bottom:4px}
 .tile .pic svg{width:112px;height:72px}
-.tile h3,.tile p,.tile .more{padding:0 10px}
+.tile h3,.tile p,.tile .more{padding:0 22px}
+.tile h3{min-height:2.4em}
+.tile .tg{min-height:2.6em}
 .tile .more{margin-top:auto}
 /* Stated once under the grid instead of repeated inside every card, which is what let the
    cards run long and their internal rules sit at four different heights. */
