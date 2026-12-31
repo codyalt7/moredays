@@ -22,6 +22,10 @@ p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 :focus-visible{outline:3px solid var(--btn);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1200px;margin:0 auto}
 .band{padding:clamp(64px,8vw,120px) max(5vw,20px)}
+/* Vertical rhythm carries the hierarchy, so the page doesn't need a new stripe of colour to
+   signal every change of subject. Statement sections breathe; detail and list sections compress. */
+.band.open{padding-top:clamp(96px,12vw,176px);padding-bottom:clamp(96px,12vw,176px)}
+.band.tight{padding-top:clamp(44px,5.5vw,76px);padding-bottom:clamp(44px,5.5vw,76px)}
 .alt{background:var(--alt)}
 .head{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
 .head p,.lead{font-size:18px;color:var(--mute);max-width:36em}
@@ -115,6 +119,7 @@ a.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(23,56,
 .tile .pic{height:132px;border-radius:14px;display:grid;place-items:center;color:var(--btn)}
 .tile .pic svg{width:112px;height:72px}
 .tile h3,.tile p,.tile .more{padding:0 10px}
+.tile .more{margin-top:auto}
 .tile p{font-size:15px;color:var(--mute)}
 .tile .pic.photo{height:auto;display:block;place-items:normal;padding:0;overflow:hidden;border-radius:14px}
 .tile .pic.photo>.slot{width:100%;aspect-ratio:4/3;border-radius:14px}
@@ -143,7 +148,10 @@ a.tile:hover .slot img{transform:scale(1.03)}.tile .slot img{transition:transfor
 .price{font:500 40px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap;margin-top:2px}
 .price small{font:500 15px Inter,sans-serif;letter-spacing:0;color:var(--mute)}
 .price .from{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin-bottom:6px}
-.plan .btn{margin-top:auto;width:100%}
+/* Pin the price, not the button: the free space collects above the price so prices line up
+   across the row, and the button follows under it. Whichever of the two is shown takes the space. */
+.plan .price,.plan .fine[data-unless=price]{margin-top:auto}
+.plan .btn{width:100%}
 .sizes{border:0;margin:0;padding:0}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff;color:#242826;border:1px solid var(--field);border-radius:14px;padding:4px}
 .seg label{margin:0}.seg input{position:absolute;opacity:0;width:1px;height:1px}
