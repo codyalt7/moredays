@@ -107,8 +107,8 @@
   <div>
     <p class="eyebrow">Arizona &amp; Florida licensed veterinarians</p>
     <h1 id="h1">Remote telehealth work for veterinarians, <em>on your terms.</em></h1>
-    <p class="sub">More Days is a veterinary telehealth practice for senior dogs, launching in Arizona and Florida. We focus on mobility, recovery, digestive health and healthy aging. Join us as a Telehealth Veterinarian or as our founding Medical Director.</p>
-    <div class="chips"><span>Telehealth Veterinarian</span><span>Medical Director</span></div>
+    <p class="sub">More Days is a veterinary telehealth practice for senior dogs, launching in Arizona and Florida and opening state by state after that. We focus on mobility, recovery, digestive health and healthy aging. We are licensing veterinarians in all 50 states, by video and in person.</p>
+    <div class="chips"><span>Telehealth Veterinarian</span><span>Mobile Veterinarian</span><span>All 50 states</span></div>
     <div class="acts"><a class="btn arrow" href="#apply">Apply in 60 seconds</a><a class="btn ghost" href="#roles">See both roles</a></div>
     <div class="facts">
       <div><b>Paid per consult</b><span>Never per prescription or per bottle</span></div>
@@ -161,12 +161,12 @@
       <ul class="ticks"><li>Set your own weekly availability</li><li>Paid per consult, never per prescription or per bottle</li><li>Every treatment decision is yours, and you can decline any case</li><li>No quotas</li><li>Licensed in Arizona, Florida or both</li></ul>
       <a class="btn arrow" href="#apply" data-role="Telehealth Veterinarian">Apply as a Telehealth Veterinarian</a>
     </article>
-    <article class="rcard lead2">
-      <span class="tag">Part-time clinical leadership</span>
-      <h3>Medical Director</h3>
-      <p>Own the clinical program. Shape how More Days cares for dogs, and help make sure it does so carefully and safely.</p>
-      <ul class="ticks"><li>Set protocols and safety screening criteria</li><li>Review cases and any adverse events</li><li>Approve consent language and owner instructions</li><li>Review marketing for medical accuracy</li><li>Lead an outcomes registry you can present or publish</li><li>Part-time and remote. Pay is set on your intro call and is never based on prescriptions or orders.</li></ul>
-      <a class="btn arrow" href="#apply" data-role="Medical Director">Apply as Medical Director</a>
+    <article class="rcard">
+      <span class="tag">In-person exams, any state</span>
+      <h3>Mobile Veterinarian</h3>
+      <p>House-call and mobile practitioners who can see a dog in person, so we can care for patients in states where a video visit alone cannot start the relationship.</p>
+      <ul class="ticks"><li>One in-person exam for dogs on ongoing care</li><li>Paid per exam, never per prescription</li><li>Keep the client for any other care the dog needs</li></ul>
+      <a class="btn arrow" href="#apply" data-role="Mobile Veterinarian">Apply as a Mobile Veterinarian</a>
     </article>
   </div>
 </div></section>
@@ -175,7 +175,7 @@
   <p class="eyebrow">FAQ</p>
   <h2 id="faqh">Straight answers.</h2>
   <div style="margin-top:28px">
-    <details class="q"><summary>How are veterinarians paid?</summary><div class="ans"><p>Per consult or hourly, agreed before you start. The Medical Director role adds a monthly stipend. Pay is never tied to prescriptions, orders or anything a client buys.</p></div></details>
+    <details class="q"><summary>How are veterinarians paid?</summary><div class="ans"><p>Per consult or hourly for video visits, and per exam for mobile visits, agreed before you start. Pay is never tied to prescriptions, orders or anything a client buys.</p></div></details>
     <details class="q"><summary>How much clinical control do I have?</summary><div class="ans"><p>All of it. You decide whether to treat, what to prescribe, the dose and for how long. You can decline or refer any case, and there are no quotas or targets.</p></div></details>
     <details class="q"><summary>How does this work with Arizona and Florida telehealth rules?</summary><div class="ans"><p>Every visit is live audio and video, with the owner's written consent and the dog's records reviewed first. Your license number goes on every record. In Arizona, a prescription after a video-only exam is limited to 30 days, plus one 30-day renewal after a second video exam. So every dog on ongoing care also gets an in-person exam, from its own vet or one of our exam partners. Florida visits follow the state's telehealth rules (Fla. Stat. 474.2021), which cap a video-only prescription at 14 days until a veterinarian examines the dog in person.</p></div></details>
     <details class="q"><summary>What would I be prescribing?</summary><div class="ans"><p>Whatever you judge right for the dog. Where it fits, that can include single-ingredient compounded peptides such as BPC-157, TB-500 and KPV, alongside conventional options. Each prescription is for one dog, is filled by a licensed 503A compounding pharmacy as oral drops given with food, and records why approved options don't suit that dog.</p><p>These compounds aren't FDA-approved, and the evidence in dogs is early. We say so plainly to owners, and you can always say no.</p></div></details>
@@ -207,7 +207,7 @@
         <div><label for="license">Active license number</label><input id="license" name="license" type="text" autocomplete="off" aria-describedby="license-e"><p class="err" id="license-e" hidden></p></div>
       </div>
       <div class="row2">
-        <div><label for="role">Role interest</label><select id="role" name="role" required aria-describedby="role-e"><option value="">Select</option><option>Telehealth Veterinarian</option><option>Medical Director</option><option>Both roles</option><option>In-person exam partner (Phoenix or Tucson)</option></select><p class="err" id="role-e" hidden></p></div>
+        <div><label for="role">Role interest</label><select id="role" name="role" required aria-describedby="role-e"><option value="">Select</option><option>Telehealth Veterinarian</option><option>Mobile Veterinarian</option><option>Both roles</option></select><p class="err" id="role-e" hidden></p></div>
         <div><label for="bg">Clinical background <span class="hint">Optional</span></label><select id="bg" name="bg"><option value="">Select</option><option>General practice</option><option>Integrative</option><option>Rehab or sports medicine</option><option>Pain management</option><option>Senior care</option><option>Emergency or specialty</option><option>Other</option></select></div>
       </div>
       <div><label for="hours">Hours a week you could give <span class="hint">Optional</span></label><select id="hours" name="hours"><option value="">Select</option><option>Under 5</option><option>5 to 10</option><option>10 to 20</option><option>More than 20</option></select></div>
@@ -250,7 +250,7 @@ f.addEventListener('submit',e=>{
   const st=f.state.value,role=f.role.value;
   const entry={first:f.first.value.trim(),last:f.last.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),
     states:st==='Applying'?'Applying for AZ or CA':st,status:st==='Applying'?'Not yet licensed in AZ or CA':'Active',license:f.license.value.trim(),
-    roles:role==='Both roles'?['Telehealth Veterinarian','Medical Director']:[role],focus:f.bg.value?[f.bg.value]:[],years:'',hours:f.hours.value,city:'',link:'',
+    roles:role==='Both roles'?['Telehealth Veterinarian','Mobile Veterinarian']:[role],focus:f.bg.value?[f.bg.value]:[],years:'',hours:f.hours.value,city:'',link:'',
     message:f.msg.value.trim(),src:MD.src(),ts:new Date().toISOString()};
   MD.vetApps.add(entry);
   done.innerHTML=`<div class="tick">${ICON}</div><h3>Thank you, Dr. ${esc(entry.last)}.</h3><p class="lead">We'll be in touch within two business days to set up a short intro call. If you have questions before then, email <a class="tlink" href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a>.</p>`;

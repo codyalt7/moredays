@@ -70,7 +70,7 @@ html.f-treat [data-unless~=treat],html.f-price [data-unless~=price],html.f-asses
 /* ---------- header ---------- */
 header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
 .bar{max-width:1200px;margin:0 auto;height:72px;display:flex;align-items:center;gap:12px}
-.logo{text-decoration:none;font:800 26px/1 var(--h);letter-spacing:-.05em;white-space:nowrap;padding:8px 0}
+.logo{text-decoration:none;font:800 26px/1 var(--h);letter-spacing:-.05em;white-space:nowrap;padding:8px 0;color:var(--forest)}
 .logo i{display:inline-block;width:.16em}
 .nav{display:flex;gap:2px}
 .nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
@@ -188,9 +188,10 @@ a.tile:hover .slot img{transform:scale(1.03)}.tile .slot img{transition:transfor
 .plan .btn{width:100%}
 .sizes{border:0;margin:0;padding:0}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff;color:#1D1D1F;border:1px solid var(--field);border-radius:14px;padding:4px}
-.seg label{margin:0}.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 6px;border-radius:10px;font-size:13px;font-weight:500;line-height:1.2;cursor:pointer}
+.seg label{margin:0;cursor:pointer}.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;min-height:44px;padding:4px 6px;border-radius:10px;font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;background:#F1F1EF;transition:background .15s}
 .seg input:checked+span{background:var(--forest);color:var(--ivory);font-weight:600}
+.seg label:hover input:not(:checked)+span{background:#E3E5E0}
 .seg input:focus-visible+span{outline:3px solid var(--forest);outline-offset:2px}
 
 /* steps */

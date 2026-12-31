@@ -42,8 +42,8 @@
 .rung h3{font-size:22px}.rung p{font-size:15px;color:var(--mute)}
 .marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .lib{display:grid;gap:24px}
-.ev{display:grid;grid-template-columns:300px 1fr;gap:clamp(20px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:0 clamp(18px,2.5vw,32px) 0 0;overflow:hidden;align-items:center;scroll-margin-top:100px}
-.ev>.slot{aspect-ratio:1/1;border-radius:0;height:100%}
+.ev{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:0 clamp(18px,2.5vw,32px) 0 0;overflow:hidden;align-items:center;scroll-margin-top:100px}
+.ev>.slot{border-radius:0;align-self:stretch;width:100%}
 .ev h3{font-size:34px;margin-bottom:6px}
 .ev dl{margin:18px 0 0;display:grid;grid-template-columns:170px 1fr;gap:0}
 .ev dt,.ev dd{padding:12px 0;border-top:1px solid var(--line)}.ev dt{font-weight:600;font-size:15px}.ev dd{margin:0;color:var(--mute)}
@@ -75,7 +75,7 @@
 </div></section>
 
 <section class="band" id="library" aria-labelledby="lh"><div class="wrap">
-  <div class="head"><div><p class="eyebrow">Evidence library</p><h2 id="lh">What we know about each treatment</h2></div><p data-req="treat">Plain-language summaries, with the questions that are still open. Every summary is reviewed by our medical director before it is published.</p><p data-unless="treat">Summaries for specific treatments are published at launch, after medical director review.</p></div>
+  <div class="head"><div><p class="eyebrow">Evidence library</p><h2 id="lh">What we know about each treatment</h2></div><p data-req="treat">Plain-language summaries, with the questions that are still open. Every summary is reviewed by a licensed veterinarian before it is published.</p><p data-unless="treat">Summaries for specific treatments are published at launch, after veterinary review.</p></div>
   <div class="lib" id="lib" data-req="treat"></div>
   <div class="gate" data-unless="treat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><strong>Published at launch.</strong></p></div>
 </div></section>
@@ -95,7 +95,6 @@
 <section class="band dark" id="standards" aria-labelledby="gh"><div class="wrap">
   <div class="head"><div><p class="eyebrow">Clinical standards</p><h2 id="gh">How decisions get made</h2></div><p>Our clinical governance keeps veterinary judgment independent from anything commercial.</p></div>
   <ul class="gov">
-    <li><b>A medical director owns clinical policy</b><span>Evidence reviews, prescribing standards, safety monitoring and incident review.</span></li>
     <li><b>Veterinarians decide independently</b><span>No quotas, no preselected treatments, no revenue targets tied to prescribing.</span></li>
     <li><b>Staff can't change a prescription</b><span>Administrative staff can't alter prescriptions or override a veterinarian's decision to decline.</span></li>
     <li><b>Every record is signed and versioned</b><span>Signed notes can't be edited, only amended, with a full audit history.</span></li>
@@ -128,7 +127,7 @@ const AT={bpc157:2,tb500:2,kpv:2};
 $('#ladder').innerHTML=LEVELS.map(([lv,h,p],i)=>`<div class="rung"><span class="lv">${lv}</span><h3>${h}</h3><p>${p}</p><div class="marks" data-req="treat">${Object.entries(AT).filter(([,l])=>l===i+1).map(([id])=>`<span class="chip">${MD.COMPOUNDS[id].name}</span>`).join('')}</div></div>`).join('');
 $('#lib').innerHTML=Object.entries(MD.COMPOUNDS).map(([id,c])=>`<article class="ev" id="${id}">${MD.slot(c.img,'ivory')}<div><h3>${c.name}</h3><p class="lead">${c.what}</p>
 <dl><dt>Studied for</dt><dd>${c.studied}</dd><dt>Evidence so far</dt><dd>${c.evidence} (level 2 of 4)</dd><dt>In dogs</dt><dd>${c.dogs}</dd><dt>Still unknown</dt><dd>${c.unknown}</dd><dt>Status</dt><dd>Compounded for one patient by a licensed pharmacy on a veterinarian's prescription. Not FDA-approved.</dd><dt>Used in plans</dt><dd>${MD.PLANS.filter(p=>p.compounds.includes(id)).map(p=>p.name).join(', ')}</dd></dl>
-<p class="meta"><span data-unless="samples">Reviewed by our medical director before launch</span><span>Sources listed at review</span></p></div></article>`).join('');
+<p class="meta"><span>Sources listed at review</span></p></div></article>`).join('');
 MD.fillSlots($('#lib'));
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)}
 }
