@@ -56,7 +56,20 @@ MD.PIXEL = { id: '1829583398140230' };
 MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };
 MD.CONSULT = 49;
 MD.FOLLOWUP = 49; // follow-up video visit, billed by the vet practice only when the vet needs one. Not part of the monthly plan.
-MD.LAUNCH_STATES = ['Arizona', 'California'];
+MD.LAUNCH_STATES = ['Arizona', 'Florida'];
+
+/* What each launch state allows, read from its own statute. days = how long a prescription written
+   from a video visit alone may run before someone has to examine the dog in person. In every state
+   so far that examination must be performed by the veterinarian who then prescribes, so a record
+   from the owner's usual vet does not carry over.
+   kpvFirst: whether a plan containing KPV needs the in-person visit before anything is prescribed.
+   Florida's statute requires it for compounded antibacterials; whether KPV is one is with the
+   pharmacy, so it stays null until they answer rather than being guessed either way. */
+MD.STATE_RULES = {
+  Arizona: { days: 60, note: 'A.R.S. 32-2240.03(B): 30 days, renewable once by video.', kpvFirst: false },
+  Florida: { days: 14, note: 'Fla. Stat. 474.2021(4)(e): 14 days, no renewal without an in-person exam.', kpvFirst: null }
+};
+MD.stateRule = st => MD.STATE_RULES[st] || null;
 // Launch day shown on the waitlist page with a countdown (the date is also written out in waitlist.html and netlify/lib/emails.mjs)
 MD.LAUNCH_DATE = '2027-01-01';
 

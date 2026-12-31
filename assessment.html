@@ -109,6 +109,7 @@
         <h2>Where is your dog right now?</h2>
         <p>Veterinary care follows where your dog is physically located today, which may be different from your shipping address.</p>
         <div><label for="state">State your dog is in today</label><select id="state" name="state" aria-describedby="e-state"></select><p class="err" id="e-state" hidden></p></div>
+        <div class="box" id="stateRule" hidden></div>
       </section>
 
       <section class="step" data-step="3" hidden>
@@ -238,6 +239,18 @@ const KEY='md-assess',MAXF=3,MAXB=8e6;
 let cur=1,screen=null,tried={},busy=false,test=false;
 
 $('#state').innerHTML='<option value="">Select a state</option>'+MD.STATES.map(s=>`<option>${esc(s)}</option>`).join('');
+/* Say what the state asks of them here, not seven steps later. Every launch state reaches an
+   in-person examination; only the timing differs, and knowing that up front is the difference
+   between a planned appointment and an unwelcome surprise two weeks in. */
+E('state').addEventListener('change',()=>{
+ const st=E('state').value, r=MD.stateRule&&MD.stateRule(st), box=$('#stateRule');
+ if(!r){box.hidden=true;return}
+ const wks=r.days>=60?'two months':'two weeks';
+ box.innerHTML=`<h3>What ${esc(st)} asks for</h3><p class="fine" style="font-size:15px">`
+  +`A veterinarian needs to examine your dog in person within the first ${wks}. Your vet can see you `
+  +`by video before then, and we'll help you arrange the in-person visit. It's the same veterinarian `
+  +`who examines your dog who decides what to prescribe.</p>`;
+ box.hidden=false;});
 $('#areas').innerHTML=MD.CARE_AREAS.map(a=>`<label class="check"><input type="checkbox" name="areas" value="${esc(a.id)}"><span>${esc(a.name)}</span></label>`).join('');
 if(MD.SCREENING&&MD.SCREENING.question)$('#pregQ').textContent=MD.SCREENING.question;
 $('#syms').innerHTML=SYMS.map(s=>`<label class="check"><input type="checkbox" name="sym" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('');

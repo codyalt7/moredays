@@ -168,7 +168,7 @@ $('#state').insertAdjacentHTML('beforeend',MD.STATES.map(s=>`<option>${s}</optio
 /* Arrived from a state's ad (?state=nj): preselect that state and say where we stand there */
 {const ab=Object.fromEntries('AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:District of Columbia,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming'.split(',').map(x=>x.split(':')));
  const st=ab[(new URLSearchParams(location.search).get('state')||'').toUpperCase()];
- if(st){f.state.value=st;$('#where').textContent=MD.LAUNCH_STATES.includes(st)?`Opening in ${st} on January 1, 2027.`:`Opening first in Arizona and California. Join to help bring More Days to ${st}.`}}
+ if(st){f.state.value=st;$('#where').textContent=MD.LAUNCH_STATES.includes(st)?`Opening in ${st} on January 1, 2027.`:`Opening first in ${MD.LAUNCH_STATES.join(' and ')}. Jo}}
 $('#ints').innerHTML=MD.INTERESTS.map((t,i)=>`<label class="check"><input type="checkbox" name="interests" value="${t}"${i?'':' aria-describedby="ints-e"'}><span>${t}</span></label>`).join('');
 /* Launch date and days to go (config.js); hidden once we're open */
 {const d=Math.round((new Date(MD.LAUNCH_DATE+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
