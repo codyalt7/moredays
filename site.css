@@ -5,11 +5,10 @@
    LAYOUT: 1200px column, full-bleed photo hero with live copy, alternating ivory and forest bands; app shell for portals */
 :root{color-scheme:light dark;
 --forest:#17382F;--ivory:#F4F2E8;--sage:#A5B8A5;
---bg:light-dark(#F4F2E8,#0E1C17);--ink:light-dark(#242826,#EEECE2);--mute:light-dark(#525A55,#B4BEB6);
---card:light-dark(#FFFFFF,#14271F);--line:light-dark(#DCD9CB,#26392F);--alt:light-dark(#EAE8DB,#112119);
+--bg:light-dark(#FFFFFF,#0E1C17);--ink:light-dark(#242826,#EEECE2);--mute:light-dark(#525A55,#B4BEB6);
+--card:light-dark(#FFFFFF,#14271F);--line:light-dark(#E4E1D4,#26392F);--alt:light-dark(#F0EDE1,#112119);
 --panel:light-dark(#17382F,#15332A);--btn:light-dark(#17382F,#F4F2E8);--btnink:light-dark(#F4F2E8,#17382F);
 --field:light-dark(#8F8D80,#5E7468);--err:light-dark(#A1271B,#FFB4A8);--note:light-dark(#A8470C,#FFB77A);
---t1:light-dark(#DDE5D9,#1B3229);--t2:light-dark(#EDE3CC,#2A2A1E);--t3:light-dark(#E3E6D5,#20291F);--t4:light-dark(#F0DFC6,#2E2619);
 --serif:Newsreader,Georgia,serif;--h:Manrope,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -74,7 +73,7 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 
 /* ---------- image slots (data-img) ---------- */
 .slot{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 15%,#F6EAD2,transparent 60%),linear-gradient(160deg,#EFE2C6,#B9B48F);display:flex;align-items:flex-end}
-.slot.cool{background:radial-gradient(120% 90% at 70% 15%,#E8EEE2,transparent 60%),linear-gradient(160deg,#E3E8DA,#93A487)}
+.slot.cool{background:radial-gradient(120% 90% at 70% 15%,#F2F1EC,transparent 60%),linear-gradient(160deg,#EDEBE4,#C2BEB2)}
 .slot.deep{background:radial-gradient(120% 90% at 70% 15%,#4C6B5E,transparent 60%),linear-gradient(160deg,#3E5F52,#1C3F34)}
 .slot.ivory{background:radial-gradient(100% 80% at 50% 30%,#FBF8F0,transparent 60%),linear-gradient(170deg,#F1EBDD,#D9CDB4)}
 .slot::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
