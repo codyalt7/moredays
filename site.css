@@ -116,14 +116,13 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
    because a first-time visitor buying prescription care for a dependent wants the terms
    before the pitch. Quiet by design: hairline rules, muted text, no colour of its own. */
 .trust{border-bottom:1px solid var(--line);background:var(--bg)}
-.trust ul{display:flex;gap:0;max-width:1200px;margin:0 auto;padding:0 max(5vw,20px);
- overflow-x:auto;scrollbar-width:none}
-.trust ul::-webkit-scrollbar{display:none}
+.trust ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;max-width:1260px;
+ margin:0 auto;padding:0 24px}
 .trust li{display:flex;align-items:center;gap:9px;white-space:nowrap;
- padding:15px 28px 15px 0;font-size:13.5px;color:var(--mute);flex:0 0 auto}
+ padding:15px 0;font-size:12.5px;letter-spacing:.005em;color:var(--mute);flex:0 0 auto}
 .trust svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--forest);fill:none;
  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:760px){.trust li{font-size:13px;padding-right:22px}}
+@media(max-width:760px){.trust ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:6px 20px}.trust li{font-size:12px;padding:7px 0;white-space:normal;align-items:flex-start}.trust svg{margin-top:2px}}
 .hcopy h1{color:var(--ink);font-size:clamp(44px,5.6vw,80px);line-height:.98;letter-spacing:-.025em}
 .hcopy .sub{font-size:20px;line-height:1.5;color:#2C302D;max-width:28em}
 .hcopy .btn{background:#17382F;color:#F4F2E8}
