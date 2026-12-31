@@ -142,6 +142,9 @@ a.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(23,56,
 .tile .pic svg{width:112px;height:72px}
 .tile h3,.tile p,.tile .more{padding:0 10px}
 .tile .more{margin-top:auto}
+/* Stated once under the grid instead of repeated inside every card, which is what let the
+   cards run long and their internal rules sit at four different heights. */
+.gridnote{margin:20px 0 0;font-size:13px;line-height:1.55;color:var(--mute);max-width:78ch}
 .tile p{font-size:15px;color:var(--mute)}
 .tile .pic.photo{height:auto;display:block;place-items:normal;padding:0;overflow:hidden;border-radius:14px}
 .tile .pic.photo>.slot{width:100%;aspect-ratio:4/3;border-radius:14px}
@@ -172,6 +175,10 @@ a.tile:hover .slot img{transform:scale(1.03)}.tile .slot img{transition:transfor
 .price .from{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin-bottom:6px}
 /* Pin the price, not the button: the free space collects above the price so prices line up
    across the row, and the button follows under it. Whichever of the two is shown takes the space. */
+/* One card title wraps to two lines and the taglines run two or three, so without a floor on
+   each the rules inside the cards landed at three different heights across the row. */
+.plan h3{min-height:2.4em}
+.plan .tag{min-height:4.8em}
 .plan .price,.plan .fine[data-unless=price]{margin-top:auto}
 .plan .btn{width:100%}
 .sizes{border:0;margin:0;padding:0}
