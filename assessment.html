@@ -224,7 +224,7 @@
   </div>
 </main>
 <!-- Form definition for Netlify Forms (read when the site is deployed; never shown). Field names must match the script below. -->
-<form name="intake" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="ref"><input name="state"><input name="pet_name"><input name="species"><input name="age"><input name="weight"><input name="breed"><input name="clinic"><input name="areas"><input name="concern"><input name="duration"><input name="meds"><input name="meds_list"><input name="allergies"><input name="allergy_list"><input name="cancer"><input name="cancer_note"><input name="pregnant"><input name="last_exam"><input name="bloodwork"><input name="conditions"><input type="file" name="records1"><input type="file" name="records2"><input type="file" name="records3"><input name="owner_first"><input name="owner_last"><input name="email"><input name="phone"><input name="agree_age"><input name="agree_state"><input name="consent_telehealth"><input name="agree_compounded"><input name="agree_terms"><input name="signature"><input name="marketing_ok"><input name="consent_version"><input name="consent_at"><input name="fee"><input name="src"><input name="bot-field"></form>
+<form name="intake" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden aria-hidden="true"><input name="_kind"><input name="_page"><input name="ref"><input name="state"><input name="pet_name"><input name="species"><input name="age"><input name="weight"><input name="breed"><input name="clinic"><input name="areas"><input name="concern"><input name="duration"><input name="meds"><input name="meds_list"><input name="allergies"><input name="allergy_list"><input name="cancer"><input name="cancer_note"><input name="pregnant"><input name="last_exam"><input name="bloodwork"><input name="conditions"><input type="file" name="records1"><input type="file" name="records2"><input type="file" name="records3"><input name="owner_first"><input name="owner_last"><input name="email"><input name="phone"><input name="agree_age"><input name="agree_state"><input name="consent_telehealth"><input name="agree_compounded"><input name="agree_terms"><input name="signature"><input name="marketing_ok"><input name="consent_version"><input name="consent_at"><input name="fee"><input name="src"><input name="fbc"><input name="fbp"><input name="bot-field"></form>
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script>
@@ -365,6 +365,11 @@ async function send(ref){
  add('agree_age',yes('agreeAge'));add('agree_state',yes('agreeState'));add('consent_telehealth',yes('consentTele'));add('agree_compounded',yes('agreeCompounded'));add('agree_terms',yes('agreeTerms'));
  add('signature',E('signature').value.trim());add('marketing_ok',yes('consentMkt'));add('consent_version',MD.CONSENT_VERSION||'');add('consent_at',new Date().toISOString());
  add('fee',MD.CONSULT);add('src',MD.src?MD.src():'');add('bot-field','');
+ /* The Meta click id, kept with the case so a booking completed on the partner's site can be
+    attributed later without telling Meta anything about the dog. Empty if ads measurement is off. */
+ {const on=!MD.store||MD.store.get('md-ads-optout','0')!=='1',
+        ck=n=>(document.cookie.match(new RegExp('(?:^|;\\s*)'+n+'=([^;]+)'))||[])[1]||'';
+  add('fbc',on?(ck('_fbc')||(MD.store?MD.store.get('md-fbc',''):'')):'');add('fbp',on?ck('_fbp'):'');}
  const r=await fetch('/',{method:'POST',body:fd});
  if(!r.ok)throw new Error('HTTP '+r.status);
 }
