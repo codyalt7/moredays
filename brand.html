@@ -119,7 +119,7 @@
 const {$,esc}=MD;
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const cr=(a,b)=>{const x=lum(a),y=lum(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
-const C=[['Forest','#17382F','Primary: buttons, headlines, dark bands','#F4F2E8'],['Ivory','#F4F2E8','Page background, text on forest','#17382F'],['Sage','#A5B8A5','Accents, rules, tints. Not for text','#17382F'],['Charcoal','#242826','Body text','#F4F2E8']];
+const C=[['Forest','#17382F','Primary: buttons, headlines, dark bands','#F4F2E8'],['Ivory','#F4F2E8','Page background, text on forest','#17382F'],['Sage','#A5B8A5','Accents, rules, tints. Not for text','#17382F'],['Charcoal','#1D1D1F','Body text','#F4F2E8']];
 $('#sw').innerHTML=C.map(([n,h,r,on])=>`<div><div class="chipc" style="background:${h};color:${on}">${n}</div><dl><dt>${h}</dt><dd>${r}</dd><dd>${n==='Ivory'?`Forest text on ivory ${cr('#17382F',h)}:1`:n==='Sage'?`Forest on sage ${cr('#17382F',h)}:1 (large text only)`:`On ivory ${cr(h,'#F4F2E8')}:1`}</dd></dl></div>`).join('');
 const ready=Object.entries(MD.IMAGES).filter(([k,v])=>v.src&&!/^(bpc|tb5|kpv|core|mob|gut)/.test(k)&&k!=='waitlist');
 $('#ph').innerHTML=ready.map(([k,v])=>`<figure>${MD.slot(k)}<figcaption>${esc(v.label.split(' · ')[0])}</figcaption></figure>`).join('');
