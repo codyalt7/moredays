@@ -182,6 +182,8 @@ a.tile:hover .slot img{transform:scale(1.03)}.tile .slot img{transition:transfor
    each the rules inside the cards landed at three different heights across the row. */
 .plan h3{min-height:2.4em}
 .plan .tag{min-height:4.8em}
+.plan .sizes{margin-top:auto}
+.plan:has(.sizes) .price{margin-top:0}
 .plan .price,.plan .fine[data-unless=price]{margin-top:auto}
 .plan .btn{width:100%}
 .sizes{border:0;margin:0;padding:0}
