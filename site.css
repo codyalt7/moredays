@@ -105,11 +105,23 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(246,240,228,.55) 55%,rgba(246,240,228,.75));pointer-events:none}
 .hcopy{position:relative;z-index:2;width:min(1200px,100%);margin:0 auto;padding:72px max(5vw,20px);display:grid;justify-items:start}
 .hcopy>div{margin-left:auto;width:min(600px,52%);display:grid;gap:24px;justify-items:start}
-.hcopy .eyebrow{color:#17382F;margin:0}
-.hcopy h1{color:#17382F;font-size:clamp(44px,5.6vw,80px);line-height:.98;letter-spacing:-.025em}
+.hcopy .eyebrow{color:var(--mute);margin:0}
+/* The assurance strip. Ro, Hims, Dutch and Chewy all put one directly under the hero,
+   because a first-time visitor buying prescription care for a dependent wants the terms
+   before the pitch. Quiet by design: hairline rules, muted text, no colour of its own. */
+.trust{border-bottom:1px solid var(--line);background:var(--bg)}
+.trust ul{display:flex;gap:0;max-width:1200px;margin:0 auto;padding:0 max(5vw,20px);
+ overflow-x:auto;scrollbar-width:none}
+.trust ul::-webkit-scrollbar{display:none}
+.trust li{display:flex;align-items:center;gap:9px;white-space:nowrap;
+ padding:15px 28px 15px 0;font-size:13.5px;color:var(--mute);flex:0 0 auto}
+.trust svg{width:15px;height:15px;flex:0 0 auto;stroke:var(--forest);fill:none;
+ stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.trust li{font-size:13px;padding-right:22px}}
+.hcopy h1{color:var(--ink);font-size:clamp(44px,5.6vw,80px);line-height:.98;letter-spacing:-.025em}
 .hcopy .sub{font-size:20px;line-height:1.5;color:#2C302D;max-width:28em}
 .hcopy .btn{background:#17382F;color:#F4F2E8}
-.hcopy .tlink{color:#17382F}
+.hcopy .tlink{color:var(--ink)}
 .hcopy .acts{display:grid;gap:6px;justify-items:start}
 .hnote{font-size:14px;color:#3E4440}
 
