@@ -53,7 +53,7 @@ MD.LEGITSCRIPT = { seal: '', domain: 'joinmoredays.com' };
    so Meta counts it once. It needs META_CAPI_TOKEN set in Netlify's environment variables; without it, it does nothing.
    Keep it off pages about specific treatments and off the assessment, account, booking and checkout pages. */
 MD.PIXEL = { id: '1829583398140230' };
-MD.SECONDARY = { text: 'Explore Our Care', href: 'care.html' };
+MD.SECONDARY = { text: 'Explore our care', href: 'care.html' };
 MD.CONSULT = 49;
 MD.FOLLOWUP = 49; // follow-up video visit, billed by the vet practice only when the vet needs one. Not part of the monthly plan.
 MD.LAUNCH_STATES = ['Arizona', 'Florida'];

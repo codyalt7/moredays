@@ -127,7 +127,7 @@ header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--b
 .hcopy .sub{font-size:20px;line-height:1.5;color:#2C302D;max-width:28em}
 .hcopy .btn{background:#17382F;color:#F4F2E8}
 .hcopy .tlink{color:var(--ink)}
-.hcopy .acts{display:grid;gap:6px;justify-items:start}
+.hcopy .acts{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px,2.4vw,34px)}
 .hnote{font-size:14px;color:#3E4440}
 
 /* ---------- shared content blocks ---------- */
@@ -356,15 +356,27 @@ tbody tr:last-child>*{border-bottom:0}
 .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 .dock.show{transform:none;visibility:visible}.dock .btn{width:100%}
 .foot{padding-bottom:110px}.toast{bottom:96px}.closing{min-height:520px}
-/* Phone hero: text-free crop of the photo, real headline and buttons below it */
-.hero.comp .hbg img{width:100%;height:min(58svh,520px);object-fit:cover;object-position:50% 6%}
-.hero.comp .hcopy{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:28px 20px 40px}
-.hero.comp .hcopy>div{gap:18px}
-.hero.comp .hcopy h1{font-size:clamp(38px,11vw,48px)}
-.hero.comp .hcopy .sub{font-size:17px}
-.hero.comp .hcopy .acts{display:grid;gap:10px;width:100%}
-.hero.comp .hcopy .acts .btn{width:100%;justify-content:center}
-.hero.comp .hot{display:none}}
+.closing::after{background:linear-gradient(180deg,transparent 8%,rgba(16,32,26,.52) 42%,rgba(16,32,26,.88))}
+/* Phone hero: the photo on top, the copy below it on the page.
+   These rules used to be written for .hero.comp, the composite whose copy was
+   painted into the image. That class is gone, so every one of them stopped
+   applying and the phone fell back to the desktop overlay: dark text straight on
+   the photograph, with the subhead and the fine print sitting on grass and a
+   cream jacket. The scrim behind the desktop copy is a left-to-right gradient
+   that only lightens the right of the frame, so it cannot help a column that
+   spans a phone. */
+.hero{min-height:0;display:block;overflow:visible;background:var(--bg)}
+.hero::after{display:none}
+.hbg{position:static}
+.hbg img{width:100%;height:min(52svh,440px);object-fit:cover;object-position:50% 18%}
+.hcopy{position:static;width:auto;padding:28px 20px 36px}
+.hcopy>div{margin-left:0;width:auto;gap:18px}
+.hcopy h1{font-size:clamp(38px,11vw,48px)}
+/* the subhead is a hardcoded dark ink that only works against the scrim */
+.hcopy .sub{font-size:17px;color:var(--mute);max-width:none}
+.hcopy .acts{display:grid;gap:12px;width:100%}
+.hcopy .acts .btn{width:100%;justify-content:center}
+.hcopy .acts .tlink{justify-content:center}}
 @media (min-width:561px) and (max-width:760px){
 .hero.comp{display:grid;grid-template-columns:44% 1fr;align-items:stretch}
 .hero.comp .hbg,.hero.comp .hbg picture{display:block;height:100%}
