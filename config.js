@@ -143,7 +143,7 @@ MD.CARE_AREAS = [
   { id: 'digestive', tag: 'Thoughtful care for digestive wellness.', name: 'Digestive wellness', short: 'Digestive health', plan: 'gut-reset', tint: 't3',
     blurb: 'For dogs with stomach trouble that keeps coming back.',
     concerns: ['Recurring loose stools or vomiting', 'Changes in appetite or weight', 'A sensitive stomach that flares up', 'Food sensitivities your vet wants to rule out'] },
-  { id: 'healthy-aging', tag: 'Make the good years count.', name: 'Healthy aging', short: 'Healthy aging', plan: 'longevity', tint: 't4',
+  { id: 'healthy-aging', tag: 'Make the good years count.', name: 'Healthy aging', short: 'Healthy aging', plan: 'comprehensive', tint: 't4',
     blurb: 'For older dogs, and the owners who want to stay ahead of the changes.',
     concerns: ['Changes in energy, sleep or interest in play', 'Weight and muscle changes with age', 'Keeping up with senior screening', 'Quality of life as they get older'] }
 ];
@@ -189,7 +189,6 @@ MD.PLANS = [
 ];
 MD.SIZES = [['s', 'Under 30 lb'], ['m', '30 to 60 lb'], ['l', 'Over 60 lb']];
 MD.LATER = [
-  { name: 'Longevity', note: 'A healthy-aging plan' },
   { name: 'More Days Daily', note: 'Vet-formulated daily supplements' },
   { name: 'Diagnostics', note: 'At-home tests and lab work' }
 ];
