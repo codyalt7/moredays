@@ -37,6 +37,8 @@
 .attest .check{align-items:flex-start}
 .attest .check span{font-size:15.5px;line-height:1.5}
 fieldset{border:0;padding:0;margin:0 0 18px}
+.gate .lnk{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.gate .lnk:hover{text-decoration:none}
 </style>
 </head>
 <body data-nav="vets">
@@ -82,6 +84,8 @@ injection rather than oral dosing. Our <a href="science.html">evidence brief</a>
 doesn't, including where our own pharmacist's view runs ahead of the literature.</p>
 
 <h2>The prescription</h2>
+
+<div class="gate" id="known" hidden></div>
 
 <form class="panel" id="rx" novalidate>
 
@@ -169,11 +173,39 @@ you send a single prescription.</p>
 <script src="site.js"></script>
 <script>
 {
-const {$,$$}=MD,f=$('#rx'),done=$('#done');
+const {$,$$,esc}=MD,f=$('#rx'),done=$('#done');
 /* State menus and the weight and compound choices all come from config.js, so they can't drift from the rest of the site. */
 MD.STATES.forEach(s=>{['vet_state','owner_state'].forEach(id=>$('#'+id).append(new Option(s,s)))});
 $('#weightq').innerHTML=MD.SIZES.map(([v,l])=>`<label class="check inline"><input type="radio" name="weight" value="${l}"><span>${l}</span></label>`).join('');
 $('#compoundq').innerHTML=Object.entries(MD.COMPOUNDS).map(([k,c])=>`<label class="check inline"><input type="checkbox" name="compounds" value="${c.name}"><span>${c.name}</span></label>`).join('');
+
+/* Repeat prescribers shouldn't retype who they are. Their details come either from the link in
+   their confirmation email (carried in the URL fragment, which browsers never send to a server)
+   or from this browser, if they've used the form here before. Only who the veterinarian is:
+   never a patient, never an owner, and never an attestation — each of those is a fresh statement
+   about one dog and one examination, so they start blank every single time. */
+const VETKEY='md-vet', MAP={f:'vet_first',l:'vet_last',e:'vet_email',p:'vet_phone',c:'clinic',n:'license',s:'vet_state'};
+const readLink=()=>{const m=/[#&]v=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return null;
+ try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){return null}};
+const readSaved=()=>{try{return JSON.parse(localStorage.getItem(VETKEY)||'null')}catch(e){return null}};
+const forget=()=>{try{localStorage.removeItem(VETKEY)}catch(e){}
+ Object.values(MAP).forEach(k=>{if(f[k])f[k].value=''});$('#known').hidden=true;f.vet_first.focus()};
+const greet=who=>{
+ const name=[who.f,who.l].filter(Boolean).join(' ').trim();
+ const when=who.t?` Saved ${esc(who.t)} &mdash; check your licence details are still current.`:'';
+ $('#known').innerHTML=`<div><strong>Filled in for ${name?'Dr. '+esc(name):'you'}.</strong>${when}
+  You still confirm every line below for this patient. <button type="button" class="lnk" id="forget">Not you? Clear it</button></div>`;
+ $('#known').hidden=false;$('#forget').addEventListener('click',forget)};
+{
+ const who=readLink()||readSaved();
+ if(who&&typeof who==='object'){
+  Object.entries(MAP).forEach(([k,field])=>{const v=who[k];if(v&&f[field])f[field].value=String(v).slice(0,80)});
+  greet(who);
+  /* Don't leave their details sitting in the address bar or the back history. */
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ }
+}
 
 const show=(id,msg,el)=>{const e=$('#'+id+'-e');if(!e)return !msg;e.textContent=msg||'';e.hidden=!msg;const i=el||$('#'+id);if(i&&i.tagName==='INPUT')i.setAttribute('aria-invalid',msg?'true':'false');return !msg};
 const picked=n=>$$(`[name=${n}]:checked`,f).map(i=>i.value);
@@ -219,6 +251,9 @@ f.addEventListener('submit',e=>{
   ts:new Date().toISOString(),src:MD.src?MD.src():''
  };
  MD.send('vet-referral',data);
+ /* Remember only who the veterinarian is, for next time on this browser. */
+ try{localStorage.setItem(VETKEY,JSON.stringify({f:data.vet_first,l:data.vet_last,e:data.vet_email,
+  p:data.vet_phone,c:data.clinic,n:data.license,s:data.vet_state,t:new Date().toISOString().slice(0,10)}))}catch(e){}
  f.hidden=true;done.hidden=false;done.scrollIntoView({block:'start',behavior:'smooth'});
 });
 }

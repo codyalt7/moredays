@@ -367,7 +367,7 @@ const RX_OWNER_REASON = `You're getting this because your veterinarian asked us 
 
 /* Confirmation to the prescribing veterinarian. A professional audience, so the compounds are named.
    name, pet, clinic, compounds: raw text (escaped here). */
-export function rxVet({ name, pet, compounds }) {
+export function rxVet({ name, pet, compounds, relink = '' }) {
   const safe = esc(name), dog = esc(pet), rx = esc(compounds);
   const subject = `We received your prescription for ${pet}`;
   const preheader = `Nothing ships until the owner sets up delivery.`;
@@ -384,6 +384,7 @@ export function rxVet({ name, pet, compounds }) {
       p(`If the pharmacist needs anything, we'll reply to this address rather than contact your client.`),
       note(`Your client can fill this anywhere. If they'd rather use their own pharmacy, tell us and we'll step aside.`),
       p(`We don't pay you for this and we never will &mdash; your examination fee is yours, and this prescription is your clinical decision. Reply to this email with anything at all.`),
+      relink ? note(`<strong>Prescribing for another patient?</strong> <a href="${relink}" style="color:inherit">Start a new one with your details already filled in</a>. The link carries only your own details &mdash; never a patient or an owner &mdash; and you confirm each patient afresh.`) : '',
     ].join(''),
   });
   const text = [
@@ -395,6 +396,7 @@ export function rxVet({ name, pet, compounds }) {
     `If the pharmacist needs anything, we'll reply to this address rather than contact your client.`, '',
     `Your client can fill this anywhere. If they'd rather use their own pharmacy, tell us and we'll step aside.`, '',
     `We don't pay you for this and we never will - your examination fee is yours, and this prescription is your clinical decision.`,
+    ...(relink ? ['', `Prescribing for another patient? Start one with your details filled in: ${relink}`] : []),
     '', 'The More Days team',
     textFooter({ reason: RX_VET_REASON }),
   ].join('\n');

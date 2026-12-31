@@ -218,8 +218,23 @@ async function vetReferral(data, id) {
   const flag = missing ? `${missing} of 6 confirmations missing. Do not fill until this is checked.`
     : telehealth ? 'Examined by telehealth, not in person. Check the state rule before this is filled.' : '';
 
+  /* A link back to the form with this veterinarian's own details filled in, so a repeat
+     prescriber doesn't retype them. It carries only who they are: never a patient, never an
+     owner, and never an attestation. It rides in the URL fragment, which browsers do not send
+     to servers, so it stays out of request logs and Referer headers. There is no signature
+     because there is nothing to forge: every field in it is self-asserted on the form anyway. */
+  const relink = (() => {
+    try {
+      const who = { f: data.vet_first, l: data.vet_last, e: vetEmail, p: data.vet_phone,
+                    c: data.clinic, n: data.license, s: data.vet_state, t: today() };
+      const b64 = Buffer.from(JSON.stringify(who), 'utf8').toString('base64')
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      return `${SITE}/referral.html#v=${b64}`;
+    } catch { return ''; }
+  })();
+
   if (okEmail(vetEmail)) {
-    const m = rxVet({ name: vetLast, pet: pet || 'your patient', compounds });
+    const m = rxVet({ name: vetLast, pet: pet || 'your patient', compounds, relink });
     await mail(id, 'vet-referral vet', {
       from, to: [vetEmail], reply_to: replyTo, subject: m.subject, html: m.html, text: m.text,
       tags: [{ name: 'flow', value: 'rx_vet' }],
