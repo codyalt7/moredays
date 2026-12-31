@@ -84,7 +84,7 @@ MD.stateRule = st => MD.STATE_RULES[st] || null;
 MD.BOOKING = { url: '' };
 MD.CHECKOUT = { url: '' };
 MD.LEGAL_REVIEWED = true;
-MD.LEGAL_PAGES = ['terms', 'subscription-terms', 'consent', 'side-effects', 'privacy-launch'];
+MD.LEGAL_PAGES = ['terms', 'subscription-terms', 'consent', 'side-effects'];
 MD.CONSENT_VERSION = 'Telehealth consent, version of December 31, 2026';
 
 /* Image map. src = desktop file, m = phone crop (both WebP), pos = focal point.

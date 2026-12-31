@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* hidden on the public site unless previewing, until counsel signs off: see MD.LEGAL_REVIEWED in config.js */try{if(localStorage.getItem("md-preview")!=="1"&&!/[?&]preview=/.test(location.search))document.documentElement.style.visibility="hidden"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · More Days</title>
-<meta name="description" content="How More Days collects and uses information from its website, waitlist and veterinarian applications.">
+<meta name="description" content="What More Days collects from this website, your account, the assessment and veterinarian applications, how we use it, who we share it with, and your choices.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,9 +17,8 @@
 <link rel="canonical" href="https://joinmoredays.com/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="More Days">
-<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Privacy policy · More Days">
-<meta property="og:description" content="How More Days collects and uses information from its website, waitlist and veterinarian applications.">
+<meta property="og:description" content="What More Days collects from this website, your account, the assessment and veterinarian applications, how we use it, who we share it with, and your choices.">
 <meta property="og:url" content="https://joinmoredays.com/privacy.html">
 <meta property="og:image" content="https://joinmoredays.com/og/og-home.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -26,21 +27,26 @@
 <meta property="og:image:alt" content="More Days: Because forever isn't long enough.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy policy · More Days">
-<meta name="twitter:description" content="How More Days collects and uses information from its website, waitlist and veterinarian applications.">
+<meta name="twitter:description" content="What More Days collects from this website, your account, the assessment and veterinarian applications, how we use it, who we share it with, and your choices.">
 <meta name="twitter:image" content="https://joinmoredays.com/og/og-home.jpg">
 <meta name="twitter:image:alt" content="More Days: Because forever isn't long enough.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://joinmoredays.com/#org","name":"More Days","alternateName":"JoinMoreDays","url":"https://joinmoredays.com/","logo":{"@type":"ImageObject","url":"https://joinmoredays.com/icon-512.png","width":512,"height":512},"image":"https://joinmoredays.com/og/og-home.jpg","email":"hello@joinmoredays.com","slogan":"Because forever isn't long enough.","description":"More Days is a veterinary telehealth service for dogs, focused on mobility, recovery, digestive health and healthy aging. A licensed veterinarian examines each dog by video and decides whether a care plan is right; prescriptions are prepared by a licensed compounding pharmacy. Launching first in Arizona and Florida, with more states to follow.","areaServed":[{"@type":"State","name":"Arizona"},{"@type":"State","name":"Florida"}],"knowsAbout":["Veterinary telehealth","Canine mobility and joint health","Injury recovery and rehabilitation in dogs","Canine digestive health","Healthy aging in dogs","Compounded veterinary medications","Peptide therapy for dogs"]},{"@type":"WebSite","@id":"https://joinmoredays.com/#website","url":"https://joinmoredays.com/","name":"More Days","publisher":{"@id":"https://joinmoredays.com/#org"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://joinmoredays.com/privacy.html#webpage","url":"https://joinmoredays.com/privacy.html","name":"Privacy policy · More Days","description":"How More Days collects and uses information from its website, waitlist and veterinarian applications.","isPartOf":{"@id":"https://joinmoredays.com/#website"},"about":{"@id":"https://joinmoredays.com/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://joinmoredays.com/og/og-home.jpg","width":1200,"height":630},"inLanguage":"en-US","dateModified":"2026-12-15"}]}</script>
 <link rel="stylesheet" href="site.css">
 <style>
 .doc{max-width:760px}
 .doc h1{font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 18px}
 .doc h2{font-size:clamp(24px,2.4vw,30px);margin:44px 0 12px}
-.doc p,.doc li{font-size:17px;line-height:1.65}
+.doc p,.doc li,.doc td,.doc th{font-size:17px;line-height:1.65}
 .doc ul{padding-left:1.2em;margin:0 0 1em}
 .doc li{margin:6px 0}
 .doc .upd{color:var(--mute);font-size:15px}
 .doc a:not(.btn){color:inherit}
-.nf{min-height:52vh;display:grid;align-content:center}
+
+.doc mark.tbd{background:#F3E3B5;color:#1D1D1F;border-radius:4px;padding:0 3px}
+.draftnote{background:#F3E3B5;color:#1D1D1F;border-radius:12px;padding:12px 16px;margin-bottom:32px;font-size:15px!important}
+.urgent{background:var(--alt);border-left:4px solid var(--err);border-radius:12px;padding:14px 18px;margin:0 0 20px;font-size:17px;line-height:1.55}
+.doc form{margin-top:8px}
+.doc .done h3{font-size:clamp(22px,2.2vw,28px);margin:0 0 10px}
+@media (max-width:640px){.doc .row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-page="privacy">
@@ -49,65 +55,101 @@
 <section class="band"><div class="wrap"><article class="doc">
 <p class="eyebrow">Policies</p>
 <h1>Privacy policy</h1>
-<p class="upd">Last updated December 15, 2026</p>
-<p>More Days ("we", "us") is a veterinary telehealth service that is not yet open. This policy explains what we collect through this website, including our waitlist and our application form for veterinarians, and what we do with it. When we begin providing care, we'll update this policy and give you separate notices about veterinary records and telehealth consent.</p>
-
-<h2>What we collect</h2>
-<p><b>When you join the waitlist:</b> your first name and email address, your dog's name and age, your state, the areas of care you're interested in, and any optional answers you give us.</p>
-<p><b>When a veterinarian applies:</b> name, email address, phone number (optional), states of licensure and license status, roles and areas of interest, years in practice, available hours, city, a profile link and any message.</p>
-<p><b>Automatically:</b> the company that hosts this site and the service that receives our forms may record basic technical information, such as your IP address, browser type and the time of your visit. Our fonts load from Google Fonts, which receives your IP address and browser information when a page loads. This site also saves your waitlist entry in your own browser's storage so the page can recognize you; you can clear it in your browser settings. On some pages we also use the Meta Pixel to measure our ads; see <a href="#ads">Ads and measurement</a>.</p>
-
-<h2>How we use it</h2>
+<p class="upd">Last updated December 31, 2026</p>
+<p>This policy explains what More Days, LLC, a Montana limited liability company ("More Days," "we") collects, how we use it, who we share it with, and your choices. It covers joinmoredays.com, your account, and our emails and texts.</p>
+<h2 id="what-we-collect">What we collect</h2>
+<p><strong>About you:</strong>
+- name, email, phone number, shipping address and your state;
+- your account login;
+- messages you send us;
+- whether you agreed to our consent and terms, and when.</p>
+<p><strong>About your dog:</strong>
+- name, breed, age, weight and sex;
+- what you want help with;
+- health history, medications and supplements, allergies;
+- records and videos you upload;
+- your answers to our safety questions.</p>
+<p><strong>From your vet and the pharmacy:</strong>
+- visit summaries, care plans and prescription status;
+- shipment and refill status;
+- anything you report about side effects.</p>
+<p><strong>Payments:</strong>
+- Our payment processor collects your card details. We see only the card type, the last four digits and the billing ZIP code.</p>
+<p><strong>If you ask us to tell you when we reach your state:</strong>
+- your first name and email address, your dog’s name and age, your state, the areas of care you are interested in, and any optional answers you give us.</p>
+<p><strong>If you apply to work with us as a veterinarian:</strong>
+- name, email address, phone number, states of licensure and license status, roles and areas of interest, years in practice, available hours, city, a profile link and any message you send.</p>
+<p><strong>Automatically:</strong>
+- IP address, browser and device type, the pages you visit, and the ad or link that brought you here;
+- cookies, which we use to keep you signed in and to make the site work.
+- Advertising pixels: see "Ads and analytics" below.</p>
+<h2 id="how-we-use-it">How we use it</h2>
 <ul>
-<li>To tell you when More Days opens in your state and send the updates you signed up for</li>
-<li>To decide where to launch and what care to offer first</li>
-<li>To review veterinarian applications and contact applicants</li>
-<li>To keep this site working and secure</li>
-<li>To measure which of our ads lead people to join the waitlist</li>
+<li>to book visits, share your dog's information with your vet, and run your care plan;</li>
+<li>to coordinate prescriptions and shipments with the pharmacy;</li>
+<li>to bill you and send receipts;</li>
+<li>to send messages about your account, visits, shipments and billing;</li>
+<li>to answer your questions and handle side-effect reports;</li>
+<li>to send marketing emails or texts, only if you opted in;</li>
+<li>to improve our service and keep it secure;</li>
+<li>to meet legal requirements.</li>
 </ul>
-<p>We don't provide veterinary care through this website, and nothing you send us here is used to make decisions about your dog's care.</p>
-
-<h2>Who we share it with</h2>
-<p>We share information with service providers that help us run this site, our forms and our emails, and only so they can provide those services to us. We may also share information if the law requires it, or as part of a merger or sale of our business. <b>We don't sell your personal information.</b> The one exception to "service providers only" is the Meta Pixel described below, which California law may treat as "sharing" for cross-context behavioral advertising. You can turn it off under <a href="#choices">Your privacy choices</a>.</p>
-
-<h2 id="ads">Ads and measurement</h2>
-<p>We advertise on Facebook and Instagram. To see which ads lead people to join our waitlist, we use the Meta Pixel, a small piece of code from Meta Platforms, on three pages: our home page, our waitlist page and our careers page for veterinarians.</p>
+<p>We don't use your dog's health information for advertising.</p>
+<h2 id="who-we-share-it-with">Who we share it with</h2>
 <ul>
-<li><b>What we send to Meta:</b> the address of the page you're on and the page you came from, your browser and device details, your IP address, and cookies Meta uses to recognize your browser, including an ad-click ID if you arrived from one of our ads. When you join the waitlist, we also tell Meta that a signup happened. That signal goes from your browser and also from our server (Meta calls this the Conversions API), so a signup still counts if your browser blocks the Meta Pixel. We never send what you type into our forms: not your name, email, your dog's name or age, your state, or your answers.</li>
-<li><b>What Meta does with it:</b> Meta may link it to your Facebook or Instagram account, if you have one, to measure our ads and to show our ads to people who visited this site or who are similar to them. Meta also uses it as described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's privacy policy</a>.</li>
-<li><b>Where we don't use it:</b> pages about specific care plans or treatments, and any assessment, account, booking or checkout page.</li>
+<li><strong>Your vet and their practice,</strong> through our telehealth partner, our telehealth partner, to provide care. Your vet keeps the medical record as state law requires.</li>
+<li><strong>The pharmacy</strong> that fills your dog's prescription.</li>
+<li><strong>Your local vet,</strong> only if you ask us to.</li>
+<li><strong>Service providers</strong> that help us run More Days: hosting, payments, shipping, email and texts, customer support and analytics. They may use the information only to provide their services to us.</li>
+<li><strong>When the law requires,</strong> or to protect someone's safety.</li>
+<li><strong>If our business is sold or merged,</strong> in which case this policy keeps applying to your information.</li>
 </ul>
-
+<p>We don't sell your personal information. See "Ads and analytics."</p>
+<h2 id="ads-and-analytics">Ads and analytics</h2>
+<ul>
+<li><strong>Where they are.</strong> We use advertising tools such as the Meta Pixel on our public pages, like our home page, landing pages and waitlist page. They help us measure which ads lead to sign-ups.</li>
+<li><strong>Where they aren't.</strong> We don't place them on our assessment, booking, account or checkout pages, and we don't send them your dog's health information.</li>
+<li><strong>Your choices.</strong> You can turn off this kind of sharing at any time with the <strong>Your Privacy Choices</strong> link at the bottom of every page. We also honor Global Privacy Control signals from your browser.</li>
+<li><strong>Do Not Track.</strong> Our site doesn't respond to Do Not Track signals.</li>
+</ul>
 <h2 id="choices">Your privacy choices</h2>
 <p id="adsstate" role="status">You can turn off the Meta Pixel on this site for this browser.</p>
 <p><button class="btn ghost sm" type="button" id="adsbtn" hidden>Turn off the Meta Pixel</button></p>
-<p>We save this choice in your browser, so if you clear your browser's storage or switch browsers or devices, you'll need to choose again. Turning it off also stops the signup signal from our server. If your browser sends a <b>Global Privacy Control</b> signal, we treat it as an opt-out: we never load the Meta Pixel and never send that signal. This site doesn't respond to Do Not Track signals; Global Privacy Control is the signal we honor. You can also manage how Meta uses your activity for ads in your <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener">Meta ad preferences</a>.</p>
-
-<h2>Your choices and rights</h2>
-<p>Every waitlist and marketing email has an unsubscribe link, and one click takes you off the list. Replies to something you asked for, like a confirmation of a veterinarian application, are sent without one. You can ask us at any time to show you, correct or delete the information we hold about you by emailing <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a>.</p>
-<p><b>California residents</b> have the right to know what personal information we collect and how we use it, to ask us to delete or correct it, to opt out of "sharing" for cross-context behavioral advertising, and not to be treated differently for using these rights. We don't sell personal information. Our use of the Meta Pixel may count as "sharing" under California law; you can opt out under <a href="#choices">Your privacy choices</a> or with Global Privacy Control. Residents of other states may have similar rights. We honor these requests from everyone.</p>
-
-<h2>How long we keep it</h2>
-<p>We keep waitlist information until we launch in your state and for a reasonable time after, or until you ask us to delete it. We keep veterinarian applications for up to two years.</p>
-
-<h2>Security</h2>
-<p>We use reasonable safeguards to protect the information you send us. No method of sending or storing data is completely secure.</p>
-
-<h2>Children</h2>
-<p>This site is meant for adults. We don't knowingly collect information from children under 13.</p>
-
-<h2>Changes to this policy</h2>
-<p>If we change this policy, we'll update the date at the top. If the change is significant, we'll also tell you by email.</p>
-
-<h2>Contact us</h2>
-<p>Questions or requests: <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a>.</p>
+<p>We save this choice in your browser, so if you clear your browser's storage or switch browsers or devices, you'll need to choose again. If your browser sends a <b>Global Privacy Control</b> signal, we treat it as an opt-out.</p>
+<h2 id="your-choices-and-rights">Your choices and rights</h2>
+<ul>
+<li><strong>Emails and texts.</strong> Every marketing email has an unsubscribe link. Reply STOP to any text.</li>
+<li><strong>Your information.</strong> You can ask to see, correct or delete it by emailing <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a>. We may keep some records, as explained below.</li>
+<li><strong>California residents</strong> have the right to know what personal information we collect and how we use and share it. They can ask us to delete or correct it, can opt out of sales and sharing, and won't be treated differently for using these rights. Residents of other states may have similar rights, and we honor these requests from everyone.</li>
+</ul>
+<h2 id="how-long-we-keep-it">How long we keep it</h2>
+<ul>
+<li><strong>Visit and care records:</strong> as long as state law requires, which is at least 3 years in Arizona and Florida.</li>
+<li><strong>Consent records:</strong> at least 3 years.</li>
+<li><strong>Subscription agreement records:</strong> 3 years, or 1 year after your plan ends, whichever is longer.</li>
+<li><strong>Payment and tax records:</strong> as long as tax law requires.</li>
+<li><strong>Veterinarian applications:</strong> while we are considering you, and for two years after, unless you ask us to delete them sooner.</li>
+<li><strong>State notification requests:</strong> until we open in your state and for a reasonable time after, or until you ask us to delete them.</li>
+<li><strong>Everything else:</strong> while you have an account, and for three years after.</li>
+</ul>
+<h2 id="security">Security</h2>
+<ul>
+<li><strong>Safeguards.</strong> We use reasonable safeguards, including encryption in transit and access limited to the people who need it.</li>
+<li><strong>Email and text previews</strong> never include your dog's health details.</li>
+<li><strong>No system is perfect.</strong> No method of sending or storing data is completely secure.</li>
+</ul>
+<h2 id="children">Children</h2>
+<p>More Days is for adults. We don't knowingly collect information from children under 13.</p>
+<h2 id="changes">Changes</h2>
+<p>If we change this policy, we'll update the date at the top. If the change is significant, we'll also email you before it takes effect.</p>
+<h2 id="contact">Contact</h2>
+<p>More Days, LLC, a Montana limited liability company, 7147 N Scottsdale Rd, Scottsdale, AZ 85251. <a href="mailto:hello@joinmoredays.com">hello@joinmoredays.com</a>.</p>
 </article></div></section>
 </main>
 <footer id="ftr"></footer>
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script>
-/* Your privacy choices: turn the Meta Pixel off or back on for this browser (see MD.PIXEL in config.js) */
 (()=>{const b=document.getElementById('adsbtn'),s=document.getElementById('adsstate');if(!b||!s)return;
  const gpc=navigator.globalPrivacyControl===true;
  const draw=()=>{const off=MD.adsOptedOut();
