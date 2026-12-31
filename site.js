@@ -91,7 +91,7 @@ if(hdr&&lp){hdr.className='top';hdr.innerHTML=`<div class="bar"><a class="logo" 
 else if(hdr){hdr.className='top';hdr.innerHTML=`<div class="bar">
 <a class="logo" href="index.html" aria-label="More Days, home">more<i></i>days.</a>
 <nav class="nav" id="nav" aria-label="Main">${NAV.map(([id,h,t])=>`<a href="${h}"${id===page?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-<a class="signin vets" href="veterinarians.html">For veterinarians</a>
+<a class="signin forvets" href="veterinarians.html">For veterinarians</a>
 <a class="signin" href="account.html" data-req="checkout">Sign in</a>
 <a class="btn" data-cta="primary" href="#"></a>
 <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
