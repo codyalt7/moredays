@@ -18,13 +18,14 @@ const WAITLIST_REASON = `You're getting this because you joined the More Days wa
 
 /* Welcome copy that depends on the signup's state. Plain text: dog and state must already be cleaned
    (no < > & " { }), because the result is sent to Resend as an automation variable. */
-export const LAUNCH_STATES = ['Arizona', 'California'];
+export const LAUNCH_STATES = ['Arizona', 'Florida'];
+const launchList = () => LAUNCH_STATES.join(' and ');
 export function welcomeCopy({ dog, state }) {
   const inLaunch = LAUNCH_STATES.includes(state);
   if (!state) return { where: `We'll email you the day we open near you.`, next: `You'll hear from us the day we open near you.` };
   return inLaunch
-    ? { where: `We open in ${state} on January 1, 2027, and you and ${dog} will be among the first we invite.`, next: `You'll get a link to book ${dog}'s first video visit, before we open to everyone.` }
-    : { where: `We're not in ${state} yet. We're starting in Arizona and California on January 1, 2027, and every signup from ${state} helps us decide where to go next. We'll email you the day we arrive.`, next: `You'll hear from us the day we reach ${state}.` };
+    ? { where: `Good news: we're open in ${state}, so you can start ${dog}'s assessment whenever you're ready.`, next: `You'll get a link to book ${dog}'s first video visit with a licensed veterinarian.` }
+    : { where: `We're not in ${state} yet. A veterinarian has to be licensed in your state to see ${dog}, and ours are in ${launchList()} so far. Every signup from ${state} helps us decide where to go next, and we'll email you the day we arrive.`, next: `You'll hear from us the day we reach ${state}.` };
 }
 
 /* 1. Welcome: sent right after a waitlist signup.

@@ -70,8 +70,6 @@ MD.STATE_RULES = {
   Florida: { days: 14, note: 'Fla. Stat. 474.2021(4)(e): 14 days, no renewal without an in-person exam.', kpvFirst: null }
 };
 MD.stateRule = st => MD.STATE_RULES[st] || null;
-// Launch day shown on the waitlist page with a countdown (the date is also written out in waitlist.html and netlify/lib/emails.mjs)
-MD.LAUNCH_DATE = '2027-01-01';
 
 /* ---- Launch plug-ins: fill these in as partners are ready (step by step in "Launch runbook" in the team docs) ----
    Going live is one change: set MD.DEFAULT_MODE above to 'live'. Every "Join the Waitlist" button becomes
