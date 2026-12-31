@@ -3,7 +3,7 @@
    PICTURE: full-bleed lifestyle photography leads; product imagery supports care plans when authorized
    COLOUR and TYPE: forest #17382F, ivory #F4F2E8, sage #A5B8A5, charcoal #1D1D1F; Newsreader serif headlines, Inter body, Manrope wordmark
    LAYOUT: 1200px column, full-bleed photo hero with live copy, alternating ivory and forest bands; app shell for portals */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --forest:#17382F;--ivory:#F4F2E8;--sage:#A5B8A5;
 /* Neutrals are neutral. Every grey here used to carry a green hue (the body ink was hue 150,
    the muted text 142, the hairlines 107), so even with white backgrounds the page read as a
