@@ -9,6 +9,11 @@ MD.MODES = {
     primary: { text: 'Join the Waitlist', href: 'waitlist.html' },
     flags: { waitlist: true, assess: false, checkout: false, rx: false, treat: true, price: true }
   },
+  open: {
+    label: 'Open',
+    primary: { text: 'Get Started', href: 'assessment.html' },
+    flags: { waitlist: false, assess: true, checkout: false, rx: false, treat: true, price: true }
+  },
   live: {
     label: 'Live',
     primary: { text: 'Get Started', href: 'assessment.html' },
@@ -17,9 +22,13 @@ MD.MODES = {
 };
 /* Prelaunch shows the whole site (care plans, peptides, product imagery, launch pricing) but nothing can be bought:
    every conversion CTA goes to the waitlist, and the assessment, checkout and prescriptions stay off.
+   Open drops the waitlist and runs the real funnel: the assessment collects the case, then the owner books
+   and pays for the consultation on the telehealth partner's own form (BOOKING.url below). We take no payment
+   ourselves, so checkout stays off. With BOOKING.url empty the assessment tells the owner the care team will
+   send the link, which is the honest fallback until the partner's booking form exists.
    flags: assess = assessment funnel open · checkout = payments · rx = prescription orders
    treat = treatment-specific plans, compounds and product imagery public · price = public pricing */
-MD.DEFAULT_MODE = 'prelaunch';
+MD.DEFAULT_MODE = 'open';
 
 /* Public site lock. It is on everywhere except previews: the claude.ai prototype, localhost and files opened
    directly, which keep the full prototype. While it's on, every visitor sees prelaunch (waitlist) mode with sample content off,

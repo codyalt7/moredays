@@ -46,8 +46,8 @@ p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 .dark .smp,.onimg .smp,.foot .smp{color:#FFC48A}
 
 /* ---------- launch gating: data-req shows only when the flag is on, data-unless only when off ---------- */
-html:not(.f-treat) [data-req~=treat],html:not(.f-price) [data-req~=price],html:not(.f-assess) [data-req~=assess],html:not(.f-checkout) [data-req~=checkout],html:not(.f-rx) [data-req~=rx],html:not(.samples) [data-req~=samples],html:not(.mode-live) [data-req~=live],html:not(.mode-prelaunch) [data-req~=pre]{display:none!important}
-html.f-treat [data-unless~=treat],html.f-price [data-unless~=price],html.f-assess [data-unless~=assess],html.f-checkout [data-unless~=checkout],html.f-rx [data-unless~=rx],html.samples [data-unless~=samples],html.mode-live [data-unless~=live],html.mode-prelaunch [data-unless~=pre]{display:none!important}
+html:not(.f-treat) [data-req~=treat],html:not(.f-price) [data-req~=price],html:not(.f-assess) [data-req~=assess],html:not(.f-checkout) [data-req~=checkout],html:not(.f-rx) [data-req~=rx],html:not(.samples) [data-req~=samples],html:not(.mode-live):not(.mode-open) [data-req~=live],html:not(.mode-prelaunch) [data-req~=pre]{display:none!important}
+html.f-treat [data-unless~=treat],html.f-price [data-unless~=price],html.f-assess [data-unless~=assess],html.f-checkout [data-unless~=checkout],html.f-rx [data-unless~=rx],html.samples [data-unless~=samples],html.mode-live [data-unless~=live],html.mode-open [data-unless~=live],html.mode-prelaunch [data-unless~=pre]{display:none!important}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:99px;border:0;background:var(--btn);color:var(--btnink);font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}

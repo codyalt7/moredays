@@ -78,7 +78,7 @@
     <p class="hnote" data-req="pre">Launching first in Arizona and California, with more states soon. Join from anywhere. No payment required.</p>
     <p class="hnote" data-req="live price">$49 veterinary consultation · Care plans from $149/mo · Cancel anytime</p>
   </div></div>
-  <a class="hot cta" href="waitlist.html" aria-label="Join the Waitlist"></a>
+  <a class="hot cta" data-cta="primary" href="#"></a>
   <a class="hot sec" href="care.html" aria-label="Explore Our Care"></a>
 </section>
 
@@ -220,8 +220,8 @@ const sel=$('#eSt'),res=$('#eRes');
 sel.innerHTML='<option value="">Select your state</option>'+MD.STATES.map(s=>`<option>${s}</option>`).join('');
 sel.addEventListener('change',()=>{const s=sel.value;if(!s){res.innerHTML='';return}
   const ok=MD.LAUNCH_STATES.includes(s);
-  res.innerHTML=ok?(MD.mode==='live'?`<p><b>Good news: we're in ${esc(s)}.</b> Start with a short assessment.</p><a class="btn sm" href="assessment.html">Get Started</a>`:`<p><b>We're launching in ${esc(s)}.</b> Join the waitlist for early access.</p><a class="btn sm" href="waitlist.html">Join the Waitlist</a>`)
-   :`<p><b>We're not in ${esc(s)} yet.</b> Join the waitlist and we'll tell you when we are. Your signup helps us decide where to go next.</p><a class="btn sm ghost" href="waitlist.html">Join the Waitlist</a>`;});
+  res.innerHTML=ok?(MD.flags.assess?`<p><b>Good news: we're in ${esc(s)}.</b> Start with a short assessment.</p><a class="btn sm" href="assessment.html">Get Started</a>`:`<p><b>We're launching in ${esc(s)}.</b> Join the waitlist for early access.</p><a class="btn sm" href="waitlist.html">Join the Waitlist</a>`)
+   :`<p><b>We're not in ${esc(s)} yet.</b> Leave your email and we'll tell you the day we are &mdash; it also tells us which state to open next.</p><a class="btn sm ghost" href="waitlist.html">Tell me when</a>`;});
 }
 </script>
 </body>
