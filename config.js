@@ -100,7 +100,7 @@ MD.IMAGES = {
   'area-recovery': { src: 'img/care-recovery.webp', m: 'img/care-recovery-m.webp', pos: '50% 50%', status: 'ready', label: 'Recovery · woman resting beside her beagle on a bed at home' },
   'area-digestive': { src: 'img/care-digestive.webp', m: 'img/care-digestive-m.webp', pos: '50% 50%', status: 'ready', label: 'Digestive health · man in his kitchen with his French bulldog waiting' },
   'area-healthy-aging': { src: 'img/care-aging.webp', m: 'img/care-aging-m.webp', pos: '50% 50%', status: 'ready', label: 'Healthy aging · woman in her garden with her senior golden retriever' },
-  waitlist:        { src: 'img/recovery-beagle-couch.webp', m: 'img/recovery-beagle-couch-m.webp', pos: '80% 50%', status: 'ready', label: 'Waitlist · woman and beagle resting at home' },
+  waitlist:        { src: 'img/care-recovery.webp', m: 'img/care-recovery-m.webp', pos: '50% 50%', status: 'ready', label: 'Waitlist · woman and beagle resting at home' },
   clinical:        { src: 'img/clinical-exam-collie.webp', m: 'img/clinical-exam-collie-m.webp', pos: '60% 40%', status: 'ready', label: 'Clinical approach · veterinarian examining a border collie with its owner in a modern clinic' },
   telehealth:      { src: 'img/telehealth-video-beagle.webp', m: 'img/telehealth-video-beagle-m.webp', pos: '80% 50%', status: 'ready', label: 'How it works · man on a veterinary video consultation with his beagle' },
   science:         { src: 'img/science-lab.webp', m: 'img/science-lab-m.webp', pos: '40% 50%', status: 'ready', label: 'Our science · clean, contemporary laboratory, no people or botanicals' },
