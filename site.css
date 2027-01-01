@@ -29,6 +29,7 @@ p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 /* Vertical rhythm carries the hierarchy, so the page doesn't need a new stripe of colour to
    signal every change of subject. Statement sections breathe; detail and list sections compress. */
 .band.open{padding-top:clamp(96px,12vw,176px);padding-bottom:clamp(96px,12vw,176px)}
+#mission{padding-top:clamp(52px,6vw,92px)}
 .band.tight{padding-top:clamp(44px,5.5vw,76px);padding-bottom:clamp(44px,5.5vw,76px)}
 .alt{background:var(--alt)}
 .head{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
