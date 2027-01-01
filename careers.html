@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remote telehealth veterinarian jobs, Arizona and Florida · More Days</title>
-<meta name="description" content="Part-time, remote telehealth work for Arizona and Florida licensed veterinarians. Senior dog mobility, recovery and digestive care. Paid per consult, never per prescription, with full clinical control.">
+<title>Veterinarian jobs, all 50 states · More Days</title>
+<meta name="description" content="Part-time telehealth and mobile work for licensed veterinarians in all 50 states. Paid per consult, never per prescription, with full clinical control.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Arizona and Florida licensed vets: part-time video consults for senior dogs. Paid per consult, never per prescription.">
 <meta name="twitter:image" content="https://joinmoredays.com/og/og-careers.jpg">
 <meta name="twitter:image:alt" content="More Days: Remote telehealth work, on your terms. A veterinarian on a video consult at home.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://joinmoredays.com/#org","name":"More Days","alternateName":"JoinMoreDays","url":"https://joinmoredays.com/","logo":{"@type":"ImageObject","url":"https://joinmoredays.com/icon-512.png","width":512,"height":512},"image":"https://joinmoredays.com/og/og-home.jpg","email":"hello@joinmoredays.com","slogan":"Because forever isn't long enough.","description":"More Days is a veterinary telehealth service for dogs, focused on mobility, recovery, digestive health and healthy aging. A licensed veterinarian examines each dog by video and decides whether a care plan is right; prescriptions are prepared by a licensed compounding pharmacy. Launching first in Arizona and Florida, with more states to follow.","areaServed":[{"@type":"State","name":"Arizona"},{"@type":"State","name":"Florida"}],"knowsAbout":["Veterinary telehealth","Canine mobility and joint health","Injury recovery and rehabilitation in dogs","Canine digestive health","Healthy aging in dogs","Compounded veterinary medications","Peptide therapy for dogs"]},{"@type":"WebSite","@id":"https://joinmoredays.com/#website","url":"https://joinmoredays.com/","name":"More Days","publisher":{"@id":"https://joinmoredays.com/#org"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://joinmoredays.com/careers.html#webpage","url":"https://joinmoredays.com/careers.html","name":"Remote telehealth veterinarian jobs, Arizona and Florida · More Days","description":"Part-time, remote telehealth work for Arizona and Florida licensed veterinarians. Senior dog mobility, recovery and digestive care. Paid per consult, never per prescription, with full clinical control.","isPartOf":{"@id":"https://joinmoredays.com/#website"},"about":{"@id":"https://joinmoredays.com/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://joinmoredays.com/og/og-careers.jpg","width":1200,"height":630},"inLanguage":"en-US","dateModified":"2026-12-09"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://joinmoredays.com/#org","name":"More Days","alternateName":"JoinMoreDays","url":"https://joinmoredays.com/","logo":{"@type":"ImageObject","url":"https://joinmoredays.com/icon-512.png","width":512,"height":512},"image":"https://joinmoredays.com/og/og-home.jpg","email":"hello@joinmoredays.com","slogan":"Because forever isn't long enough.","description":"More Days is a veterinary telehealth service for dogs, focused on mobility, recovery, digestive health and healthy aging. A licensed veterinarian examines each dog by video and decides whether a care plan is right; prescriptions are prepared by a licensed compounding pharmacy. Launching first in Arizona and Florida, with more states to follow.","areaServed":[{"@type":"State","name":"Arizona"},{"@type":"State","name":"Florida"}],"knowsAbout":["Veterinary telehealth","Canine mobility and joint health","Injury recovery and rehabilitation in dogs","Canine digestive health","Healthy aging in dogs","Compounded veterinary medications","Peptide therapy for dogs"]},{"@type":"WebSite","@id":"https://joinmoredays.com/#website","url":"https://joinmoredays.com/","name":"More Days","publisher":{"@id":"https://joinmoredays.com/#org"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://joinmoredays.com/careers.html#webpage","url":"https://joinmoredays.com/careers.html","name":"Veterinarian jobs, all 50 states · More Days","description":"Part-time telehealth and mobile work for licensed veterinarians in all 50 states. Paid per consult, never per prescription, with full clinical control.","isPartOf":{"@id":"https://joinmoredays.com/#website"},"about":{"@id":"https://joinmoredays.com/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://joinmoredays.com/og/og-careers.jpg","width":1200,"height":630},"inLanguage":"en-US","dateModified":"2026-12-09"}]}</script>
 <link rel="stylesheet" href="site.css">
 <style>
 /* hero */
@@ -203,7 +203,7 @@
         <div><label for="phone">Phone <span class="hint">Optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
       </div>
       <div class="row2">
-        <div><label for="state">License state</label><select id="state" name="state" required aria-describedby="state-e"><option value="">Select</option><option>Arizona</option><option>Florida</option><option>Arizona and Florida</option><option value="Applying">Applying for an Arizona or Florida license</option></select><p class="err" id="state-e" hidden></p></div>
+        <div><label for="state">License state</label><select id="state" name="state" required aria-describedby="state-e"><option value="">Select</option><option>Arizona</option><option>Florida</option><option>Arizona and Florida</option><option value="Another state">Another state</option><option value="Applying">Applying for a license</option></select><p class="err" id="state-e" hidden></p></div>
         <div><label for="license">Active license number</label><input id="license" name="license" type="text" autocomplete="off" aria-describedby="license-e"><p class="err" id="license-e" hidden></p></div>
       </div>
       <div class="row2">
@@ -249,7 +249,7 @@ f.addEventListener('submit',e=>{
   if(bad.length){f[bad[0]].focus();return}
   const st=f.state.value,role=f.role.value;
   const entry={first:f.first.value.trim(),last:f.last.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),
-    states:st==='Applying'?'Applying for AZ or CA':st,status:st==='Applying'?'Not yet licensed in AZ or CA':'Active',license:f.license.value.trim(),
+    states:st==='Applying'?'Applying for a license':st,status:st==='Applying'?'Not yet licensed':'Active',license:f.license.value.trim(),
     roles:role==='Both roles'?['Telehealth Veterinarian','Mobile Veterinarian']:[role],focus:f.bg.value?[f.bg.value]:[],years:'',hours:f.hours.value,city:'',link:'',
     message:f.msg.value.trim(),src:MD.src(),ts:new Date().toISOString()};
   MD.vetApps.add(entry);
